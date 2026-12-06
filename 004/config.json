@@ -1,0 +1,16 @@
+{
+  "base_config": "../configs/wt_5class_udnet_caresnet_laplace.json",
+  "output_dir": "outputs/seed0",
+  "seed": 0,
+  "init_checkpoint": "../003/outputs/seed0/stage_a_best.pt",
+  "epochs": 40,
+  "patience": 10,
+  "batch_size": 16,
+  "backbone_lr": 0.00001,
+  "adapter_lr": 0.0001,
+  "weight_decay": 0.0001,
+  "dropout": 0.15,
+  "mc_samples": 4,
+  "consistency_weight": 0.05,
+  "consistency_noise_std": 0.01
+}

@@ -1,0 +1,26 @@
+# 依赖（本地安装，勿提交）
+.pylibs/
+.tmp/
+__pycache__/
+*.py[co]
+.pytest_cache/
+pytest-cache-files-*/
+
+# 数据（体积大，按需下载）
+data/wt_planetary/
+data/cache/
+data/raw/
+
+# 训练产物
+outputs/
+data/
+003/outputs/
+004/outputs/
+二期结果/
+*.zip
+*.pt
+*.pth
+*.MAT
+.pylibs_cuda/
+.dsh-tmp/
+.superpowers/

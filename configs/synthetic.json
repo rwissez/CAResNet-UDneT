@@ -1,0 +1,96 @@
+{
+  "project": {
+    "name": "WindGear-Uncertainty",
+    "version": "0.1.0"
+  },
+  "data": {
+    "root": "data/synthetic",
+    "layout": "presplit",
+    "class_names": [
+      "healthy",
+      "broken",
+      "missing_tooth",
+      "root_crack",
+      "wear"
+    ],
+    "channels": [
+      0
+    ],
+    "sample_rate": 48000,
+    "window_length": 2048,
+    "window_stride": 1024,
+    "max_windows_per_file": 24,
+    "max_windows_per_class": null,
+    "normalize": "per_window_std",
+    "split": {
+      "ratios": {
+        "train": 0.6,
+        "calib": 0.2,
+        "test": 0.2
+      },
+      "seed": 42,
+      "condition_map": {}
+    },
+    "num_workers": 0,
+    "cache_dir": "data/cache"
+  },
+  "model": {
+    "name": "caresnet",
+    "num_classes": 5,
+    "in_channels": 1,
+    "width_mult": 1.0,
+    "dropout": 0.1,
+    "head": "flatten"
+  },
+  "train": {
+    "epochs": 40,
+    "batch_size": 64,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "optimizer": "adamw",
+    "scheduler": "cosine",
+    "warmup_epochs": 2,
+    "label_smoothing": 0.0,
+    "amp": true,
+    "grad_clip": 5.0,
+    "early_stop_patience": 10,
+    "val_metric": "macro_f1",
+    "class_weight": "none",
+    "seed": 0,
+    "lr_overrides": {
+      "caresnet": 0.0002,
+      "resnet1d": 0.0005
+    },
+    "augment": {
+      "time_shift": 64,
+      "noise": 0.02,
+      "time_warp": 0.06
+    }
+  },
+  "calibration": {
+    "method": "temperature",
+    "max_iter": 200,
+    "lr": 0.01,
+    "min_t": 0.05,
+    "max_t": 20.0
+  },
+  "uncertainty": {
+    "primary": "entropy",
+    "threshold": {
+      "mode": "coverage",
+      "target_coverage": 0.8,
+      "target_risk": 0.05,
+      "confidence_z": 1.64,
+      "fixed": 0.5
+    },
+    "ece_bins": 15,
+    "adaptive_bins": 10
+  },
+  "eval": {
+    "batch_size": 256,
+    "num_workers": 0
+  },
+  "output": {
+    "root": "outputs"
+  }
+}
