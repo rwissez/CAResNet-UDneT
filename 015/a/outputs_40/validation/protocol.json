@@ -1,0 +1,7 @@
+{
+  "reference": "train files, channel 1, seven log features",
+  "boundary": 2.8421950816415826,
+  "boundary_fit": "train files only",
+  "unit": "original recording",
+  "limitation": "one known WT geometry; no independent workpiece validation"
+}

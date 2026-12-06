@@ -13,6 +13,7 @@ data/raw/
 
 # 训练产物
 outputs/
+015/**/outputs*/
 data/
 003/outputs/
 004/outputs/

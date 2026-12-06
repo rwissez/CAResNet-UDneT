@@ -1,0 +1,5 @@
+split,original_files,missing_boundary_correct,median_reference_distance
+calib,5,5,0.6868773213333491
+test,5,5,0.6969346068277384
+test_ood,10,10,0.6108232070183459
+train,20,20,0.7032390655741503

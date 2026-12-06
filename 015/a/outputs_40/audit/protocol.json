@@ -1,0 +1,7 @@
+{
+  "source": "data/wt_split",
+  "n_original_files": 40,
+  "segments_per_file": 24,
+  "revolutions": 8,
+  "channel": 1
+}
