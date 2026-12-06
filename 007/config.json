@@ -1,0 +1,21 @@
+{
+  "base_config": "../configs/wt_5class_udnet_caresnet_laplace.json",
+  "baseline": "../006/outputs/scale_006/4096/stage_a_best.pt",
+  "output_dir": "outputs/pipeline_007",
+  "seed": 0,
+  "length": 4096,
+  "batch_size": 32,
+  "baseline_train": {"epochs": 30, "patience": 8, "lr": 0.0001, "weight_decay": 0.0001, "batch_size": 4},
+  "fold_baseline_epochs": 12,
+  "correction_epochs": 20,
+  "fold_correction_epochs": 8,
+  "risk_epochs": 30,
+  "gate_epochs": 20,
+  "patience": 6,
+  "correction_lr": 0.0001,
+  "risk_lr": 0.001,
+  "gate_lr": 0.0001,
+  "preserve_weight": 0.5,
+  "residual_weight": 0.01,
+  "gate_advantage_weight": 0.1
+}
