@@ -1,0 +1,14 @@
+{
+  "temperature": 1.4479275076161264,
+  "confidence_threshold": 0.9937062327623701,
+  "fit_files": [
+    "B1_30.MAT",
+    "M1_30.MAT",
+    "N1_30.MAT",
+    "R1_30.MAT",
+    "W1_30.MAT"
+  ],
+  "fit": "calib NLL only; one shared temperature",
+  "threshold": "calib 20th confidence percentile; descriptive 80% coverage, no error guarantee",
+  "test_or_external_used_for_selection": false
+}

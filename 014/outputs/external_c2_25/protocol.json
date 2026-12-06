@@ -1,0 +1,19 @@
+{
+  "source_files": [
+    "healthy\\2\\N2_25.MAT",
+    "broken\\2\\B2_25.MAT",
+    "missing_tooth\\2\\M2_25.MAT",
+    "root_crack\\2\\R2_25.MAT",
+    "wear\\2\\W2_25.MAT"
+  ],
+  "frozen": [
+    "007",
+    "011",
+    "012",
+    "014"
+  ],
+  "window": "4096 points, 2048 stride, 300 spaced windows per file",
+  "physics": "24 eight-revolution excerpts per file; ch1 median",
+  "selection_on_external_labels": false,
+  "confidence": "raw softmax; ECE10 is descriptive and not recalibrated"
+}

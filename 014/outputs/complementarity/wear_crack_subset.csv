@@ -1,0 +1,3 @@
+split,subset,spectral_correct,n,a_confidence_mean,a_entropy_mean,spectral_confidence_mean,spectral_entropy_mean
+test_ood,wear predicted crack by A,False,32,0.929433755,0.2352440531875,0.5811977915625,0.9676737237499999
+test_ood,wear predicted crack by A,True,201,0.9218389948756219,0.2539480893283582,0.8644017341293532,0.41318054569004975

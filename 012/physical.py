@@ -20,9 +20,13 @@ POINTS_PER_REV = 256
 SAMPLE_RATE = 48000
 
 
-def physical_features(x: np.ndarray, speed: float, fs: int = SAMPLE_RATE) -> dict[str, float]:
+def physical_features(x: np.ndarray, speed: float, fs: int = SAMPLE_RATE,
+                      fault_order: float = FAULT_ORDER,
+                      carrier_order: float = CARRIER_ORDER) -> dict[str, float]:
     """Compute pre-specified order energies; nominal speed assumes near-stationarity."""
-    if x.ndim != 1 or not np.isfinite(x).all() or speed <= 0 or fs <= 2 * BANDS[-1][1]:
+    if (x.ndim != 1 or not np.isfinite(x).all() or speed <= 0 or
+            fs <= 2 * BANDS[-1][1] or fault_order <= 0 or carrier_order <= 0 or
+            fault_order * max(HARMONICS) + carrier_order > 20):
         raise ValueError("invalid waveform, speed, or sample rate")
     x = x.astype(np.float64) - np.mean(x)
     n_needed = int(np.ceil(REVOLUTIONS * fs / speed))
@@ -46,10 +50,10 @@ def physical_features(x: np.ndarray, speed: float, fs: int = SAMPLE_RATE) -> dic
         floor = float(np.sqrt(np.mean(spectrum[(orders >= .5) & (orders <= 20)]**2))) + 1e-12
         result[f"band{band_index}_envelope_rms"] = float(np.sqrt(np.mean(aligned**2)))
         for harmonic in HARMONICS:
-            target = FAULT_ORDER * harmonic
+            target = fault_order * harmonic
             center = np.abs(orders-target) <= .125
-            side = ((np.abs(orders-(target-CARRIER_ORDER)) <= .125) |
-                    (np.abs(orders-(target+CARRIER_ORDER)) <= .125))
+            side = ((np.abs(orders-(target-carrier_order)) <= .125) |
+                    (np.abs(orders-(target+carrier_order)) <= .125))
             result[f"band{band_index}_fault_h{harmonic}"] = float(np.max(spectrum[center]) / floor)
             result[f"band{band_index}_side_h{harmonic}"] = float(np.mean(spectrum[side]) / floor)
     return result

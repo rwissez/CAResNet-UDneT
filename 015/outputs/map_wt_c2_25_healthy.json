@@ -1,0 +1,27 @@
+{
+  "file": "N2_25.MAT",
+  "gear": {
+    "sun_teeth": 28,
+    "ring_teeth": 100,
+    "planet_count": 4,
+    "speed_hz": 25,
+    "sample_rate": 48000,
+    "channel": 1
+  },
+  "orders": {
+    "carrier": 0.21875,
+    "planet_pass": 3.125
+  },
+  "features": {
+    "band1_fault_h1": 1.7383204156502257,
+    "band2_fault_h1": 1.207426613467947,
+    "band3_fault_h1": 1.3394619225682745,
+    "band2_side_h1": 0.7737356583381871,
+    "band2_fault_h2": 1.2920400167959571,
+    "crest": 5.309352974433663,
+    "kurtosis": 3.3784945323507447
+  },
+  "reference_distance_rms": 0.7036204137618296,
+  "max_abs_standardized_feature": 1.1635488113096388,
+  "interpretation": "descriptive distribution shift, not calibrated error risk"
+}
