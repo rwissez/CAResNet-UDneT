@@ -1,0 +1,11 @@
+{
+  "files": 10,
+  "classes": {
+    "missing_tooth": 5,
+    "wear": 5
+  },
+  "duplicate_sampled_records": [],
+  "sample_rate_values": [
+    48000.0
+  ]
+}

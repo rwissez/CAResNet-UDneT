@@ -1,0 +1,14 @@
+{
+  "files": 25,
+  "classes": {
+    "broken": 5,
+    "healthy": 5,
+    "missing_tooth": 5,
+    "root_crack": 5,
+    "wear": 5
+  },
+  "duplicate_sampled_records": [],
+  "sample_rate_values": [
+    48000.0
+  ]
+}
