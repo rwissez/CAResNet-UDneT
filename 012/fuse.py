@@ -102,6 +102,6 @@ if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--source",default=str(ROOT/"007"/"outputs"/"pipeline_007"))
     p.add_argument("--audit",default=str(ROOT/"012"/"outputs"/"audit"))
-    p.add_argument("--output",default=str(ROOT/"013"/"outputs"/"physical_gate"))
+    p.add_argument("--output",default=str(ROOT/"012"/"outputs"/"physical_gate"))
     a=p.parse_args()
     run(a.source,a.audit,a.output)
