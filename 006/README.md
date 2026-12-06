@@ -2,6 +2,15 @@
 
 当前优先级已根据 005 正式结果修订。先按 [文件级数据协议](DATA_PROTOCOL.md) 验证输入窗口是否覆盖足够的故障周期，再决定类别边界损失。现有 `model_boundary.py` 和 `losses.py` 是候选组件，不是已经验证的最终训练方案。
 
+窗口尺度的可运行对照在 `train_scale.py`。它沿用 003 的公平 Stage A CAResNet 训练器，只改变 2048/4096/8192 点输入长度，训练使用原有 10 个训练文件；30 转速 calib 选择尺度。选定后才评估 35 转速 Test 和工况 2 OOD，并输出文件级结果。原始文件不移动、不复制。
+
+```powershell
+python 006/train_scale.py --device cuda --smoke
+python 006/train_scale.py --device cuda
+```
+
+正式结果在 `006/outputs/scale_006/`，`summary.json` 记录三尺度的校准分数、选定尺度的 Test/OOD 与每个原始文件的诊断。冒烟输出在 `006/outputs/scale_smoke/`，仅用于检查链路。
+
 ## 研究问题
 
 005 若能改善工况迁移，仍需确认 `root_crack` 与 `broken`、`wear` 与 `missing_tooth` 的边界是否真正变得可分。006 检验类别条件的特征几何和不确定性拒识是否能同时提高诊断质量。
