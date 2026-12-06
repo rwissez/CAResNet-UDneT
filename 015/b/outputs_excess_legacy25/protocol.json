@@ -1,0 +1,19 @@
+{
+  "fit": "007 speed-held-out OOF streams only",
+  "epoch_selection": "calib original files",
+  "physics": "012 channel 1 file-median context; no label threshold",
+  "physical_geometry": {
+    "sun_teeth": 28,
+    "ring_teeth": 100,
+    "planet_count": 4,
+    "carrier_order": 0.21875,
+    "planet_pass_order": 3.125
+  },
+  "test_used_for_training_or_selection": false,
+  "caveat": "physics summarizes whole recording; no per-window physical alignment; one gear geometry",
+  "model": "015/B mismatch-attenuated 014 gate",
+  "distance": "excess beyond train 95th percentile leave-one-file-out nearest-pattern distance; no class labels",
+  "sensitivity": "excess beyond train 95th percentile \u00b11% nominal-speed sensitivity; zero only for legacy audit without feature",
+  "gate": "exp(-softplus(distance_scale)*distance-softplus(sensitivity_scale)*sensitivity) on physical missing-tooth intervention",
+  "comparison": "same 007 OOF, calib, test and OOD as 014; no new independent gear"
+}

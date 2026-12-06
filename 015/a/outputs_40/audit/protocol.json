@@ -3,5 +3,6 @@
   "n_original_files": 40,
   "segments_per_file": 24,
   "revolutions": 8,
-  "channel": 1
+  "channel": 1,
+  "speed_perturbation": "nominal \u00b11%; sensitivity is descriptive"
 }

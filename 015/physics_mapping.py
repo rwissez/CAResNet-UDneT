@@ -49,28 +49,40 @@ def fit_reference(audit: Path):
             "scope": "unlabeled train-file feature reference; distance is not a probability"}
 
 
-def map_recording(path: Path, spec: GearSpec, reference: dict, segments: int = 24):
+def map_recording(path: Path, spec: GearSpec, reference: dict, segments: int = 24,
+                  speed_error_fraction: float = .01):
     order = spec.orders()
-    if segments < 2:
+    if segments < 2 or not 0 < speed_error_fraction < .1:
         raise ValueError("at least two excerpts required")
     mat = loadmat(path, variable_names=["Data", "SampleRate"])
     data = np.asarray(mat["Data"])
     fs = int(np.asarray(mat["SampleRate"]).reshape(-1)[0])
     if fs != spec.sample_rate or data.ndim != 2 or data.shape[1] <= spec.channel:
         raise ValueError("recording and declared sampling/channel do not match")
-    length = int(np.ceil(REVOLUTIONS * fs / spec.speed_hz))
+    length = int(np.ceil(REVOLUTIONS * fs / (spec.speed_hz * (1-speed_error_fraction))))
     if len(data) < length:
         raise ValueError("recording shorter than eight revolutions")
     starts = np.linspace(0, len(data)-length, segments, dtype=int)
-    features = pd.DataFrame([physical_features(data[start:start+length, spec.channel],
-                                               spec.speed_hz, fs,
-                                               fault_order=order["planet_pass"],
-                                               carrier_order=order["carrier"])
-                             for start in starts]).median(numeric_only=True)
+    nominal, variation = [], []
+    for start in starts:
+        excerpt = data[start:start+length, spec.channel]
+        mapped = [physical_features(excerpt, spec.speed_hz * factor, fs,
+                                    fault_order=order["planet_pass"],
+                                    carrier_order=order["carrier"])
+                  for factor in (1., 1-speed_error_fraction, 1+speed_error_fraction)]
+        nominal.append(mapped[0])
+        variation.append({name: max(abs(np.log1p(max(mapped[i][name], 0)) -
+                                         np.log1p(max(mapped[0][name], 0))) for i in (1, 2))
+                          for name in FEATURES})
+    features = pd.DataFrame(nominal).median(numeric_only=True)
+    sensitivity = pd.DataFrame(variation).median(numeric_only=True)
     observed = np.log1p(np.maximum(features[list(FEATURES)].to_numpy(dtype=float), 0))
     standardized = (observed - np.asarray(reference["center"])) / np.asarray(reference["scale"])
     return {"file": path.name, "gear": spec.__dict__, "orders": order,
             "features": {k: float(features[k]) for k in FEATURES},
+            "speed_error_fraction": speed_error_fraction,
+            "feature_speed_sensitivity": {k: float(sensitivity[k]) for k in FEATURES},
+            "mapping_sensitivity_rms": float(np.sqrt(np.mean(sensitivity.to_numpy()**2))),
             "reference_distance_rms": float(np.sqrt(np.mean(standardized**2))),
             "max_abs_standardized_feature": float(np.max(np.abs(standardized))),
             "interpretation": "descriptive distribution shift, not calibrated error risk"}
