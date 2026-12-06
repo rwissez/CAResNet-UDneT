@@ -6,6 +6,8 @@
 - [002：CAResNet-UD 与波形重建](002/README.md)
 - [003：分阶段训练](003/README.md)
 - [004：直接特征修正分类](004/README.md)
+- [005：类别条件的特征域对齐规划](005/README.md)
+- [006：类别边界与可信决策联合优化规划](006/README.md)
 
 根目录 `windgear/`、`scripts/`、`configs/` 保持可运行的共享代码。`data/`、`outputs/`、模型权重及历史大体量归档不纳入 Git；正式指标应由各阶段独立 Test/OOD 输出核对。
 
