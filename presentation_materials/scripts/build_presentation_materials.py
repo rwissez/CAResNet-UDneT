@@ -33,6 +33,7 @@ SRC = {
     "014_external_protocol": ROOT / "014/outputs/external_c2_25/protocol.json",
     "019_adaptation_comparison": ROOT / "019/outputs/experiment_v2/comparison.csv",
     "019_adaptation_protocol": ROOT / "019/outputs/experiment_v2/protocol.json",
+    "019_speed35_predictions": ROOT / "019/outputs/experiment_v2/speed35_test.csv",
     "019_baseline_summary": ROOT / "019/outputs/m0_40file/summary_mean_std.csv",
     "019_baseline_readme": ROOT / "019/outputs/m0_40file/summary.md",
     "020_speed_report": ROOT / "020/outputs/speed_report.csv",
@@ -283,21 +284,22 @@ def chart_014(d: dict) -> None:
 
 def chart_019(d: dict) -> None:
     df=d["019"]
-    picks=[("speed30_val","adapted_A","30 Hz：只调头"),("speed30_val","adapted_014","30 Hz：头 + 冻结014"),("speed35_test","adapted_A","35 Hz：只调头"),("speed35_test","adapted_014","35 Hz：头 + 冻结014")]
+    picks=[("speed30_val","adapted_A","30 Hz\n只调头"),("speed30_val","adapted_014","30 Hz\n头 + 014"),("speed35_test","adapted_A","35 Hz\n只调头"),("speed35_test","adapted_014","35 Hz\n头 + 014")]
     vals=[]; labels=[]; wear=[]
     for split,model,label in picks:
         r=get_row(df,split=split,model=model); vals.append(r.accuracy); labels.append(label); wear.append(r.wear_recall)
-    fig,axes=plt.subplots(1,2,figsize=(13.33,5.8),gridspec_kw={"width_ratios":[1.5,1]})
+    fig,axes=plt.subplots(1,2,figsize=(13.33,6.2),gridspec_kw={"width_ratios":[1.5,1]})
     colors=[PALETTE["blue"],PALETTE["purple"],PALETTE["blue"],PALETTE["purple"]]
-    axes[0].bar(np.arange(4),vals,color=colors)
-    for i,v in enumerate(vals): axes[0].text(i,v+.018,f"{v:.1%}",ha="center",fontsize=11)
-    axes[0].set_xticks(np.arange(4),labels,rotation=15,ha="right"); axes[0].set_ylim(0,1); axes[0].set_ylabel("Window accuracy")
+    axes[0].bar(np.arange(4),vals,color=colors,width=.64)
+    for i,v in enumerate(vals): axes[0].text(i,v+.018,f"{v:.1%}",ha="center",fontsize=12)
+    axes[0].set_xticks(np.arange(4),labels,fontsize=11); axes[0].set_ylim(0,1); axes[0].set_ylabel("Window accuracy")
     axes[0].set_title("目标工况监督适配",fontsize=15,weight="bold"); axes[0].grid(axis="y",alpha=.25)
-    axes[1].bar(np.arange(2),[wear[2],wear[3]],color=[PALETTE["blue"],PALETTE["purple"]])
+    axes[1].bar(np.arange(2),[wear[2],wear[3]],color=[PALETTE["blue"],PALETTE["purple"]],width=.58)
     for i,v in enumerate([wear[2],wear[3]]): axes[1].text(i,v+.018,f"{v:.1%}",ha="center",fontsize=12)
-    axes[1].set_xticks([0,1],["适配 A 头","适配 + 014"]); axes[1].set_ylim(0,1); axes[1].set_title("35 Hz wear recall",fontsize=15,weight="bold"); axes[1].grid(axis="y",alpha=.25)
+    axes[1].set_xticks([0,1],["适配 A 头","适配 + 014"],fontsize=11); axes[1].set_ylim(0,1); axes[1].set_title("35 Hz 磨损召回",fontsize=15,weight="bold"); axes[1].grid(axis="y",alpha=.25)
     fig.suptitle("019：少样本目标工况标签可显著改善分类",fontsize=19,weight="bold")
-    fig.text(.5,.01,"训练用 C2 20/25 Hz 标签，30 Hz 选轮次，35 Hz 评分；探索性部署适配，不是零样本泛化。",ha="center",fontsize=10.5,color=PALETTE["red"])
+    fig.subplots_adjust(bottom=.22,top=.83,wspace=.24)
+    fig.text(.5,.045,"训练用 C2 20/25 Hz 标签，30 Hz 选轮次，35 Hz 评分；探索性部署适配，不是零样本泛化。",ha="center",fontsize=10.5,color=PALETTE["red"])
     savefig(fig,"04_019_少样本适配.png")
 
 
@@ -323,22 +325,23 @@ def chart_021(d: dict) -> None:
     df=d["021_route"]
     routes=[("W_only","CAResNet W",PALETTE["blue"]),("P_only","物理 P",PALETTE["green"]),("confidence_gate","学习门控",PALETTE["red"]),("P_fault3","类条件路由",PALETTE["purple"])]
     splits=[("calib","calib 20 Hz"),("test","test 25 Hz"),("test_ood","OOD 30/35 Hz")]
-    fig,axes=plt.subplots(1,3,figsize=(15,6),sharey=True)
+    fig,axes=plt.subplots(1,3,figsize=(15,6.5),sharey=True)
     for ax,(split,title) in zip(axes,splits):
         sub=df[df.split.eq(split)]
         vals=[]; wear=[]; file=[]
         for route,_,_ in routes:
             r=get_row(sub,route=route); vals.append(r.window_accuracy); wear.append(r.wear_recall); file.append(r.file_accuracy)
-        x=np.arange(len(routes)); bars=ax.bar(x,vals,color=[c for _,_,c in routes])
-        for i,(v,b) in enumerate(zip(vals,bars)):
-            ax.text(b.get_x()+b.get_width()/2,v+.015,f"{v:.0%}",ha="center",fontsize=9)
-        ax.set_xticks(x,[r[1] for r in routes],rotation=20,ha="right",fontsize=9); ax.set_ylim(0,1); ax.set_title(title,fontsize=13,weight="bold"); ax.grid(axis="y",alpha=.2)
+        x=np.arange(len(routes)); bars=ax.bar(x,vals,color=[c for _,_,c in routes],width=.68)
+        for v,b in zip(vals,bars):
+            ax.text(b.get_x()+b.get_width()/2,v+.014,f"{v:.0%}",ha="center",fontsize=9)
+        ax.set_xticks(x,[r[1] for r in routes],rotation=18,ha="right",fontsize=9); ax.set_ylim(0,1.12); ax.set_title(title,fontsize=13,weight="bold"); ax.grid(axis="y",alpha=.2)
         if split=="test_ood":
             for i,(wr,fr) in enumerate(zip(wear,file)):
-                ax.text(i,.04,f"file {fr:.0%}\nwear {wr:.0%}",transform=ax.get_xaxis_transform(),ha="center",va="bottom",fontsize=8,color="#374151")
+                ax.text(i,.935,f"file {fr:.0%}\nwear {wr:.0%}",transform=ax.get_xaxis_transform(),ha="center",va="top",fontsize=8,color="#374151",bbox=dict(boxstyle="round,pad=.2",fc="white",ec="none",alpha=.85))
     axes[0].set_ylabel("Window accuracy")
     fig.suptitle("021：类条件路由优于学习型标量门控（探索性）",fontsize=18,weight="bold")
-    fig.text(.5,.01,"021 使用24窗口/文件；OOD为240窗口、10条原始记录。Test/OOD已查看，需300窗口确认。",ha="center",fontsize=10.5,color=PALETTE["red"])
+    fig.subplots_adjust(bottom=.22,top=.82,wspace=.10)
+    fig.text(.5,.045,"OOD file accuracy / wear recall 标在OOD面板下方。24窗口/文件；OOD 240窗口来自10条记录；需300窗口确认。",ha="center",fontsize=10,color=PALETTE["red"])
     savefig(fig,"06_021_W_P与路由对比.png")
 
 
@@ -348,17 +351,20 @@ def chart_021_fix_harm(d: dict) -> None:
     vals=[]
     for key,label in methods:
         r=get_row(df,split="test_ood",route=key); vals.append((label,int(r.fix_vs_W),int(r.harm_vs_W)))
-    fig,ax=plt.subplots(figsize=(10,5.5))
-    y=np.arange(len(vals)); fix=[v[1] for v in vals]; harm=[-v[2] for v in vals]
-    ax.barh(y,fix,color=PALETTE["green"],label="修复：W错→新方法对")
-    ax.barh(y,harm,color=PALETTE["red"],label="伤害：W对→新方法错")
-    for i,(label,f,h) in enumerate(vals):
-        ax.text(f+1,i,str(f),va="center",fontsize=12,color=PALETTE["green"])
-        ax.text(-h-1,i,str(h),va="center",ha="right",fontsize=12,color=PALETTE["red"])
-    ax.axvline(0,color="#333",lw=.8); ax.set_yticks(y,[v[0] for v in vals]); ax.set_xlabel("OOD 窗口数（绿色向右修复，红色向左伤害）")
-    ax.set_title("021 OOD：相对 CAResNet 的逐窗口修复与伤害",fontsize=18,weight="bold")
+    fig,ax=plt.subplots(figsize=(10,5.8))
+    y=np.arange(len(vals)); h=.34
+    fixes=[v[1] for v in vals]; harms=[v[2] for v in vals]
+    ax.barh(y-h/2,fixes,height=h,color=PALETTE["green"],label="修复：W错→新方法对")
+    ax.barh(y+h/2,harms,height=h,color=PALETTE["red"],label="伤害：W对→新方法错")
+    for i,(f,damage) in enumerate(zip(fixes,harms)):
+        ax.text(f+1,i-h/2,str(f),va="center",fontsize=11,color=PALETTE["green"])
+        ax.text(damage+1,i+h/2,str(damage),va="center",fontsize=11,color=PALETTE["red"])
+    ax.set_yticks(y,[v[0] for v in vals]); ax.invert_yaxis(); ax.set_xlim(0,max(fixes)*1.18)
+    ax.set_xlabel("OOD 窗口计数（不是比例）")
+    ax.set_title("021 OOD：相对 CAResNet 的修复数与伤害数",fontsize=18,weight="bold")
     ax.legend(loc="lower right"); ax.grid(axis="x",alpha=.2)
-    fig.text(.5,.01,"240个高度相关窗口来自10条记录；此图是错误转移计数，不是独立样本统计。",ha="center",fontsize=10.5,color=PALETTE["gray"])
+    fig.subplots_adjust(bottom=.21,top=.86)
+    fig.text(.5,.045,"红色条表示新增错误计数；不表示负准确率。240个相关窗口来自10条记录，不是独立样本。",ha="center",fontsize=10,color=PALETTE["gray"])
     savefig(fig,"07_021_修复与伤害.png")
 
 

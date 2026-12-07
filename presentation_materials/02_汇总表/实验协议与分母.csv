@@ -1,5 +1,5 @@
 ﻿experiment,protocol,fit_records,selection_or_calibration,score_records,target_labels_used,records_previously_inspected,windows_per_file,score_denominator,evidence_status
-003,25-file development,see run protocol,see run protocol,test/OOD,No,historical split; verify source report,official run metrics,Macro-F1,development; mixed ID/OOD outcome
+003,historical development,see run protocol,see run protocol,test/OOD,No,historical split; inspect stage report,test n=not reported; OOD n=not reported,Macro-F1,development; mixed ID/OOD outcome
 014,25-file,condition 1 train,calib-selected,condition 1 35 Hz test / condition 2 20 Hz OOD,No,yes,300/file,1500 each,exploratory
 014,40-file,condition 1 train,condition 2 20 Hz calib,condition 2 25 / 30-35 Hz,No,yes,300/file,1500 / 3000,exploratory
 019,target supervised,C2 20/25 Hz + source replay,C2 30 Hz,C2 35 Hz,Yes,yes,300/file,1500 final,exploratory deployment adaptation
