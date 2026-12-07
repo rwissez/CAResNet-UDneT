@@ -1,0 +1,17 @@
+{
+  "status": "exploratory_nominal_speed",
+  "source_oof": "four held-out source speeds, W and P aligned by sample_id and window SHA256",
+  "physics_training": "source only",
+  "risk_training": "source OOF only",
+  "temperature": "condition-2 20 Hz calib only",
+  "test_labels_fit": false,
+  "target_adaptation": false,
+  "speed_quality_gate": "020 ch2 file audit passed 40/40; not yet coupled to per-window physical feature extraction",
+  "source_oof_fix": 23,
+  "source_oof_harm": 0,
+  "temperature_w": 9.42858887522897,
+  "temperature_p": 2.992971793941654,
+  "fusion_gate_passed": false,
+  "recommended_fallback": "W only; show P as review evidence",
+  "warning": "test/OOD files inspected previously; results exploratory, not independent confirmation"
+}

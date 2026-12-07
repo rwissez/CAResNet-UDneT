@@ -17,6 +17,8 @@ outputs/
 data/
 003/outputs/
 004/outputs/
+# 各阶段新训练缓存和权重；已有跟踪的历史结果不受影响。
+0[0-9][0-9]/outputs*/
 二期结果/
 *.zip
 *.pt

@@ -1,0 +1,7 @@
+﻿experiment,protocol,fit_records,selection_or_calibration,score_records,target_labels_used,records_previously_inspected,windows_per_file,score_denominator,evidence_status
+003,25-file development,see run protocol,see run protocol,test/OOD,No,historical split; verify source report,official run metrics,Macro-F1,development; mixed ID/OOD outcome
+014,25-file,condition 1 train,calib-selected,condition 1 35 Hz test / condition 2 20 Hz OOD,No,yes,300/file,1500 each,exploratory
+014,40-file,condition 1 train,condition 2 20 Hz calib,condition 2 25 / 30-35 Hz,No,yes,300/file,1500 / 3000,exploratory
+019,target supervised,C2 20/25 Hz + source replay,C2 30 Hz,C2 35 Hz,Yes,yes,300/file,1500 final,exploratory deployment adaptation
+020,speed audit,none; signal audit,none,40 source records,No labels,nominal speed is not ground truth,3 excerpts/file,40 files,audit only; no angle-domain result
+021,nominal speed routing,C1 source OOF,C2 20 Hz calib for temperatures,C2 25 / 30-35 Hz,No,yes,24/file,120 / 240 windows,exploratory; previously inspected

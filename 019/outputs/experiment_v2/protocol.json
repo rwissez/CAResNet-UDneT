@@ -1,0 +1,8 @@
+{
+  "source": "014 gate, 007 A head and B correction trained on condition 1",
+  "adaptation": "CAResNet head fine-tuned on condition-2 20/25 Hz files plus equal-size condition-1 source replay; B and 014 gate frozen",
+  "validation": "condition-2 30 Hz original files; epoch selection only",
+  "test": "condition-2 35 Hz original files; no gradient or epoch selection",
+  "best_epoch": 27,
+  "caveat": "same gear geometry; target test files previously inspected in project; exploratory result"
+}

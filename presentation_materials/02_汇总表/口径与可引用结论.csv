@@ -1,0 +1,11 @@
+﻿experiment,claim,status,required_qualification
+003,Stage D OOD Macro-F1 +13.12pp; test Macro-F1 -14.69pp,可讲,OOD gain came with clear test regression; combined acceptance failed
+014,25-file test 75.73% to 78.80%,可讲但需标协议,same-condition 35 Hz test; not cross-condition score
+014,"40-file test 64.93%, OOD 56.13%",可讲,cross-condition protocol; gate has negligible gain over base
+019,35 Hz accuracy 58.87% to 76.27% after adaptation,可讲但需标注,"uses target C2 20/25 labels; exploratory, not zero-shot DG"
+020,"40/40 ch2 audit passes, max nominal deviation 0.239%",可讲但需限定,consistency with nominal speed only; not angle-resampling benefit
+021,"OOD window accuracy 81.67%, 8/10 file accuracy",探索性结果,24 windows/file; previously inspected test/OOD; do not claim independent confirmation
+021,"P_fault3 fixes 69, harms 2 vs W on OOD windows",探索性结果,240 correlated windows from 10 records
+021,"learned confidence gate OOD 57.08%, wear recall 0%",负结果可讲,shows scalar risk gate does not transfer
+021,routing proves deployment-ready performance,不可讲,needs 300-window/file confirmation and new untouched data
+020,angle tracking improved classification,不可讲,angle-domain resampling and H2/H3 not complete
