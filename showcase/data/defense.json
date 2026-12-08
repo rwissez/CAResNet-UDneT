@@ -1,0 +1,808 @@
+{
+  "kpis": [
+    {
+      "key": "test40",
+      "label": "40-file 协议 · test",
+      "value": "64.9%",
+      "note": "CAResNet 波形基线",
+      "tone": "base"
+    },
+    {
+      "key": "ood40",
+      "label": "40-file 协议 · OOD",
+      "value": "56.0%",
+      "note": "工况 2，跨工况",
+      "tone": "base"
+    },
+    {
+      "key": "route",
+      "label": "021 类条件路由 · OOD 窗口",
+      "value": "81.7%",
+      "note": "24 窗口/文件，探索性",
+      "tone": "new"
+    },
+    {
+      "key": "wear",
+      "label": "wear recall（物理分支）",
+      "value": "66.7%",
+      "note": "波形基线 0%",
+      "tone": "new"
+    }
+  ],
+  "phases": [
+    {
+      "name": "一 · 基线与不确定性改造",
+      "note": "先把 CAResNet 跑通、加上温度校准与熵；再试 UDNet 的重建 / FEM / 学习型门控。",
+      "stages": [
+        {
+          "id": "001",
+          "title": "一期基础诊断与可信度实验",
+          "status": ""
+        },
+        {
+          "id": "002",
+          "title": "CAResNet-UD 与波形重建实验",
+          "status": ""
+        },
+        {
+          "id": "003",
+          "title": "Experiment 003：分阶段不确定性重建训练",
+          "status": ""
+        },
+        {
+          "id": "004",
+          "title": "不确定性门控的特征修正分类",
+          "status": ""
+        }
+      ]
+    },
+    {
+      "name": "二 · 特征修正与偏移诊断",
+      "note": "类别条件对齐、边界联合优化、可追溯三阶段；并审计特征可分性与工况偏移。",
+      "stages": [
+        {
+          "id": "005",
+          "title": "类别条件的特征域对齐",
+          "status": ""
+        },
+        {
+          "id": "006",
+          "title": "类别边界与可信决策联合优化",
+          "status": ""
+        },
+        {
+          "id": "007",
+          "title": "一次执行、三个阶段、同窗口可追溯对照",
+          "status": ""
+        },
+        {
+          "id": "008",
+          "title": "特征可分性与工况偏移审计",
+          "status": ""
+        },
+        {
+          "id": "009",
+          "title": "跨速度类别特征修正",
+          "status": ""
+        },
+        {
+          "id": "010",
+          "title": "门控前的收益可预测性验证",
+          "status": ""
+        }
+      ]
+    },
+    {
+      "name": "三 · 物理引导分支",
+      "note": "时域 + 阶次包络双分支、物理阶次审计、三频带证据；最后用工况 2 少样本适配。",
+      "stages": [
+        {
+          "id": "011",
+          "title": "时域 CAResNet 与阶次包络双分支",
+          "status": ""
+        },
+        {
+          "id": "012",
+          "title": "物理阶次边界审计",
+          "status": ""
+        },
+        {
+          "id": "013",
+          "title": "同一 8 转输入的物理特征五分类训练",
+          "status": ""
+        },
+        {
+          "id": "014",
+          "title": "物理上下文与不确定性条件门控",
+          "status": ""
+        },
+        {
+          "id": "015",
+          "title": "新工件物理参数映射与失配检测",
+          "status": ""
+        },
+        {
+          "id": "016",
+          "title": "三频带物理特征层修正验证",
+          "status": ""
+        },
+        {
+          "id": "017",
+          "title": "014 与完整三频带物理五分类头的双头验证",
+          "status": ""
+        },
+        {
+          "id": "018",
+          "title": "三频带完整阶次证据与五分类特征修正",
+          "status": ""
+        },
+        {
+          "id": "019",
+          "title": "向 014 加入工况 2 数据的探索性适应实验",
+          "status": ""
+        }
+      ]
+    },
+    {
+      "name": "四 · 融合、路由与工程化",
+      "note": "转速/阶次跟踪、物理引导双分支与类条件路由、记录级决策接口、healthy 专项。",
+      "stages": [
+        {
+          "id": "020",
+          "title": "转速估计与阶次跟踪",
+          "status": ""
+        },
+        {
+          "id": "021",
+          "title": "物理引导双分支与 OOF 可靠性融合",
+          "status": ""
+        },
+        {
+          "id": "022",
+          "title": "记录级不确定性与 Agent 决策接口",
+          "status": ""
+        },
+        {
+          "id": "023",
+          "title": "healthy 专项与 300 窗口路由确认",
+          "status": ""
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "实验": "003",
+      "协议": "25-file development",
+      "划分": "test",
+      "方法": "Stage A CAResNet",
+      "指标": "Macro-F1",
+      "值": "0.7201",
+      "n_files": "see 003 protocol",
+      "n_windows": "see metrics.json",
+      "证据级别": "development"
+    },
+    {
+      "实验": "003",
+      "协议": "25-file development",
+      "划分": "OOD",
+      "方法": "Stage A CAResNet",
+      "指标": "Macro-F1",
+      "值": "0.3724",
+      "n_files": "see 003 protocol",
+      "n_windows": "see metrics.json",
+      "证据级别": "development"
+    },
+    {
+      "实验": "003",
+      "协议": "25-file development",
+      "划分": "test",
+      "方法": "Stage D staged UDNet",
+      "指标": "Macro-F1",
+      "值": "0.5732",
+      "n_files": "see 003 protocol",
+      "n_windows": "see metrics.json",
+      "证据级别": "negative trade-off"
+    },
+    {
+      "实验": "003",
+      "协议": "25-file development",
+      "划分": "OOD",
+      "方法": "Stage D staged UDNet",
+      "指标": "Macro-F1",
+      "值": "0.5036",
+      "n_files": "see 003 protocol",
+      "n_windows": "see metrics.json",
+      "证据级别": "negative trade-off"
+    },
+    {
+      "实验": "014",
+      "协议": "25-file protocol",
+      "划分": "test",
+      "方法": "014 gate",
+      "指标": "Accuracy",
+      "值": "0.788",
+      "n_files": "5",
+      "n_windows": "1500",
+      "证据级别": "exploratory"
+    },
+    {
+      "实验": "014",
+      "协议": "25-file protocol",
+      "划分": "test",
+      "方法": "014 gate",
+      "指标": "Macro-F1",
+      "值": "0.7552554583140989",
+      "n_files": "5",
+      "n_windows": "1500",
+      "证据级别": "exploratory"
+    },
+    {
+      "实验": "014",
+      "协议": "25-file protocol",
+      "划分": "OOD",
+      "方法": "014 gate",
+      "指标": "Accuracy",
+      "值": "0.568",
+      "n_files": "5",
+      "n_windows": "1500",
+      "证据级别": "exploratory"
+    },
+    {
+      "实验": "014",
+      "协议": "25-file protocol",
+      "划分": "OOD",
+      "方法": "014 gate",
+      "指标": "Macro-F1",
+      "值": "0.5269459225869039",
+      "n_files": "5",
+      "n_windows": "1500",
+      "证据级别": "exploratory"
+    },
+    {
+      "实验": "014",
+      "协议": "40-file protocol",
+      "划分": "test",
+      "方法": "014 gate",
+      "指标": "Accuracy",
+      "值": "0.6493333333333333",
+      "n_files": "5",
+      "n_windows": "1500",
+      "证据级别": "exploratory"
+    },
+    {
+      "实验": "014",
+      "协议": "40-file protocol",
+      "划分": "test",
+      "方法": "014 gate",
+      "指标": "Macro-F1",
+      "值": "0.5819372312416571",
+      "n_files": "5",
+      "n_windows": "1500",
+      "证据级别": "exploratory"
+    },
+    {
+      "实验": "014",
+      "协议": "40-file protocol",
+      "划分": "OOD",
+      "方法": "014 gate",
+      "指标": "Accuracy",
+      "值": "0.5613333333333334",
+      "n_files": "10",
+      "n_windows": "3000",
+      "证据级别": "exploratory"
+    },
+    {
+      "实验": "014",
+      "协议": "40-file protocol",
+      "划分": "OOD",
+      "方法": "014 gate",
+      "指标": "Macro-F1",
+      "值": "0.5110729758499459",
+      "n_files": "10",
+      "n_windows": "3000",
+      "证据级别": "exploratory"
+    },
+    {
+      "实验": "014",
+      "协议": "external C2 25 Hz",
+      "划分": "external",
+      "方法": "A",
+      "指标": "Accuracy",
+      "值": "0.53",
+      "n_files": "5",
+      "n_windows": "1500",
+      "证据级别": "exploratory; raw ECE"
+    },
+    {
+      "实验": "014",
+      "协议": "external C2 25 Hz",
+      "划分": "external",
+      "方法": "gate014",
+      "指标": "Accuracy",
+      "值": "0.546",
+      "n_files": "5",
+      "n_windows": "1500",
+      "证据级别": "exploratory; raw ECE"
+    },
+    {
+      "实验": "019",
+      "协议": "target-supervised adaptation",
+      "划分": "speed30_val",
+      "方法": "adapted_A",
+      "指标": "Accuracy",
+      "值": "0.8193333333333334",
+      "n_files": "5",
+      "n_windows": "1500",
+      "证据级别": "exploratory; target labels used"
+    },
+    {
+      "实验": "019",
+      "协议": "target-supervised adaptation",
+      "划分": "speed30_val",
+      "方法": "adapted_A",
+      "指标": "Wear recall",
+      "值": "0.6733333333333333",
+      "n_files": "5",
+      "n_windows": "1500",
+      "证据级别": "exploratory; target labels used"
+    },
+    {
+      "实验": "019",
+      "协议": "target-supervised adaptation",
+      "划分": "speed30_val",
+      "方法": "adapted_014",
+      "指标": "Accuracy",
+      "值": "0.8253333333333334",
+      "n_files": "5",
+      "n_windows": "1500",
+      "证据级别": "exploratory; target labels used"
+    },
+    {
+      "实验": "019",
+      "协议": "target-supervised adaptation",
+      "划分": "speed30_val",
+      "方法": "adapted_014",
+      "指标": "Wear recall",
+      "值": "0.6733333333333333",
+      "n_files": "5",
+      "n_windows": "1500",
+      "证据级别": "exploratory; target labels used"
+    },
+    {
+      "实验": "019",
+      "协议": "target-supervised adaptation",
+      "划分": "speed35_test",
+      "方法": "adapted_A",
+      "指标": "Accuracy",
+      "值": "0.7533333333333333",
+      "n_files": "5",
+      "n_windows": "1500",
+      "证据级别": "exploratory; target labels used"
+    },
+    {
+      "实验": "019",
+      "协议": "target-supervised adaptation",
+      "划分": "speed35_test",
+      "方法": "adapted_A",
+      "指标": "Wear recall",
+      "值": "0.1833333333333333",
+      "n_files": "5",
+      "n_windows": "1500",
+      "证据级别": "exploratory; target labels used"
+    },
+    {
+      "实验": "019",
+      "协议": "target-supervised adaptation",
+      "划分": "speed35_test",
+      "方法": "adapted_014",
+      "指标": "Accuracy",
+      "值": "0.7626666666666667",
+      "n_files": "5",
+      "n_windows": "1500",
+      "证据级别": "exploratory; target labels used"
+    },
+    {
+      "实验": "019",
+      "协议": "target-supervised adaptation",
+      "划分": "speed35_test",
+      "方法": "adapted_014",
+      "指标": "Wear recall",
+      "值": "0.1833333333333333",
+      "n_files": "5",
+      "n_windows": "1500",
+      "证据级别": "exploratory; target labels used"
+    },
+    {
+      "实验": "021",
+      "协议": "24 windows/file",
+      "划分": "test",
+      "方法": "W_only",
+      "指标": "Window accuracy",
+      "值": "0.6416666666666667",
+      "n_files": "5",
+      "n_windows": "120",
+      "证据级别": "exploratory; previously inspected"
+    },
+    {
+      "实验": "021",
+      "协议": "24 windows/file",
+      "划分": "test",
+      "方法": "W_only",
+      "指标": "File accuracy",
+      "值": "0.6",
+      "n_files": "5",
+      "n_windows": "120",
+      "证据级别": "exploratory; previously inspected"
+    },
+    {
+      "实验": "021",
+      "协议": "24 windows/file",
+      "划分": "test",
+      "方法": "W_only",
+      "指标": "Wear recall",
+      "值": "0.0",
+      "n_files": "5",
+      "n_windows": "120",
+      "证据级别": "exploratory; previously inspected"
+    },
+    {
+      "实验": "021",
+      "协议": "24 windows/file",
+      "划分": "test",
+      "方法": "P_only",
+      "指标": "Window accuracy",
+      "值": "0.6666666666666666",
+      "n_files": "5",
+      "n_windows": "120",
+      "证据级别": "exploratory; previously inspected"
+    },
+    {
+      "实验": "021",
+      "协议": "24 windows/file",
+      "划分": "test",
+      "方法": "P_only",
+      "指标": "File accuracy",
+      "值": "0.8",
+      "n_files": "5",
+      "n_windows": "120",
+      "证据级别": "exploratory; previously inspected"
+    },
+    {
+      "实验": "021",
+      "协议": "24 windows/file",
+      "划分": "test",
+      "方法": "P_only",
+      "指标": "Wear recall",
+      "值": "0.5",
+      "n_files": "5",
+      "n_windows": "120",
+      "证据级别": "exploratory; previously inspected"
+    },
+    {
+      "实验": "021",
+      "协议": "24 windows/file",
+      "划分": "test",
+      "方法": "confidence_gate",
+      "指标": "Window accuracy",
+      "值": "0.6333333333333333",
+      "n_files": "5",
+      "n_windows": "120",
+      "证据级别": "exploratory; previously inspected"
+    },
+    {
+      "实验": "021",
+      "协议": "24 windows/file",
+      "划分": "test",
+      "方法": "confidence_gate",
+      "指标": "File accuracy",
+      "值": "0.8",
+      "n_files": "5",
+      "n_windows": "120",
+      "证据级别": "exploratory; previously inspected"
+    },
+    {
+      "实验": "021",
+      "协议": "24 windows/file",
+      "划分": "test",
+      "方法": "confidence_gate",
+      "指标": "Wear recall",
+      "值": "0.0416666666666666",
+      "n_files": "5",
+      "n_windows": "120",
+      "证据级别": "exploratory; previously inspected"
+    },
+    {
+      "实验": "021",
+      "协议": "24 windows/file",
+      "划分": "test",
+      "方法": "P_fault3",
+      "指标": "Window accuracy",
+      "值": "0.8583333333333333",
+      "n_files": "5",
+      "n_windows": "120",
+      "证据级别": "exploratory; previously inspected"
+    },
+    {
+      "实验": "021",
+      "协议": "24 windows/file",
+      "划分": "test",
+      "方法": "P_fault3",
+      "指标": "File accuracy",
+      "值": "1.0",
+      "n_files": "5",
+      "n_windows": "120",
+      "证据级别": "exploratory; previously inspected"
+    },
+    {
+      "实验": "021",
+      "协议": "24 windows/file",
+      "划分": "test",
+      "方法": "P_fault3",
+      "指标": "Wear recall",
+      "值": "0.5",
+      "n_files": "5",
+      "n_windows": "120",
+      "证据级别": "exploratory; previously inspected"
+    },
+    {
+      "实验": "021",
+      "协议": "24 windows/file",
+      "划分": "test_ood",
+      "方法": "W_only",
+      "指标": "Window accuracy",
+      "值": "0.5375",
+      "n_files": "10",
+      "n_windows": "240",
+      "证据级别": "exploratory; previously inspected"
+    },
+    {
+      "实验": "021",
+      "协议": "24 windows/file",
+      "划分": "test_ood",
+      "方法": "W_only",
+      "指标": "File accuracy",
+      "值": "0.5",
+      "n_files": "10",
+      "n_windows": "240",
+      "证据级别": "exploratory; previously inspected"
+    },
+    {
+      "实验": "021",
+      "协议": "24 windows/file",
+      "划分": "test_ood",
+      "方法": "W_only",
+      "指标": "Wear recall",
+      "值": "0.0",
+      "n_files": "10",
+      "n_windows": "240",
+      "证据级别": "exploratory; previously inspected"
+    },
+    {
+      "实验": "021",
+      "协议": "24 windows/file",
+      "划分": "test_ood",
+      "方法": "P_only",
+      "指标": "Window accuracy",
+      "值": "0.7166666666666667",
+      "n_files": "10",
+      "n_windows": "240",
+      "证据级别": "exploratory; previously inspected"
+    },
+    {
+      "实验": "021",
+      "协议": "24 windows/file",
+      "划分": "test_ood",
+      "方法": "P_only",
+      "指标": "File accuracy",
+      "值": "0.7",
+      "n_files": "10",
+      "n_windows": "240",
+      "证据级别": "exploratory; previously inspected"
+    },
+    {
+      "实验": "021",
+      "协议": "24 windows/file",
+      "划分": "test_ood",
+      "方法": "P_only",
+      "指标": "Wear recall",
+      "值": "0.6666666666666666",
+      "n_files": "10",
+      "n_windows": "240",
+      "证据级别": "exploratory; previously inspected"
+    },
+    {
+      "实验": "021",
+      "协议": "24 windows/file",
+      "划分": "test_ood",
+      "方法": "confidence_gate",
+      "指标": "Window accuracy",
+      "值": "0.5708333333333333",
+      "n_files": "10",
+      "n_windows": "240",
+      "证据级别": "exploratory; previously inspected"
+    },
+    {
+      "实验": "021",
+      "协议": "24 windows/file",
+      "划分": "test_ood",
+      "方法": "confidence_gate",
+      "指标": "File accuracy",
+      "值": "0.6",
+      "n_files": "10",
+      "n_windows": "240",
+      "证据级别": "exploratory; previously inspected"
+    },
+    {
+      "实验": "021",
+      "协议": "24 windows/file",
+      "划分": "test_ood",
+      "方法": "confidence_gate",
+      "指标": "Wear recall",
+      "值": "0.0",
+      "n_files": "10",
+      "n_windows": "240",
+      "证据级别": "exploratory; previously inspected"
+    },
+    {
+      "实验": "021",
+      "协议": "24 windows/file",
+      "划分": "test_ood",
+      "方法": "P_fault3",
+      "指标": "Window accuracy",
+      "值": "0.8166666666666667",
+      "n_files": "10",
+      "n_windows": "240",
+      "证据级别": "exploratory; previously inspected"
+    },
+    {
+      "实验": "021",
+      "协议": "24 windows/file",
+      "划分": "test_ood",
+      "方法": "P_fault3",
+      "指标": "File accuracy",
+      "值": "0.8",
+      "n_files": "10",
+      "n_windows": "240",
+      "证据级别": "exploratory; previously inspected"
+    },
+    {
+      "实验": "021",
+      "协议": "24 windows/file",
+      "划分": "test_ood",
+      "方法": "P_fault3",
+      "指标": "Wear recall",
+      "值": "0.6666666666666666",
+      "n_files": "10",
+      "n_windows": "240",
+      "证据级别": "exploratory; previously inspected"
+    }
+  ],
+  "charts": [
+    {
+      "file": "01_研究进展总览.png",
+      "num": "01",
+      "title": "研究进展总览"
+    },
+    {
+      "file": "02_003_ID与OOD权衡.png",
+      "num": "02",
+      "title": "003 · ID与OOD权衡"
+    },
+    {
+      "file": "03_014_不同协议结果.png",
+      "num": "03",
+      "title": "014 · 不同协议结果"
+    },
+    {
+      "file": "04_019_少样本适配.png",
+      "num": "04",
+      "title": "019 · 少样本适配"
+    },
+    {
+      "file": "05_020_转速审计.png",
+      "num": "05",
+      "title": "020 · 转速审计"
+    },
+    {
+      "file": "06_021_W_P与路由对比.png",
+      "num": "06",
+      "title": "021 · W · P与路由对比"
+    },
+    {
+      "file": "07_021_修复与伤害.png",
+      "num": "07",
+      "title": "021 · 修复与伤害"
+    }
+  ],
+  "qa": [
+    {
+      "q": "021 的 81.7% 是不是最终结果？",
+      "a": "不是。它来自每文件 24 个对齐窗口、10 条 OOD 原始记录；这些 test/OOD 文件此前已在项目中查看，属于探索性结果。下一步扩展到 300 窗口/文件，并冻结规则后再确认。"
+    },
+    {
+      "q": "为什么不直接用参考论文的置信度融合？",
+      "a": "参考式权重以两个 softmax 最大值计算，假定两分支置信度可比。当前波形分支在错误样本上仍可能过度自信，学习型标量门控也未迁移。实际观察到类条件错误结构，因此当前候选是按分支的类别专长路由，而不是声称论文公式已经复现成功。"
+    },
+    {
+      "q": "类条件路由是不是原创？",
+      "a": "双分支与物理特征是借鉴，不能冒称原创。类条件路由是针对当前数据误差结构形成的工程策略，但仅靠 if-else 还不足以构成完整研究贡献；还需 300 窗口确认和 022 的记录级拒判/风险控制验证。"
+    },
+    {
+      "q": "UDNet 是否被删除？",
+      "a": "UDNet 的重建、FEM 特征修正和学习型特征门控已经从分类主线降级，因为现有结果没有证明稳定增益。不确定性分解和校准思想仍可作为 022 的候选；若不能改善风险—覆盖率，也会从最终系统中删除。"
+    },
+    {
+      "q": "019 是否使用了测试域标签？",
+      "a": "019 是目标工况少样本适配：用 C2 20/25 Hz 标签训练，30 Hz 选择轮次，35 Hz 评分。因此它是使用目标标签的部署模式，不是零样本跨域泛化，结果也属于探索性。"
+    },
+    {
+      "q": "020 是否证明角度域重采样有效？",
+      "a": "没有。020 当前只审计 ch2 与名义转速的一致性：40/40 通过、最大偏差 0.239%。角度域重采样、谱峰锐度和下游分类尚未验证。"
+    },
+    {
+      "q": "021 的窗口数能当成统计样本量吗？",
+      "a": "不能。窗口来自同一原始记录，存在相关性。统计上独立单位主要是原始文件，OOD 只有 10 条记录；窗口指标只能描述这批记录中的窗口表现，不能当作独立样本置信区间。"
+    },
+    {
+      "q": "014 的 78.8% 和 40-file 64.9% 矛盾吗？",
+      "a": "不矛盾，协议不同。78.8% 来自 25-file 协议的同工况 35 Hz test；64.9% 来自 40-file 协议的工况二 25 Hz test。必须分开报告。"
+    },
+    {
+      "q": "当前系统什么时候请求人工？",
+      "a": "022 仍在设计。当前建议的触发包括 W/P 分歧、healthy 低置信、物理证据无效、工况漂移高或预期错误代价超过人工复核成本。阈值需要由记录级 calib 与风险—覆盖率评价确定，不能现在声称已校准。"
+    },
+    {
+      "q": "目前可部署吗？",
+      "a": "目前不能宣称跨工况全自动部署。可以演示离线分类和物理证据辅助；对 healthy、分支分歧和高漂移记录应建议人工复核。还缺 300 窗口确认、记录级风险控制和新独立记录验证。"
+    },
+    {
+      "q": "论文报告 92.23%，为什么你们只有 81.7%？",
+      "a": "数据量、模型、工况和协议不同，不能直接比较。论文结果用于文献背景；项目主要比较相同项目数据上的波形分支、物理分支、标量门控和类条件路由。"
+    },
+    {
+      "q": "你们的核心贡献怎么表述最稳妥？",
+      "a": "当前最稳妥表述是：完成跨工况物理双分支的探索性实现，发现学习型标量门控未迁移，并观察到类条件路由在现有 24-window/file 探索协议上改善了窗口和文件表现；正在验证其稳定性与记录级拒判价值。不要提前称已完成生产级可信 Agent。"
+    }
+  ],
+  "can_say": [
+    "003 staged UDNet 在该开发协议中提升了 OOD Macro-F1，但降低 test Macro-F1；联合验收条件未通过。",
+    "014 在 25-file 同工况 test 从 75.73% 到 78.80%；不能当跨工况成绩。",
+    "014 在 40-file 跨工况上 test 64.93%、OOD 56.13%，相对基线增益很小。",
+    "019 35 Hz 从未适配的 58.87% 到 76.27%；使用了目标工况标签，属少样本部署适配。",
+    "020 ch2 与 nominal speed 的审计通过 40/40；角度域效果未验证。",
+    "021 P_fault3 在24窗口/文件探索数据中 OOD 81.67%、文件级8/10，wear recall 66.67%；需300窗口确认。"
+  ],
+  "cannot_say": [
+    "“021 已证明跨工况部署稳定/泛化成立。”",
+    "“019 是零样本跨域泛化。”",
+    "“020 已证明 COT 或角度域分类有效。”",
+    "“014 的 78.8% 是跨工况结果。”",
+    "“窗口数就是独立样本量/置信区间。”",
+    "“项目已完成统计校准的自动人工分流 Agent。”",
+    "“我们的物理双分支架构是原创。”——双分支及 PGF 类物理特征明确受文献启发。"
+  ],
+  "limits": [
+    "WT-Planetary 当前共 40 条原始记录，5 类、工况 1/2、20/25/30/35 Hz；几何参数只有一套（sun 28、ring 100、4 planets）。",
+    "007/014 的部分结果为 300 窗口/文件；021 routing 为 24 窗口/文件。窗口来自同一记录，不是相互独立样本。",
+    "所有图表都应同时标注窗口数和原始文件数；涉及推断时以文件为主要独立单位。",
+    "014 25-file：test 是工况 1、35 Hz；不能说成跨工况 test。",
+    "014 40-file：工况 1 训练，工况 2 的 20 Hz 校准、25 Hz test、30/35 Hz OOD。",
+    "019：目标工况 20/25 Hz 标签参与适配，30 Hz 选择、35 Hz 评分；属于 target-supervised adaptation。",
+    "021：W/P 与 sample_id、SHA256 对齐，每文件 24 窗口；routing result 是探索性分析。"
+  ],
+  "protocol": {
+    "data": "WT-Planetary 40 条原始记录，5 类故障 × 工况 1/2 × 20/25/30/35 Hz",
+    "main": "工况 1 的 20 条训练；工况 2 的 20 Hz 5 条校准、25 Hz 5 条 test、30/35 Hz 10 条 OOD",
+    "history": "另有 25-file 历史协议（工况 1 内 20/25 训练、30 校准、35 test），不能与 40-file 混比",
+    "unit": "统计独立单位是原始文件；窗口来自同一记录，不是独立样本"
+  },
+  "script": [
+    "项目以 CAResNet 为波形基线；尝试过 UDNet 的不确定性与特征增强思路；同时引入物理引导双分支文献中的阶次证据与融合思路。这里需要说明，双分支和物理特征类别是借鉴，项目要证明的是这些方法在当前数据协议下是否有效，以及怎样形成适合工程决策的系统。",
+    "CAResNet 在 40-file 协议的 test accuracy 为 64.93%，OOD 为 55.97%，跨工况 wear recall 为 0%。014 物理门控在历史 25-file 同工况 test 上为 78.80%，基线为 75.73%；但在 40-file 跨工况协议里，gate test 64.93%、OOD 56.13%，相对基线几乎没有提升。这说明同工况效果不能代替跨工况结果。",
+    "少样本适配 019 用工况二 20/25 Hz 标签微调分类头，并用 30 Hz 选轮次、35 Hz 评分。35 Hz accuracy 从未适配的约 58.9% 提升到 76.27%，wear recall 从 0 提高到 18.33%。这是有目标工况标签的部署适配，不是零样本泛化。",
+    "021 中，物理分支在每文件 24 个对齐窗口的探索实验里，OOD accuracy 为 71.67%，wear recall 66.67%；学习型标量门控只有 57.08%、wear recall 0。我们进一步根据两分支的类别专长做固定类条件路由：物理分支预测 broken、missing-tooth 或 wear 时采用 P，否则采用波形 W。OOD window accuracy 为 81.67%，文件级为 8/10；相对 W 修复 69 个窗口、伤害 2 个，wear recall 66.67%。这仍是探索性证据：测试数据此前已查看，而且 P 只有 24 窗口/文件，不能称最终确认。",
+    "020 的 ch2 审计中，40/40 条记录通过预设质量门，最大偏差为 0.239%，最小基频 SNR 为 68.6 dB。它只能说明 ch2 与文件名义转速一致，不能证明角度域重采样或分类性能已经提升。",
+    "我们当前的目标不是声称模型已经解决所有故障，而是建立一个证据边界明确的工程流程：哪些类别和工况可以自动处理，哪些情况应该保守地请求人工。谢谢。"
+  ]
+}

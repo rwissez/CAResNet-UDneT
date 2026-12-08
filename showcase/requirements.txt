@@ -1,0 +1,12 @@
+# 答辩展示前端需要的依赖
+# 安装：python -m pip install -r showcase/requirements.txt
+streamlit>=1.36
+numpy>=1.24
+pandas>=2.0
+matplotlib>=3.7
+scipy>=1.10
+scikit-learn>=1.3
+# 只有「在线诊断」页需要 torch；只装 CPU 版即可：
+#   python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+tqdm>=4.65
+torch>=2.1

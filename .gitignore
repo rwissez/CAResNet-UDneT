@@ -14,7 +14,7 @@ data/raw/
 # 训练产物
 outputs/
 015/**/outputs*/
-data/
+/data/
 003/outputs/
 004/outputs/
 # 各阶段新训练缓存和权重；已有跟踪的历史结果不受影响。
