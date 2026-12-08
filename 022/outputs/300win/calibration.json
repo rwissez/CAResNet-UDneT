@@ -1,0 +1,12 @@
+{
+  "aggregation": "B",
+  "tau_entropy": 0.8889912707641244,
+  "c_review": 1.5,
+  "q95_shift_relative": 7.793473775131019,
+  "phys_distance_cap": 1.6563264716134858,
+  "conformal_q_1_minus_p": 0.8452370152194656,
+  "calib_coverage": 0.2,
+  "calib_risk": 0.0,
+  "n_calib_records": 5,
+  "note": "all thresholds fitted on calib only"
+}

@@ -1,0 +1,16 @@
+{
+  "status": "exploratory_nominal_speed",
+  "windows_per_file": 300,
+  "derivation": "021/train.py functions reused verbatim; only the 480-window coverage check parameterised to 300/file",
+  "source_oof": "four held-out source speeds, W and P aligned by sample_id and window SHA256",
+  "physics_training": "source only",
+  "risk_training": "source OOF only",
+  "temperature": "condition-2 20 Hz calib only",
+  "test_labels_fit": false,
+  "target_adaptation": false,
+  "source_oof_fix": 602,
+  "source_oof_harm": 7,
+  "temperature_w": 4.912348490567132,
+  "temperature_p": 3.079309075562901,
+  "warning": "test/OOD files inspected previously; results exploratory, not independent confirmation"
+}

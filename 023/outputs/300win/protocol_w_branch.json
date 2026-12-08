@@ -1,0 +1,25 @@
+{
+  "window_length": 2048,
+  "window_stride": 1024,
+  "windows_per_file": 300,
+  "normalize": "per_window_std",
+  "model": "caresnet",
+  "head": "flatten",
+  "epochs": 40,
+  "lr": 0.0002,
+  "batch": 64,
+  "oof": "leave-one-speed-out over train (4 folds)",
+  "folds": [
+    20,
+    25,
+    30,
+    35
+  ],
+  "sha_parity_016": {
+    "file": "N2_20.MAT",
+    "n_raw": 300,
+    "n_export": 300,
+    "match": true
+  },
+  "target_labels_used": false
+}
