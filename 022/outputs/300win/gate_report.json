@@ -1,0 +1,111 @@
+{
+  "summary": {
+    "source_oof": {
+      "tag": "source_oof",
+      "n_records": 20,
+      "record_acc": 1.0,
+      "coverage": 0.65,
+      "selective_risk": 0.0,
+      "wear_review_rate": 0.25,
+      "healthy_review_rate": 1.0,
+      "reasons_coverage": 1.0
+    },
+    "calib": {
+      "tag": "calib",
+      "n_records": 5,
+      "record_acc": 0.8,
+      "coverage": 0.2,
+      "selective_risk": 0.0,
+      "wear_review_rate": 1.0,
+      "healthy_review_rate": 1.0,
+      "reasons_coverage": 1.0
+    },
+    "test": {
+      "tag": "test",
+      "n_records": 5,
+      "record_acc": 0.8,
+      "coverage": 0.4,
+      "selective_risk": 0.0,
+      "wear_review_rate": 1.0,
+      "healthy_review_rate": 1.0,
+      "reasons_coverage": 1.0
+    },
+    "test_ood": {
+      "tag": "test_ood",
+      "n_records": 10,
+      "record_acc": 0.9,
+      "coverage": 0.5,
+      "selective_risk": 0.0,
+      "wear_review_rate": 1.0,
+      "healthy_review_rate": 1.0,
+      "reasons_coverage": 1.0
+    }
+  },
+  "gates": {
+    "gate1_selective_risk_le_10pct": {
+      "value": 0.0,
+      "coverage": 0.5,
+      "pass": true
+    },
+    "gate2_wear_review_ge_80pct": {
+      "value": 1.0,
+      "pass": true
+    },
+    "gate2b_healthy_review_ge_80pct": {
+      "value": 1.0,
+      "pass": true
+    },
+    "gate3_aurc_better_than_maxp": {
+      "ood": {
+        "aurc_entropy": 0.0286,
+        "aurc_maxp": 0.005
+      },
+      "pass": false
+    },
+    "gate4_two_independent_signals": {
+      "note": "requires alea/epi or shift AUROC >= 0.65; reported separately",
+      "shift_auroc": null,
+      "pass": null
+    },
+    "gate5_reasons_cover_90pct_reviews": {
+      "value": 1.0,
+      "pass": true
+    }
+  },
+  "aurc": {
+    "test": {
+      "aurc_entropy": 0.02,
+      "aurc_maxp": 0.02
+    },
+    "test_ood": {
+      "aurc_entropy": 0.0286,
+      "aurc_maxp": 0.005
+    }
+  },
+  "calibration": {
+    "aggregation": "B",
+    "tau_entropy": 0.8889912707641244,
+    "c_review": 1.5,
+    "q95_shift_relative": 7.793473775131019,
+    "phys_distance_cap": 1.6563264716134858,
+    "conformal_q_1_minus_p": 0.8452370152194656,
+    "calib_coverage": 0.2,
+    "calib_risk": 0.0,
+    "n_calib_records": 5,
+    "note": "all thresholds fitted on calib only"
+  },
+  "sensitivity_no_shift_gate": [
+    {
+      "split": "test",
+      "coverage": 0.4,
+      "selective_risk": 0.0,
+      "record_acc": 0.8
+    },
+    {
+      "split": "test_ood",
+      "coverage": 0.5,
+      "selective_risk": 0.0,
+      "record_acc": 0.9
+    }
+  ]
+}

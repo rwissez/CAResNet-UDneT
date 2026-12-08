@@ -1,0 +1,10 @@
+{
+  "route": "P_fault3: P if pred_P in {broken, missing_tooth, wear}, else W",
+  "selection_basis": "source OOF class specialization + physical mechanism",
+  "target_labels_used_for_selection": false,
+  "source_windows": 480,
+  "target_windows": 120,
+  "ood_windows": 240,
+  "windows_per_file": 24,
+  "caveat": "target records previously inspected; exploratory, not independent confirmation"
+}
