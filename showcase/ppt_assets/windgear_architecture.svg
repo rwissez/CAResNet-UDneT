@@ -1,0 +1,300 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <style>
+      .font-sans { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Arial, sans-serif; }
+      .title { font-size: 23px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 13px; font-weight: 400; fill: #475569; }
+      .stage-hdr { font-size: 15px; font-weight: 700; }
+      .box-title { font-size: 14px; font-weight: 700; fill: #0F172A; }
+      .box-body { font-size: 12px; font-weight: 400; fill: #334155; }
+      .box-mono { font-size: 11.5px; font-weight: 600; fill: #1E293B; }
+      .badge-txt { font-size: 11.5px; font-weight: 700; }
+      .legend-txt { font-size: 12px; font-weight: 500; fill: #334155; }
+    </style>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="1600" height="900" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="28" y="38" class="font-sans title">WindGear 总体架构流程：物理引导分层融合 × 联合不确定性 × 成本感知智能体（Hier-SOIP v2.0.0）</text>
+  <text x="28" y="61" class="font-sans subtitle">面向工程域可信故障诊断：解决跨工况/高转速失效、物理带宽约束、概率校准失真与高危故障误放行问题</text>
+  <rect x="1328" y="20" width="244" height="32" rx="16" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="1450" y="40" text-anchor="middle" class="font-sans badge-txt" fill="#1D4ED8">冻结引擎 v2.0.0 · 全量 0/80 误放行</text>
+
+  <!-- ==================== STAGE 1: INPUT & PHYSICS GATING ==================== -->
+  <rect x="24" y="96" width="252" height="726" rx="14" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+  <rect x="24" y="96" width="252" height="34" rx="14" fill="#E2E8F0"/>
+  <rect x="24" y="116" width="252" height="14" fill="#E2E8F0"/>
+  <text x="150" y="119" text-anchor="middle" class="font-sans stage-hdr" fill="#1E293B">① 工程输入与物理门控</text>
+
+  <!-- 1A Raw Input -->
+  <rect x="40" y="144" width="220" height="84" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="1.3" filter="url(#cardShadow)"/>
+  <text x="150" y="167" text-anchor="middle" class="font-sans box-title">原始双通道振动 [T, 2]</text>
+  <text x="150" y="187" text-anchor="middle" class="font-sans box-body">+ 手动输入转速 speed_hz &gt; 0</text>
+  <text x="150" y="207" text-anchor="middle" class="font-sans box-body" fill="#64748B">（无自动键相 · 批处理文件入口）</text>
+
+  <line x1="150" y1="228" x2="150" y2="250" stroke="#475569" stroke-width="1.8" marker-end="url(#arrowSlate)"/>
+
+  <!-- 1B Hard Quality Gate -->
+  <rect x="40" y="254" width="220" height="98" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.3" filter="url(#cardShadow)"/>
+  <text x="150" y="276" text-anchor="middle" class="font-sans box-title" fill="#B91C1C">信号质量硬拦截门控</text>
+  <text x="150" y="296" text-anchor="middle" class="font-sans box-body">• 拦截 NaN / Inf 与零方差断线</text>
+  <text x="150" y="315" text-anchor="middle" class="font-sans box-body">• Nyquist 硬限：fs &gt; 12,600 Hz</text>
+  <text x="150" y="334" text-anchor="middle" class="font-sans box-body">• &gt;35 Hz 标注实验性工况告警</text>
+
+  <!-- Split down -->
+  <path d="M 150 352 L 150 370 L 150 384" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrowSlate)"/>
+
+  <!-- 1C Waveform Windowing -->
+  <rect x="40" y="388" width="220" height="114" rx="10" fill="#FFFFFF" stroke="#6366F1" stroke-width="1.4" filter="url(#cardShadow)"/>
+  <text x="150" y="411" text-anchor="middle" class="font-sans box-title" fill="#4338CA">波形滑窗切片（CH0）</text>
+  <text x="150" y="433" text-anchor="middle" class="font-sans box-mono">window_length = 4096 点</text>
+  <text x="150" y="452" text-anchor="middle" class="font-sans box-mono">window_stride = 2048 点</text>
+  <text x="150" y="473" text-anchor="middle" class="font-sans box-body">单窗标准归一化 → 深度网络</text>
+  <text x="150" y="490" text-anchor="middle" class="font-sans box-body" fill="#64748B">对齐起点 window_starts[i]</text>
+
+  <!-- Split to 1D -->
+  <path d="M 150 502 L 150 536" fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrowSlate)"/>
+
+  <!-- 1D Centered 8-Rev Physics -->
+  <rect x="40" y="540" width="220" height="146" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.4" filter="url(#cardShadow)"/>
+  <text x="150" y="563" text-anchor="middle" class="font-sans box-title" fill="#0F766E">居中 8 转物理阶次特征</text>
+  <text x="150" y="585" text-anchor="middle" class="font-sans box-body">双通道 CH0+CH1 角域对齐</text>
+  <text x="150" y="605" text-anchor="middle" class="font-sans box-body">三频带 400–6300 Hz 包络解调</text>
+  <text x="150" y="625" text-anchor="middle" class="font-sans box-mono">60 维物理阶次特征向量</text>
+  <text x="150" y="646" text-anchor="middle" class="font-sans box-body" fill="#0F766E">（行星架 0.21875X / 太阳轮 3.125X）</text>
+  <text x="150" y="666" text-anchor="middle" class="font-sans box-body" fill="#64748B">WT-Planetary 运动学先验绑定</text>
+
+  <!-- 1E Bottom Boundary Pill -->
+  <rect x="40" y="708" width="220" height="96" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="150" y="730" text-anchor="middle" class="font-sans box-title" fill="#1E40AF">最小物理时长与输入格式</text>
+  <text x="150" y="751" text-anchor="middle" class="font-sans box-body">支持 .MAT / .NPY / .NPZ / .CSV</text>
+  <text x="150" y="771" text-anchor="middle" class="font-sans box-body">T ≥ max(4096, ceil(8·fs/speed))</text>
+  <text x="150" y="791" text-anchor="middle" class="font-sans box-body" fill="#475569">严防短窗截断低转速周期</text>
+
+  <!-- ==================== STAGE 2A: WAVEFORM BRANCH (TOP) ==================== -->
+  <rect x="304" y="96" width="456" height="296" rx="14" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.6"/>
+  <rect x="304" y="96" width="456" height="34" rx="14" fill="#C7D2FE"/>
+  <rect x="304" y="116" width="456" height="14" fill="#C7D2FE"/>
+  <text x="532" y="119" text-anchor="middle" class="font-sans stage-hdr" fill="#312E81">②-A 波形分支（冻结主干 · 专注 G2 正常 vs 齿根裂纹）</text>
+
+  <!-- W_backbone -->
+  <rect x="322" y="144" width="188" height="108" rx="10" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.4" filter="url(#cardShadow)"/>
+  <text x="416" y="167" text-anchor="middle" class="font-sans box-title" fill="#3730A3">冻结 1D CAResNet 主干</text>
+  <text x="416" y="189" text-anchor="middle" class="font-sans box-mono">输入 [B, 1, 4096]</text>
+  <text x="416" y="209" text-anchor="middle" class="font-sans box-mono">共享特征 [B, 192, 64]</text>
+  <text x="416" y="232" text-anchor="middle" class="font-sans box-body" fill="#64748B">零 CNN 重训 · 防小样本过拟合</text>
+
+  <line x1="510" y1="198" x2="532" y2="198" stroke="#4F46E5" stroke-width="1.8" marker-end="url(#arrowIndigo)"/>
+
+  <!-- W_G2 head -->
+  <rect x="536" y="140" width="206" height="116" rx="10" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.6" filter="url(#cardShadow)"/>
+  <text x="639" y="163" text-anchor="middle" class="font-sans box-title" fill="#3730A3">专用 G2 GAP+GMP 二分类头</text>
+  <text x="639" y="184" text-anchor="middle" class="font-sans box-body">池化压缩 384 维（仅 8.7 KB）</text>
+  <text x="639" y="204" text-anchor="middle" class="font-sans box-mono" fill="#4338CA">锁定掩码 MC Dropout (M=128)</text>
+  <text x="639" y="226" text-anchor="middle" class="font-sans box-mono">q₂ = P(齿根裂纹 | G2)</text>
+  <text x="639" y="244" text-anchor="middle" class="font-sans box-body" fill="#64748B">捕捉早期微弱冲击调频特征</text>
+
+  <!-- Auxiliary W5 -->
+  <path d="M 416 252 L 416 274" fill="none" stroke="#6366F1" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrowIndigo)"/>
+  <rect x="322" y="278" width="420" height="96" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.3" stroke-dasharray="5 3"/>
+  <text x="532" y="301" text-anchor="middle" class="font-sans box-title" fill="#5B21B6">辅助参照头 W5（原 5 类全波形输出 · 仅作安全审计与护栏）</text>
+  <text x="532" y="323" text-anchor="middle" class="font-sans box-body">不参与主分类竞争，规避高速磨损误判（原 W5 磨损召回 0%）</text>
+  <text x="532" y="345" text-anchor="middle" class="font-sans box-mono" fill="#6D28D9">向 Policy v2 提供 D_JS、|ΔG1| 及 G1/G2 防误放行护栏依据</text>
+  <text x="532" y="364" text-anchor="middle" class="font-sans box-body" fill="#64748B">顶部虚线直连决策护栏引擎 ↑</text>
+
+  <!-- ==================== STAGE 2B: PHYSICS BRANCH (BOTTOM) ==================== -->
+  <rect x="304" y="408" width="456" height="414" rx="14" fill="#F0FDFA" stroke="#14B8A6" stroke-width="1.6"/>
+  <rect x="304" y="408" width="456" height="34" rx="14" fill="#99F6E4"/>
+  <rect x="304" y="428" width="456" height="14" fill="#99F6E4"/>
+  <text x="532" y="431" text-anchor="middle" class="font-sans stage-hdr" fill="#134E4A">②-B 物理分支（尺度不变分层树 · Hybrid CR1+FPNull, M=128）</text>
+
+  <!-- Node C -->
+  <rect x="322" y="456" width="420" height="104" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6" filter="url(#cardShadow)"/>
+  <text x="532" y="479" text-anchor="middle" class="font-sans box-title" fill="#0F766E">Node C 粗分组节点（A2b_Dimless58 · 移除 SpeedProj）</text>
+  <text x="532" y="500" text-anchor="middle" class="font-sans box-body">剔除幅值-转速耦合特征 → 源域 LOSO 准确率 98.98% | 40–55Hz +13.65 pp</text>
+  <text x="532" y="520" text-anchor="middle" class="font-sans box-mono" fill="#0F766E">协方差条件数优化 818×（1,245,230 → 1,522.9）· 参数采样数值稳定</text>
+  <text x="532" y="542" text-anchor="middle" class="font-sans box-mono">输出 g₁ = P(G1 齿故障 | phys)    与    1 - g₁ = P(G2 非齿/裂纹 | phys)</text>
+
+  <!-- Branch arrows from Node C to Node M and Node W -->
+  <path d="M 424 560 L 424 588" fill="none" stroke="#0D9488" stroke-width="1.8" marker-end="url(#arrowTeal)"/>
+  <path d="M 640 560 L 640 588" fill="none" stroke="#0D9488" stroke-width="1.8" marker-end="url(#arrowTeal)"/>
+
+  <!-- Node M -->
+  <rect x="322" y="592" width="198" height="128" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.4" filter="url(#cardShadow)"/>
+  <text x="421" y="616" text-anchor="middle" class="font-sans box-title" fill="#0F766E">Node M 缺齿判别</text>
+  <text x="421" y="638" text-anchor="middle" class="font-sans box-mono">Order48 阶次特征</text>
+  <text x="421" y="658" text-anchor="middle" class="font-sans box-body">拉普拉斯后验采样 (M=128)</text>
+  <text x="421" y="679" text-anchor="middle" class="font-sans box-mono">q_m = P(缺齿 | G1)</text>
+  <text x="421" y="702" text-anchor="middle" class="font-sans box-body" fill="#0F766E">test 召回 99.43%</text>
+
+  <!-- Node W -->
+  <rect x="536" y="592" width="206" height="128" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6" filter="url(#cardShadow)"/>
+  <text x="639" y="616" text-anchor="middle" class="font-sans box-title" fill="#0F766E">Node W 断齿 / 磨损节点</text>
+  <text x="639" y="638" text-anchor="middle" class="font-sans box-mono" fill="#0F766E">Order48 + B4_TanhShrink_k05</text>
+  <text x="639" y="658" text-anchor="middle" class="font-sans box-body">饱和收缩抑制 50–55Hz 外推爆炸</text>
+  <text x="639" y="679" text-anchor="middle" class="font-sans box-mono">q_w = P(磨损 | {B, W})</text>
+  <text x="639" y="702" text-anchor="middle" class="font-sans box-body" fill="#0F766E">40–55Hz 断齿召回 80.2% → 93.3%</text>
+
+  <!-- Physical Tradeoff Note inside 2B -->
+  <rect x="322" y="734" width="420" height="70" rx="9" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.1"/>
+  <text x="532" y="756" text-anchor="middle" class="font-sans box-body" font-weight="700" fill="#134E4A">物理机理：边频与谐波阶次比对高转速刚度突变不敏感，但存在局部权衡</text>
+  <text x="532" y="777" text-anchor="middle" class="font-sans box-body" fill="#115E59">优先兜底高危断齿召回 (93.25%)；Cond-2 40–55Hz 下磨损召回权衡降至 38.80%</text>
+  <text x="532" y="794" text-anchor="middle" class="font-sans box-body" fill="#115E59">所有模糊样本均向后级传递不确定性，交由 Policy v2 决策护栏把关</text>
+
+  <!-- Arrows Stage 1 -> Stage 2 -->
+  <path d="M 260 445 L 288 445 L 288 198 L 318 198" fill="none" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrowIndigo)"/>
+  <path d="M 260 613 L 292 613 L 292 508 L 318 508" fill="none" stroke="#0D9488" stroke-width="2" marker-end="url(#arrowTeal)"/>
+
+  <!-- ==================== STAGE 3: HIERARCHICAL FUSION & JOINT UNCERTAINTY ==================== -->
+  <rect x="788" y="96" width="346" height="726" rx="14" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+  <rect x="788" y="96" width="346" height="34" rx="14" fill="#FDE68A"/>
+  <rect x="788" y="116" width="346" height="14" fill="#FDE68A"/>
+  <text x="961" y="119" text-anchor="middle" class="font-sans stage-hdr" fill="#78350F">③ 逐次概率融合与联合不确定性</text>
+
+  <!-- 3A Draw-by-Draw Factorization -->
+  <rect x="806" y="144" width="310" height="202" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5" filter="url(#cardShadow)"/>
+  <text x="961" y="167" text-anchor="middle" class="font-sans box-title" fill="#92400E">Draw-by-Draw 融合 + 节点温度校准</text>
+  <text x="961" y="187" text-anchor="middle" class="font-sans box-body">对 m=1..128 次物理+波形采样融合（calib 标定 T）</text>
+  <rect x="820" y="198" width="282" height="134" rx="8" fill="#FEF3C7"/>
+  <text x="832" y="218" class="font-sans box-mono" fill="#78350F">P(健康)     = (1 - g₁) · (1 - q₂)</text>
+  <text x="832" y="239" class="font-sans box-mono" fill="#78350F">P(齿根裂纹) = (1 - g₁) · q₂</text>
+  <text x="832" y="260" class="font-sans box-mono" fill="#78350F">P(缺齿)     = g₁ · q_m</text>
+  <text x="832" y="281" class="font-sans box-mono" fill="#78350F">P(断齿)     = g₁ · (1 - q_m) · (1 - q_w)</text>
+  <text x="832" y="302" class="font-sans box-mono" fill="#78350F">P(磨损)     = g₁ · (1 - q_m) · q_w</text>
+  <text x="961" y="323" text-anchor="middle" class="font-sans box-body" font-weight="700" fill="#92400E">Σ P_k = 1.0 · 严格满足分组质量守恒</text>
+
+  <line x1="961" y1="346" x2="961" y2="372" stroke="#D97706" stroke-width="1.8" marker-end="url(#arrowAmber)"/>
+
+  <!-- 3B Record-Level Uncertainty & Tail Risk -->
+  <rect x="806" y="376" width="310" height="222" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5" filter="url(#cardShadow)"/>
+  <text x="961" y="399" text-anchor="middle" class="font-sans box-title" fill="#92400E">记录级尾部风险聚合与语义解耦</text>
+  <text x="820" y="423" class="font-sans box-body">• <tspan font-weight="700">预测熵 H_r</tspan>：总预测分布离散度</text>
+  <text x="820" y="446" class="font-sans box-body">• <tspan font-weight="700">认知互信息 U_epi_r</tspan>：M=128 参数分歧</text>
+  <text x="820" y="469" class="font-sans box-body">• <tspan font-weight="700">边界 SNR_z (q10)</tspan>：主导错误排序指标</text>
+  <text x="832" y="489" class="font-sans box-mono" fill="#B45309">test AUROC 0.923 | 40-55Hz 0.759</text>
+  <text x="820" y="512" class="font-sans box-body">• <tspan font-weight="700">尾部期望代价 R_acc_q90</tspan>：不对称 COST 矩阵</text>
+  <text x="832" y="532" class="font-sans box-mono" fill="#B45309">（漏判断齿/缺齿惩罚远高于误报）</text>
+  <rect x="820" y="546" width="282" height="40" rx="6" fill="#FEF3C7"/>
+  <text x="961" y="564" text-anchor="middle" class="font-sans box-body" font-weight="700" fill="#78350F">反证对比：仅波形 MC (A2) 边界失效</text>
+  <text x="961" y="580" text-anchor="middle" class="font-sans box-mono" fill="#B45309">AUROC_SNR = 0.5104 vs 联合 0.7586</text>
+
+  <line x1="961" y1="598" x2="961" y2="622" stroke="#D97706" stroke-width="1.8" marker-end="url(#arrowAmber)"/>
+
+  <!-- 3C Honest Semantics Callout -->
+  <rect x="806" y="626" width="310" height="94" rx="10" fill="#FEF2F2" stroke="#F87171" stroke-width="1.3"/>
+  <text x="961" y="649" text-anchor="middle" class="font-sans box-title" fill="#991B1B">科学诚实性与指标禁用边界</text>
+  <text x="820" y="672" class="font-sans box-body">• 偶然不确定性 = <tspan font-weight="700" fill="#B91C1C">null</tspan>（单标签不可辨识）</text>
+  <text x="820" y="693" class="font-sans box-body">• 马氏漂移 d_phys/d_wave 仅作审计参考</text>
+  <text x="832" y="710" class="font-sans box-mono" fill="#7F1D1D">（raw_shift_gating = False）</text>
+
+  <!-- 3D Calibration Summary -->
+  <rect x="806" y="734" width="310" height="70" rx="9" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.2"/>
+  <text x="961" y="757" text-anchor="middle" class="font-sans box-title" fill="#9A3412">高转速概率校准大幅改善</text>
+  <text x="961" y="778" text-anchor="middle" class="font-sans box-mono" fill="#C2410C">40–55Hz ECE: 0.0999 → 0.0284 (-72%)</text>
+  <text x="961" y="796" text-anchor="middle" class="font-sans box-mono" fill="#C2410C">NLL: 0.8190 → 0.5321 (-35%)</text>
+
+  <!-- Arrows Stage 2 -> Stage 3 -->
+  <path d="M 742 198 L 802 198" fill="none" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrowIndigo)"/>
+  <path d="M 742 508 L 774 508 L 774 245 L 802 245" fill="none" stroke="#0D9488" stroke-width="2" marker-end="url(#arrowTeal)"/>
+  <path d="M 742 656 L 774 656 L 774 282 L 802 282" fill="none" stroke="#0D9488" stroke-width="2" marker-end="url(#arrowTeal)"/>
+
+  <!-- ==================== STAGE 4: RISK-AWARE AGENT & REASSESSMENT ==================== -->
+  <rect x="1162" y="96" width="414" height="726" rx="14" fill="#F8FAFC" stroke="#334155" stroke-width="1.6"/>
+  <rect x="1162" y="96" width="414" height="34" rx="14" fill="#CBD5E1"/>
+  <rect x="1162" y="116" width="414" height="14" fill="#CBD5E1"/>
+  <text x="1369" y="119" text-anchor="middle" class="font-sans stage-hdr" fill="#0F172A">④ 成本感知智能体决策与重评估闭环</text>
+
+  <!-- 4A Policy v2 Gatekeeper -->
+  <rect x="1182" y="144" width="374" height="104" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.6" filter="url(#cardShadow)"/>
+  <text x="1369" y="168" text-anchor="middle" class="font-sans box-title">Policy v2 保守风险门控决策器</text>
+  <text x="1369" y="190" text-anchor="middle" class="font-sans box-mono" fill="#1D4ED8">人工复核基准代价 C_REVIEW = 1.50</text>
+  <text x="1369" y="211" text-anchor="middle" class="font-sans box-body">联合审查：R_acc_q90 · H_r · SNR_z_q10 · D_JS / |ΔG1|</text>
+  <text x="1369" y="232" text-anchor="middle" class="font-sans box-body" fill="#475569">严禁无根据放行不确定高风险记录</text>
+
+  <!-- Arrows Stage 3 -> Stage 4 & W5 top bypass arc -->
+  <path d="M 1116 487 L 1148 487 L 1148 214 L 1178 214" fill="none" stroke="#D97706" stroke-width="2" marker-end="url(#arrowAmber)"/>
+  <!-- W5 residual bypass line across top corridor (y=80) without overlapping any box -->
+  <path d="M 742 326 L 774 326 L 774 80 L 1148 80 L 1148 164 L 1178 164" fill="none" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrowIndigo)"/>
+  <rect x="850" y="68" width="224" height="22" rx="11" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1"/>
+  <text x="962" y="83" text-anchor="middle" class="font-sans badge-txt" fill="#5B21B6">W5 分支分歧与 G1/G2 安全护栏直连</text>
+
+  <!-- Branches out of 4A -->
+  <line x1="1260" y1="248" x2="1260" y2="282" stroke="#059669" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <line x1="1369" y1="248" x2="1369" y2="404" stroke="#D97706" stroke-width="2" marker-end="url(#arrowAmber)"/>
+  <path d="M 1510 248 L 1564 248 L 1564 684 L 1558 684" fill="none" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arrowRed)"/>
+
+  <!-- 4B ACCEPT -->
+  <rect x="1182" y="286" width="374" height="94" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.6" filter="url(#cardShadow)"/>
+  <text x="1369" y="310" text-anchor="middle" class="font-sans box-title" fill="#065F46">ACCEPT · 自动放行</text>
+  <text x="1369" y="331" text-anchor="middle" class="font-sans box-body" fill="#065F46">R0：初始风险极低、边界充足且物理/波形一致</text>
+  <text x="1369" y="352" text-anchor="middle" class="font-sans box-mono" fill="#047857">全量 80 记录实测：误放行 False ACCEPT = 0</text>
+  <text x="1369" y="370" text-anchor="middle" class="font-sans box-body" fill="#047857">接受集准确率 = 100.0%（dev 85% | 40-55Hz 45%）</text>
+
+  <!-- 4C REASSESS Closed Loop -->
+  <rect x="1182" y="408" width="374" height="188" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6" filter="url(#cardShadow)"/>
+  <text x="1369" y="432" text-anchor="middle" class="font-sans box-title" fill="#92400E">REASSESS · 触发 16 转物理重评估工具</text>
+  <text x="1369" y="453" text-anchor="middle" class="font-sans box-body" fill="#78350F">R2A 代价超限 | R2B 低SNR | R2C 分歧 | R2D 高熵</text>
+  <rect x="1200" y="466" width="338" height="72" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.1"/>
+  <text x="1369" y="486" text-anchor="middle" class="font-sans box-mono" fill="#78350F">长窗重评估 + W5 护栏 G1 / G2</text>
+  <text x="1369" y="506" text-anchor="middle" class="font-sans box-body" fill="#92400E">例 W2_25.MAT：H_r 0.815→0.165 | R_q90 2.12→0.40</text>
+  <text x="1369" y="525" text-anchor="middle" class="font-sans box-body" fill="#92400E">（诚实注明：16转条件数 9.2e8 仍高于 8转）</text>
+  <text x="1265" y="564" text-anchor="middle" class="font-sans badge-txt" fill="#047857">↑ R3 收敛过护栏 → ACCEPT</text>
+  <text x="1472" y="564" text-anchor="middle" class="font-sans badge-txt" fill="#B91C1C">↓ 仍存风险/冲突 → 转人工</text>
+  <!-- Reassess back arrows to Accept & Human Review -->
+  <path d="M 1215 408 L 1215 384" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#arrowGreen)"/>
+  <path d="M 1369 596 L 1369 622" fill="none" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arrowRed)"/>
+
+  <!-- 4D HUMAN_REVIEW -->
+  <rect x="1182" y="626" width="374" height="114" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6" filter="url(#cardShadow)"/>
+  <text x="1369" y="650" text-anchor="middle" class="font-sans box-title" fill="#991B1B">HUMAN_REVIEW · 升级人工复核</text>
+  <text x="1369" y="672" text-anchor="middle" class="font-sans box-body" fill="#7F1D1D">R1 (R_q90 &gt; 2.50 且 H_r &gt; 0.85) 或护栏拦截冲突</text>
+  <text x="1369" y="693" text-anchor="middle" class="font-sans box-body" fill="#7F1D1D">40–55Hz 精准拦截全部 5 例错判文件</text>
+  <text x="1369" y="714" text-anchor="middle" class="font-sans box-mono" fill="#B91C1C">联动工作站：高熵窗口波形 + FFT + SQLite 复核归档</text>
+
+  <!-- 4E Bottom summary -->
+  <rect x="1182" y="752" width="374" height="52" rx="9" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="1369" y="773" text-anchor="middle" class="font-sans box-title" fill="#1E40AF">综合工程收益（40–55Hz，对比 Phase 3）</text>
+  <text x="1369" y="793" text-anchor="middle" class="font-sans box-mono" fill="#1D4ED8">平均运行代价 1.406 → 1.025 | 误放行 4 → 0 | 覆盖率 +2.5 pp</text>
+
+  <!-- ==================== FOOTER LEGEND & GOVERNANCE BAR ==================== -->
+  <rect x="24" y="838" width="1552" height="46" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="40" y="853" width="14" height="14" rx="3" fill="#E2E8F0" stroke="#64748B"/>
+  <text x="60" y="865" class="font-sans legend-txt">输入与门控</text>
+
+  <rect x="148" y="853" width="14" height="14" rx="3" fill="#C7D2FE" stroke="#4F46E5"/>
+  <text x="168" y="865" class="font-sans legend-txt">波形分支 (G2)</text>
+
+  <rect x="268" y="853" width="14" height="14" rx="3" fill="#99F6E4" stroke="#0D9488"/>
+  <text x="288" y="865" class="font-sans legend-txt">物理分层树 (G1)</text>
+
+  <rect x="404" y="853" width="14" height="14" rx="3" fill="#FDE68A" stroke="#D97706"/>
+  <text x="424" y="865" class="font-sans legend-txt">联合融合与不确定性</text>
+
+  <rect x="556" y="853" width="14" height="14" rx="3" fill="#ECFDF5" stroke="#059669"/>
+  <text x="576" y="865" class="font-sans legend-txt">三路安全决策</text>
+
+  <text x="1558" y="865" text-anchor="end" class="font-sans box-mono" fill="#475569">科学边界：严格文件级切分 · source_oof 选型 · WT-Planetary 48 kHz 单台架 · 40–55Hz 为后验定向修复评估基准</text>
+</svg>
