@@ -146,9 +146,24 @@ def render(store: ReportStore) -> None:
                     if upload_name.lower().endswith(".mat"):
                         default_fs = 0
 
+            param_scope = f"{source_type}_{upload_name or 'none'}"
             c1, c2 = st.columns(2)
-            speed_hz = c1.number_input("输入轴转速 speed_hz / Hz（必填 > 0）", min_value=0.0, max_value=300.0, value=default_speed, step=5.0)
-            sample_rate = c2.number_input("采样率 sample_rate / Hz（MAT 填 0 可自动读取；NPY/CSV 必填）", min_value=0, max_value=500000, value=default_fs, step=1000)
+            speed_hz = c1.number_input(
+                "输入轴转速 speed_hz / Hz（必填 > 0）",
+                min_value=0.0,
+                max_value=300.0,
+                value=default_speed,
+                step=5.0,
+                key=f"speed_in_{param_scope}",
+            )
+            sample_rate = c2.number_input(
+                "采样率 sample_rate / Hz（MAT 填 0 可自动读取；NPY/CSV 必填）",
+                min_value=0,
+                max_value=500000,
+                value=default_fs,
+                step=1000,
+                key=f"fs_in_{param_scope}",
+            )
 
             c3, c4, c5 = st.columns(3)
             ch0 = int(c3.number_input("第一通道 (CH0)", min_value=0, max_value=15, value=0, step=1))
