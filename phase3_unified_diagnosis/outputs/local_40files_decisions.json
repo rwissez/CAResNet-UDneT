@@ -1,0 +1,2790 @@
+{
+  "policy_config": {
+    "policy_version": "phase3-policy-v1.0.0",
+    "cost_assumption_note": "Engineering cost assumptions (not measured field repair costs)",
+    "C_REVIEW": 1.5,
+    "C_REASSESS": 0.25,
+    "COST_matrix": [
+      [
+        0.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      [
+        10.0,
+        0.0,
+        3.0,
+        3.0,
+        5.0
+      ],
+      [
+        8.0,
+        3.0,
+        0.0,
+        3.0,
+        4.0
+      ],
+      [
+        8.0,
+        3.0,
+        3.0,
+        0.0,
+        4.0
+      ],
+      [
+        12.0,
+        5.0,
+        6.0,
+        5.0,
+        0.0
+      ]
+    ],
+    "tau_risk_accept": 1.5,
+    "tau_risk_escalate": 2.5,
+    "tau_snr_q10": 1.5,
+    "tau_js": 0.2,
+    "tau_dg1": 0.2632,
+    "tau_hr_accept": 0.45,
+    "raw_shift_gating": false
+  },
+  "decisions": [
+    {
+      "split": "source_oof",
+      "true_class": "broken",
+      "speed_hz": 20.0,
+      "record_id": "B1_20.MAT",
+      "model_version": "HierSOIP-Unified-v1.0.0",
+      "initial_prediction": "root_crack",
+      "initial_probabilities": {
+        "healthy": 0.160662,
+        "broken": 0.339246,
+        "missing_tooth": 0.000721,
+        "root_crack": 0.466395,
+        "wear": 0.032976
+      },
+      "initial_uncertainty": {
+        "H_r": 1.13396,
+        "U_epi_r": 0.026352,
+        "snr_q10": 0.1667
+      },
+      "initial_risk": {
+        "R_acc": 1.5061,
+        "R_acc_q90": 1.8075
+      },
+      "selected_action": "REASSESS",
+      "triggered_rules": [
+        "R2A_RISK_Q90_EXCEEDS_C_REVIEW",
+        "R2B_LOW_MARGIN_SNR_Q10",
+        "R2C_BRANCH_DISAGREEMENT",
+        "R2D_HIGH_RECORD_ENTROPY",
+        "R3_REASSESS_STILL_UNCERTAIN_HUMAN_REVIEW"
+      ],
+      "warnings": [
+        "CROSS_BRANCH_DISAGREEMENT",
+        "LOW_LOGIT_MARGIN_SNR",
+        "HIGH_EXPECTED_MISCLASSIFICATION_RISK",
+        "ESCALATED_AFTER_REASSESSMENT"
+      ],
+      "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+      "reassessment_executed": true,
+      "reassessment_result": {
+        "predicted_class": "broken",
+        "probabilities": {
+          "healthy": 0.086019,
+          "broken": 0.493415,
+          "missing_tooth": 0.0,
+          "root_crack": 0.419274,
+          "wear": 0.001292
+        },
+        "H_r": 0.93262,
+        "U_epi_r": 0.055186,
+        "R_acc": 1.4363,
+        "R_acc_q90": 2.0559
+      },
+      "final_prediction": "broken",
+      "final_probabilities": {
+        "healthy": 0.086019,
+        "broken": 0.493415,
+        "missing_tooth": 0.0,
+        "root_crack": 0.419274,
+        "wear": 0.001292
+      },
+      "final_uncertainty": {
+        "H_r": 0.93262,
+        "U_epi_r": 0.055186,
+        "snr_q10": 0.1667
+      },
+      "final_risk": {
+        "R_acc": 1.4363,
+        "R_acc_q90": 2.0559
+      },
+      "final_action": "HUMAN_REVIEW",
+      "evidence": {
+        "d_js_mean": 0.1189,
+        "delta_g1_mean": 0.31389,
+        "d_phys_q90_info": 9.099,
+        "d_wave_q90_info": 27.386,
+        "raw_shift_gating": false
+      }
+    },
+    {
+      "split": "source_oof",
+      "true_class": "broken",
+      "speed_hz": 25.0,
+      "record_id": "B1_25.MAT",
+      "model_version": "HierSOIP-Unified-v1.0.0",
+      "initial_prediction": "broken",
+      "initial_probabilities": {
+        "healthy": 0.027134,
+        "broken": 0.729313,
+        "missing_tooth": 0.004731,
+        "root_crack": 0.013747,
+        "wear": 0.225075
+      },
+      "initial_uncertainty": {
+        "H_r": 0.748,
+        "U_epi_r": 0.02351,
+        "snr_q10": 0.4144
+      },
+      "initial_risk": {
+        "R_acc": 1.2351,
+        "R_acc_q90": 1.7688
+      },
+      "selected_action": "REASSESS",
+      "triggered_rules": [
+        "R2A_RISK_Q90_EXCEEDS_C_REVIEW",
+        "R2B_LOW_MARGIN_SNR_Q10",
+        "R2D_HIGH_RECORD_ENTROPY",
+        "R3_REASSESS_RESOLVED_TO_ACCEPT"
+      ],
+      "warnings": [
+        "LOW_LOGIT_MARGIN_SNR",
+        "HIGH_EXPECTED_MISCLASSIFICATION_RISK"
+      ],
+      "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+      "reassessment_executed": true,
+      "reassessment_result": {
+        "predicted_class": "broken",
+        "probabilities": {
+          "healthy": 0.00838,
+          "broken": 0.978918,
+          "missing_tooth": 1e-05,
+          "root_crack": 0.003903,
+          "wear": 0.008789
+        },
+        "H_r": 0.1243,
+        "U_epi_r": 0.01248,
+        "R_acc": 0.0724,
+        "R_acc_q90": 0.1371
+      },
+      "final_prediction": "broken",
+      "final_probabilities": {
+        "healthy": 0.00838,
+        "broken": 0.978918,
+        "missing_tooth": 1e-05,
+        "root_crack": 0.003903,
+        "wear": 0.008789
+      },
+      "final_uncertainty": {
+        "H_r": 0.1243,
+        "U_epi_r": 0.01248,
+        "snr_q10": 0.4144
+      },
+      "final_risk": {
+        "R_acc": 0.0724,
+        "R_acc_q90": 0.1371
+      },
+      "final_action": "ACCEPT",
+      "evidence": {
+        "d_js_mean": 0.10309,
+        "delta_g1_mean": 0.1276,
+        "d_phys_q90_info": 8.703,
+        "d_wave_q90_info": 24.766,
+        "raw_shift_gating": false
+      }
+    },
+    {
+      "split": "source_oof",
+      "true_class": "broken",
+      "speed_hz": 30.0,
+      "record_id": "B1_30.MAT",
+      "model_version": "HierSOIP-Unified-v1.0.0",
+      "initial_prediction": "broken",
+      "initial_probabilities": {
+        "healthy": 0.003073,
+        "broken": 0.908237,
+        "missing_tooth": 0.003943,
+        "root_crack": 0.000646,
+        "wear": 0.084101
+      },
+      "initial_uncertainty": {
+        "H_r": 0.33998,
+        "U_epi_r": 0.012487,
+        "snr_q10": 1.5198
+      },
+      "initial_risk": {
+        "R_acc": 0.4404,
+        "R_acc_q90": 0.7031
+      },
+      "selected_action": "ACCEPT",
+      "triggered_rules": [
+        "R0_LOW_RISK_CONSISTENT_ACCEPT"
+      ],
+      "warnings": [],
+      "reassessment_tool": null,
+      "reassessment_executed": false,
+      "reassessment_result": null,
+      "final_prediction": "broken",
+      "final_probabilities": {
+        "healthy": 0.003073,
+        "broken": 0.908237,
+        "missing_tooth": 0.003943,
+        "root_crack": 0.000646,
+        "wear": 0.084101
+      },
+      "final_uncertainty": {
+        "H_r": 0.33998,
+        "U_epi_r": 0.012487,
+        "snr_q10": 1.5198
+      },
+      "final_risk": {
+        "R_acc": 0.4404,
+        "R_acc_q90": 0.7031
+      },
+      "final_action": "ACCEPT",
+      "evidence": {
+        "d_js_mean": 0.10797,
+        "delta_g1_mean": 0.18622,
+        "d_phys_q90_info": 9.068,
+        "d_wave_q90_info": 21.658,
+        "raw_shift_gating": false
+      }
+    },
+    {
+      "split": "source_oof",
+      "true_class": "broken",
+      "speed_hz": 35.0,
+      "record_id": "B1_35.MAT",
+      "model_version": "HierSOIP-Unified-v1.0.0",
+      "initial_prediction": "broken",
+      "initial_probabilities": {
+        "healthy": 0.013348,
+        "broken": 0.698495,
+        "missing_tooth": 0.000676,
+        "root_crack": 0.007547,
+        "wear": 0.279934
+      },
+      "initial_uncertainty": {
+        "H_r": 0.70648,
+        "U_epi_r": 0.029299,
+        "snr_q10": 0.3
+      },
+      "initial_risk": {
+        "R_acc": 1.451,
+        "R_acc_q90": 2.0964
+      },
+      "selected_action": "REASSESS",
+      "triggered_rules": [
+        "R2A_RISK_Q90_EXCEEDS_C_REVIEW",
+        "R2B_LOW_MARGIN_SNR_Q10",
+        "R2D_HIGH_RECORD_ENTROPY",
+        "R3_REASSESS_RESOLVED_TO_ACCEPT"
+      ],
+      "warnings": [
+        "LOW_LOGIT_MARGIN_SNR",
+        "HIGH_EXPECTED_MISCLASSIFICATION_RISK"
+      ],
+      "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+      "reassessment_executed": true,
+      "reassessment_result": {
+        "predicted_class": "broken",
+        "probabilities": {
+          "healthy": 0.005119,
+          "broken": 0.930085,
+          "missing_tooth": 0.0,
+          "root_crack": 0.003061,
+          "wear": 0.061735
+        },
+        "H_r": 0.28406,
+        "U_epi_r": 0.073786,
+        "R_acc": 0.3281,
+        "R_acc_q90": 0.9162
+      },
+      "final_prediction": "broken",
+      "final_probabilities": {
+        "healthy": 0.005119,
+        "broken": 0.930085,
+        "missing_tooth": 0.0,
+        "root_crack": 0.003061,
+        "wear": 0.061735
+      },
+      "final_uncertainty": {
+        "H_r": 0.28406,
+        "U_epi_r": 0.073786,
+        "snr_q10": 0.3
+      },
+      "final_risk": {
+        "R_acc": 0.3281,
+        "R_acc_q90": 0.9162
+      },
+      "final_action": "ACCEPT",
+      "evidence": {
+        "d_js_mean": 0.13632,
+        "delta_g1_mean": 0.19568,
+        "d_phys_q90_info": 9.385,
+        "d_wave_q90_info": 24.645,
+        "raw_shift_gating": false
+      }
+    },
+    {
+      "split": "source_oof",
+      "true_class": "missing_tooth",
+      "speed_hz": 20.0,
+      "record_id": "M1_20.MAT",
+      "model_version": "HierSOIP-Unified-v1.0.0",
+      "initial_prediction": "missing_tooth",
+      "initial_probabilities": {
+        "healthy": 2.5e-05,
+        "broken": 0.000656,
+        "missing_tooth": 0.999287,
+        "root_crack": 1.4e-05,
+        "wear": 1.7e-05
+      },
+      "initial_uncertainty": {
+        "H_r": 0.00613,
+        "U_epi_r": 0.001185,
+        "snr_q10": 4.0443
+      },
+      "initial_risk": {
+        "R_acc": 0.0022,
+        "R_acc_q90": 0.0037
+      },
+      "selected_action": "ACCEPT",
+      "triggered_rules": [
+        "R0_LOW_RISK_CONSISTENT_ACCEPT"
+      ],
+      "warnings": [],
+      "reassessment_tool": null,
+      "reassessment_executed": false,
+      "reassessment_result": null,
+      "final_prediction": "missing_tooth",
+      "final_probabilities": {
+        "healthy": 2.5e-05,
+        "broken": 0.000656,
+        "missing_tooth": 0.999287,
+        "root_crack": 1.4e-05,
+        "wear": 1.7e-05
+      },
+      "final_uncertainty": {
+        "H_r": 0.00613,
+        "U_epi_r": 0.001185,
+        "snr_q10": 4.0443
+      },
+      "final_risk": {
+        "R_acc": 0.0022,
+        "R_acc_q90": 0.0037
+      },
+      "final_action": "ACCEPT",
+      "evidence": {
+        "d_js_mean": 0.12377,
+        "delta_g1_mean": 0.16169,
+        "d_phys_q90_info": 8.314,
+        "d_wave_q90_info": 22.93,
+        "raw_shift_gating": false
+      }
+    },
+    {
+      "split": "source_oof",
+      "true_class": "missing_tooth",
+      "speed_hz": 25.0,
+      "record_id": "M1_25.MAT",
+      "model_version": "HierSOIP-Unified-v1.0.0",
+      "initial_prediction": "missing_tooth",
+      "initial_probabilities": {
+        "healthy": 0.0,
+        "broken": 0.003167,
+        "missing_tooth": 0.996667,
+        "root_crack": 0.0,
+        "wear": 0.000165
+      },
+      "initial_uncertainty": {
+        "H_r": 0.023,
+        "U_epi_r": 0.003729,
+        "snr_q10": 3.4123
+      },
+      "initial_risk": {
+        "R_acc": 0.0105,
+        "R_acc_q90": 0.0243
+      },
+      "selected_action": "ACCEPT",
+      "triggered_rules": [
+        "R0_LOW_RISK_CONSISTENT_ACCEPT"
+      ],
+      "warnings": [],
+      "reassessment_tool": null,
+      "reassessment_executed": false,
+      "reassessment_result": null,
+      "final_prediction": "missing_tooth",
+      "final_probabilities": {
+        "healthy": 0.0,
+        "broken": 0.003167,
+        "missing_tooth": 0.996667,
+        "root_crack": 0.0,
+        "wear": 0.000165
+      },
+      "final_uncertainty": {
+        "H_r": 0.023,
+        "U_epi_r": 0.003729,
+        "snr_q10": 3.4123
+      },
+      "final_risk": {
+        "R_acc": 0.0105,
+        "R_acc_q90": 0.0243
+      },
+      "final_action": "ACCEPT",
+      "evidence": {
+        "d_js_mean": 0.13081,
+        "delta_g1_mean": 0.16061,
+        "d_phys_q90_info": 7.767,
+        "d_wave_q90_info": 23.455,
+        "raw_shift_gating": false
+      }
+    },
+    {
+      "split": "source_oof",
+      "true_class": "missing_tooth",
+      "speed_hz": 30.0,
+      "record_id": "M1_30.MAT",
+      "model_version": "HierSOIP-Unified-v1.0.0",
+      "initial_prediction": "missing_tooth",
+      "initial_probabilities": {
+        "healthy": 0.0,
+        "broken": 0.002806,
+        "missing_tooth": 0.99696,
+        "root_crack": 0.0,
+        "wear": 0.000233
+      },
+      "initial_uncertainty": {
+        "H_r": 0.02148,
+        "U_epi_r": 0.001346,
+        "snr_q10": 4.0076
+      },
+      "initial_risk": {
+        "R_acc": 0.0098,
+        "R_acc_q90": 0.019
+      },
+      "selected_action": "ACCEPT",
+      "triggered_rules": [
+        "R0_LOW_RISK_CONSISTENT_ACCEPT"
+      ],
+      "warnings": [],
+      "reassessment_tool": null,
+      "reassessment_executed": false,
+      "reassessment_result": null,
+      "final_prediction": "missing_tooth",
+      "final_probabilities": {
+        "healthy": 0.0,
+        "broken": 0.002806,
+        "missing_tooth": 0.99696,
+        "root_crack": 0.0,
+        "wear": 0.000233
+      },
+      "final_uncertainty": {
+        "H_r": 0.02148,
+        "U_epi_r": 0.001346,
+        "snr_q10": 4.0076
+      },
+      "final_risk": {
+        "R_acc": 0.0098,
+        "R_acc_q90": 0.019
+      },
+      "final_action": "ACCEPT",
+      "evidence": {
+        "d_js_mean": 0.17521,
+        "delta_g1_mean": 0.19991,
+        "d_phys_q90_info": 7.679,
+        "d_wave_q90_info": 22.481,
+        "raw_shift_gating": false
+      }
+    },
+    {
+      "split": "source_oof",
+      "true_class": "missing_tooth",
+      "speed_hz": 35.0,
+      "record_id": "M1_35.MAT",
+      "model_version": "HierSOIP-Unified-v1.0.0",
+      "initial_prediction": "missing_tooth",
+      "initial_probabilities": {
+        "healthy": 0.0,
+        "broken": 0.0586,
+        "missing_tooth": 0.935431,
+        "root_crack": 0.0,
+        "wear": 0.005968
+      },
+      "initial_uncertainty": {
+        "H_r": 0.25925,
+        "U_epi_r": 0.032271,
+        "snr_q10": 1.3835
+      },
+      "initial_risk": {
+        "R_acc": 0.2116,
+        "R_acc_q90": 0.4989
+      },
+      "selected_action": "REASSESS",
+      "triggered_rules": [
+        "R2B_LOW_MARGIN_SNR_Q10",
+        "R2C_BRANCH_DISAGREEMENT",
+        "R3_REASSESS_RESOLVED_TO_ACCEPT"
+      ],
+      "warnings": [
+        "CROSS_BRANCH_DISAGREEMENT",
+        "LOW_LOGIT_MARGIN_SNR"
+      ],
+      "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+      "reassessment_executed": true,
+      "reassessment_result": {
+        "predicted_class": "missing_tooth",
+        "probabilities": {
+          "healthy": 0.0,
+          "broken": 0.006001,
+          "missing_tooth": 0.993826,
+          "root_crack": 0.0,
+          "wear": 0.000173
+        },
+        "H_r": 0.03836,
+        "U_epi_r": 0.019866,
+        "R_acc": 0.019,
+        "R_acc_q90": 0.0153
+      },
+      "final_prediction": "missing_tooth",
+      "final_probabilities": {
+        "healthy": 0.0,
+        "broken": 0.006001,
+        "missing_tooth": 0.993826,
+        "root_crack": 0.0,
+        "wear": 0.000173
+      },
+      "final_uncertainty": {
+        "H_r": 0.03836,
+        "U_epi_r": 0.019866,
+        "snr_q10": 1.3835
+      },
+      "final_risk": {
+        "R_acc": 0.019,
+        "R_acc_q90": 0.0153
+      },
+      "final_action": "ACCEPT",
+      "evidence": {
+        "d_js_mean": 0.25658,
+        "delta_g1_mean": 0.23667,
+        "d_phys_q90_info": 8.063,
+        "d_wave_q90_info": 27.17,
+        "raw_shift_gating": false
+      }
+    },
+    {
+      "split": "source_oof",
+      "true_class": "healthy",
+      "speed_hz": 20.0,
+      "record_id": "N1_20.MAT",
+      "model_version": "HierSOIP-Unified-v1.0.0",
+      "initial_prediction": "healthy",
+      "initial_probabilities": {
+        "healthy": 0.973223,
+        "broken": 9.9e-05,
+        "missing_tooth": 0.0,
+        "root_crack": 0.026567,
+        "wear": 0.000111
+      },
+      "initial_uncertainty": {
+        "H_r": 0.12472,
+        "U_epi_r": 0.001751,
+        "snr_q10": 7.1417
+      },
+      "initial_risk": {
+        "R_acc": 0.2149,
+        "R_acc_q90": 0.3216
+      },
+      "selected_action": "ACCEPT",
+      "triggered_rules": [
+        "R0_LOW_RISK_CONSISTENT_ACCEPT"
+      ],
+      "warnings": [],
+      "reassessment_tool": null,
+      "reassessment_executed": false,
+      "reassessment_result": null,
+      "final_prediction": "healthy",
+      "final_probabilities": {
+        "healthy": 0.973223,
+        "broken": 9.9e-05,
+        "missing_tooth": 0.0,
+        "root_crack": 0.026567,
+        "wear": 0.000111
+      },
+      "final_uncertainty": {
+        "H_r": 0.12472,
+        "U_epi_r": 0.001751,
+        "snr_q10": 7.1417
+      },
+      "final_risk": {
+        "R_acc": 0.2149,
+        "R_acc_q90": 0.3216
+      },
+      "final_action": "ACCEPT",
+      "evidence": {
+        "d_js_mean": 0.09667,
+        "delta_g1_mean": 0.20546,
+        "d_phys_q90_info": 8.288,
+        "d_wave_q90_info": 19.106,
+        "raw_shift_gating": false
+      }
+    },
+    {
+      "split": "source_oof",
+      "true_class": "healthy",
+      "speed_hz": 25.0,
+      "record_id": "N1_25.MAT",
+      "model_version": "HierSOIP-Unified-v1.0.0",
+      "initial_prediction": "healthy",
+      "initial_probabilities": {
+        "healthy": 0.899975,
+        "broken": 0.036655,
+        "missing_tooth": 2e-06,
+        "root_crack": 0.015604,
+        "wear": 0.047764
+      },
+      "initial_uncertainty": {
+        "H_r": 0.42625,
+        "U_epi_r": 0.019645,
+        "snr_q10": 1.8982
+      },
+      "initial_risk": {
+        "R_acc": 1.0646,
+        "R_acc_q90": 1.8613
+      },
+      "selected_action": "REASSESS",
+      "triggered_rules": [
+        "R2A_RISK_Q90_EXCEEDS_C_REVIEW",
+        "R3_REASSESS_RESOLVED_TO_ACCEPT"
+      ],
+      "warnings": [
+        "HIGH_EXPECTED_MISCLASSIFICATION_RISK"
+      ],
+      "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+      "reassessment_executed": true,
+      "reassessment_result": {
+        "predicted_class": "healthy",
+        "probabilities": {
+          "healthy": 0.966589,
+          "broken": 0.00443,
+          "missing_tooth": 0.0,
+          "root_crack": 0.016161,
+          "wear": 0.01282
+        },
+        "H_r": 0.17938,
+        "U_epi_r": 0.012038,
+        "R_acc": 0.3274,
+        "R_acc_q90": 0.5712
+      },
+      "final_prediction": "healthy",
+      "final_probabilities": {
+        "healthy": 0.966589,
+        "broken": 0.00443,
+        "missing_tooth": 0.0,
+        "root_crack": 0.016161,
+        "wear": 0.01282
+      },
+      "final_uncertainty": {
+        "H_r": 0.17938,
+        "U_epi_r": 0.012038,
+        "snr_q10": 1.8982
+      },
+      "final_risk": {
+        "R_acc": 0.3274,
+        "R_acc_q90": 0.5712
+      },
+      "final_action": "ACCEPT",
+      "evidence": {
+        "d_js_mean": 0.06965,
+        "delta_g1_mean": 0.16717,
+        "d_phys_q90_info": 8.295,
+        "d_wave_q90_info": 25.074,
+        "raw_shift_gating": false
+      }
+    },
+    {
+      "split": "source_oof",
+      "true_class": "healthy",
+      "speed_hz": 30.0,
+      "record_id": "N1_30.MAT",
+      "model_version": "HierSOIP-Unified-v1.0.0",
+      "initial_prediction": "healthy",
+      "initial_probabilities": {
+        "healthy": 0.903532,
+        "broken": 0.044242,
+        "missing_tooth": 0.0,
+        "root_crack": 0.016932,
+        "wear": 0.035294
+      },
+      "initial_uncertainty": {
+        "H_r": 0.41669,
+        "U_epi_r": 0.012218,
+        "snr_q10": 2.0549
+      },
+      "initial_risk": {
+        "R_acc": 1.0014,
+        "R_acc_q90": 1.4644
+      },
+      "selected_action": "ACCEPT",
+      "triggered_rules": [
+        "R0_LOW_RISK_CONSISTENT_ACCEPT"
+      ],
+      "warnings": [],
+      "reassessment_tool": null,
+      "reassessment_executed": false,
+      "reassessment_result": null,
+      "final_prediction": "healthy",
+      "final_probabilities": {
+        "healthy": 0.903532,
+        "broken": 0.044242,
+        "missing_tooth": 0.0,
+        "root_crack": 0.016932,
+        "wear": 0.035294
+      },
+      "final_uncertainty": {
+        "H_r": 0.41669,
+        "U_epi_r": 0.012218,
+        "snr_q10": 2.0549
+      },
+      "final_risk": {
+        "R_acc": 1.0014,
+        "R_acc_q90": 1.4644
+      },
+      "final_action": "ACCEPT",
+      "evidence": {
+        "d_js_mean": 0.05351,
+        "delta_g1_mean": 0.16307,
+        "d_phys_q90_info": 8.922,
+        "d_wave_q90_info": 24.165,
+        "raw_shift_gating": false
+      }
+    },
+    {
+      "split": "source_oof",
+      "true_class": "healthy",
+      "speed_hz": 35.0,
+      "record_id": "N1_35.MAT",
+      "model_version": "HierSOIP-Unified-v1.0.0",
+      "initial_prediction": "healthy",
+      "initial_probabilities": {
+        "healthy": 0.791245,
+        "broken": 0.075919,
+        "missing_tooth": 0.0,
+        "root_crack": 0.014593,
+        "wear": 0.118243
+      },
+      "initial_uncertainty": {
+        "H_r": 0.69513,
+        "U_epi_r": 0.057099,
+        "snr_q10": 0.593
+      },
+      "initial_risk": {
+        "R_acc": 2.2948,
+        "R_acc_q90": 4.0924
+      },
+      "selected_action": "REASSESS",
+      "triggered_rules": [
+        "R2A_RISK_Q90_EXCEEDS_C_REVIEW",
+        "R2B_LOW_MARGIN_SNR_Q10",
+        "R2D_HIGH_RECORD_ENTROPY",
+        "R3_REASSESS_STILL_UNCERTAIN_HUMAN_REVIEW"
+      ],
+      "warnings": [
+        "LOW_LOGIT_MARGIN_SNR",
+        "HIGH_EXPECTED_MISCLASSIFICATION_RISK",
+        "ESCALATED_AFTER_REASSESSMENT"
+      ],
+      "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+      "reassessment_executed": true,
+      "reassessment_result": {
+        "predicted_class": "healthy",
+        "probabilities": {
+          "healthy": 0.914661,
+          "broken": 0.019615,
+          "missing_tooth": 0.0,
+          "root_crack": 0.016352,
+          "wear": 0.049373
+        },
+        "H_r": 0.3745,
+        "U_epi_r": 0.045446,
+        "R_acc": 0.9194,
+        "R_acc_q90": 1.9015
+      },
+      "final_prediction": "healthy",
+      "final_probabilities": {
+        "healthy": 0.914661,
+        "broken": 0.019615,
+        "missing_tooth": 0.0,
+        "root_crack": 0.016352,
+        "wear": 0.049373
+      },
+      "final_uncertainty": {
+        "H_r": 0.3745,
+        "U_epi_r": 0.045446,
+        "snr_q10": 0.593
+      },
+      "final_risk": {
+        "R_acc": 0.9194,
+        "R_acc_q90": 1.9015
+      },
+      "final_action": "HUMAN_REVIEW",
+      "evidence": {
+        "d_js_mean": 0.07932,
+        "delta_g1_mean": 0.17446,
+        "d_phys_q90_info": 8.866,
+        "d_wave_q90_info": 24.86,
+        "raw_shift_gating": false
+      }
+    },
+    {
+      "split": "source_oof",
+      "true_class": "root_crack",
+      "speed_hz": 20.0,
+      "record_id": "R1_20.MAT",
+      "model_version": "HierSOIP-Unified-v1.0.0",
+      "initial_prediction": "root_crack",
+      "initial_probabilities": {
+        "healthy": 0.028812,
+        "broken": 4.3e-05,
+        "missing_tooth": 0.0,
+        "root_crack": 0.971121,
+        "wear": 2.4e-05
+      },
+      "initial_uncertainty": {
+        "H_r": 0.13134,
+        "U_epi_r": 0.0019,
+        "snr_q10": 8.2156
+      },
+      "initial_risk": {
+        "R_acc": 0.0579,
+        "R_acc_q90": 0.0899
+      },
+      "selected_action": "ACCEPT",
+      "triggered_rules": [
+        "R0_LOW_RISK_CONSISTENT_ACCEPT"
+      ],
+      "warnings": [],
+      "reassessment_tool": null,
+      "reassessment_executed": false,
+      "reassessment_result": null,
+      "final_prediction": "root_crack",
+      "final_probabilities": {
+        "healthy": 0.028812,
+        "broken": 4.3e-05,
+        "missing_tooth": 0.0,
+        "root_crack": 0.971121,
+        "wear": 2.4e-05
+      },
+      "final_uncertainty": {
+        "H_r": 0.13134,
+        "U_epi_r": 0.0019,
+        "snr_q10": 8.2156
+      },
+      "final_risk": {
+        "R_acc": 0.0579,
+        "R_acc_q90": 0.0899
+      },
+      "final_action": "ACCEPT",
+      "evidence": {
+        "d_js_mean": 0.11389,
+        "delta_g1_mean": 0.26057,
+        "d_phys_q90_info": 8.844,
+        "d_wave_q90_info": 20.263,
+        "raw_shift_gating": false
+      }
+    },
+    {
+      "split": "source_oof",
+      "true_class": "root_crack",
+      "speed_hz": 25.0,
+      "record_id": "R1_25.MAT",
+      "model_version": "HierSOIP-Unified-v1.0.0",
+      "initial_prediction": "root_crack",
+      "initial_probabilities": {
+        "healthy": 0.018269,
+        "broken": 0.046293,
+        "missing_tooth": 2.9e-05,
+        "root_crack": 0.88854,
+        "wear": 0.046868
+      },
+      "initial_uncertainty": {
+        "H_r": 0.46411,
+        "U_epi_r": 0.023601,
+        "snr_q10": 1.7799
+      },
+      "initial_risk": {
+        "R_acc": 0.4098,
+        "R_acc_q90": 0.6956
+      },
+      "selected_action": "REASSESS",
+      "triggered_rules": [
+        "R2D_HIGH_RECORD_ENTROPY",
+        "R3_REASSESS_RESOLVED_TO_ACCEPT"
+      ],
+      "warnings": [],
+      "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+      "reassessment_executed": true,
+      "reassessment_result": {
+        "predicted_class": "root_crack",
+        "probabilities": {
+          "healthy": 0.018355,
+          "broken": 0.009543,
+          "missing_tooth": 0.0,
+          "root_crack": 0.954482,
+          "wear": 0.01762
+        },
+        "H_r": 0.2334,
+        "U_epi_r": 0.016565,
+        "R_acc": 0.1534,
+        "R_acc_q90": 0.2637
+      },
+      "final_prediction": "root_crack",
+      "final_probabilities": {
+        "healthy": 0.018355,
+        "broken": 0.009543,
+        "missing_tooth": 0.0,
+        "root_crack": 0.954482,
+        "wear": 0.01762
+      },
+      "final_uncertainty": {
+        "H_r": 0.2334,
+        "U_epi_r": 0.016565,
+        "snr_q10": 1.7799
+      },
+      "final_risk": {
+        "R_acc": 0.1534,
+        "R_acc_q90": 0.2637
+      },
+      "final_action": "ACCEPT",
+      "evidence": {
+        "d_js_mean": 0.09381,
+        "delta_g1_mean": 0.2211,
+        "d_phys_q90_info": 8.763,
+        "d_wave_q90_info": 26.095,
+        "raw_shift_gating": false
+      }
+    },
+    {
+      "split": "source_oof",
+      "true_class": "root_crack",
+      "speed_hz": 30.0,
+      "record_id": "R1_30.MAT",
+      "model_version": "HierSOIP-Unified-v1.0.0",
+      "initial_prediction": "root_crack",
+      "initial_probabilities": {
+        "healthy": 0.015167,
+        "broken": 0.027686,
+        "missing_tooth": 0.0,
+        "root_crack": 0.940586,
+        "wear": 0.016561
+      },
+      "initial_uncertainty": {
+        "H_r": 0.28836,
+        "U_epi_r": 0.009097,
+        "snr_q10": 2.8619
+      },
+      "initial_risk": {
+        "R_acc": 0.1962,
+        "R_acc_q90": 0.2932
+      },
+      "selected_action": "ACCEPT",
+      "triggered_rules": [
+        "R0_LOW_RISK_CONSISTENT_ACCEPT"
+      ],
+      "warnings": [],
+      "reassessment_tool": null,
+      "reassessment_executed": false,
+      "reassessment_result": null,
+      "final_prediction": "root_crack",
+      "final_probabilities": {
+        "healthy": 0.015167,
+        "broken": 0.027686,
+        "missing_tooth": 0.0,
+        "root_crack": 0.940586,
+        "wear": 0.016561
+      },
+      "final_uncertainty": {
+        "H_r": 0.28836,
+        "U_epi_r": 0.009097,
+        "snr_q10": 2.8619
+      },
+      "final_risk": {
+        "R_acc": 0.1962,
+        "R_acc_q90": 0.2932
+      },
+      "final_action": "ACCEPT",
+      "evidence": {
+        "d_js_mean": 0.08139,
+        "delta_g1_mean": 0.21951,
+        "d_phys_q90_info": 8.802,
+        "d_wave_q90_info": 20.722,
+        "raw_shift_gating": false
+      }
+    },
+    {
+      "split": "source_oof",
+      "true_class": "root_crack",
+      "speed_hz": 35.0,
+      "record_id": "R1_35.MAT",
+      "model_version": "HierSOIP-Unified-v1.0.0",
+      "initial_prediction": "root_crack",
+      "initial_probabilities": {
+        "healthy": 0.024451,
+        "broken": 0.040695,
+        "missing_tooth": 0.0,
+        "root_crack": 0.868646,
+        "wear": 0.066209
+      },
+      "initial_uncertainty": {
+        "H_r": 0.52311,
+        "U_epi_r": 0.02312,
+        "snr_q10": 1.5379
+      },
+      "initial_risk": {
+        "R_acc": 0.502,
+        "R_acc_q90": 0.7814
+      },
+      "selected_action": "REASSESS",
+      "triggered_rules": [
+        "R2D_HIGH_RECORD_ENTROPY",
+        "R3_REASSESS_RESOLVED_TO_ACCEPT"
+      ],
+      "warnings": [],
+      "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+      "reassessment_executed": true,
+      "reassessment_result": {
+        "predicted_class": "root_crack",
+        "probabilities": {
+          "healthy": 0.021454,
+          "broken": 0.017519,
+          "missing_tooth": 0.0,
+          "root_crack": 0.934062,
+          "wear": 0.026965
+        },
+        "H_r": 0.31442,
+        "U_epi_r": 0.035099,
+        "R_acc": 0.2303,
+        "R_acc_q90": 0.4629
+      },
+      "final_prediction": "root_crack",
+      "final_probabilities": {
+        "healthy": 0.021454,
+        "broken": 0.017519,
+        "missing_tooth": 0.0,
+        "root_crack": 0.934062,
+        "wear": 0.026965
+      },
+      "final_uncertainty": {
+        "H_r": 0.31442,
+        "U_epi_r": 0.035099,
+        "snr_q10": 1.5379
+      },
+      "final_risk": {
+        "R_acc": 0.2303,
+        "R_acc_q90": 0.4629
+      },
+      "final_action": "ACCEPT",
+      "evidence": {
+        "d_js_mean": 0.11369,
+        "delta_g1_mean": 0.254,
+        "d_phys_q90_info": 9.017,
+        "d_wave_q90_info": 26.06,
+        "raw_shift_gating": false
+      }
+    },
+    {
+      "split": "source_oof",
+      "true_class": "wear",
+      "speed_hz": 20.0,
+      "record_id": "W1_20.MAT",
+      "model_version": "HierSOIP-Unified-v1.0.0",
+      "initial_prediction": "wear",
+      "initial_probabilities": {
+        "healthy": 0.004604,
+        "broken": 0.210078,
+        "missing_tooth": 6.9e-05,
+        "root_crack": 0.004149,
+        "wear": 0.7811
+      },
+      "initial_uncertainty": {
+        "H_r": 0.56894,
+        "U_epi_r": 0.032893,
+        "snr_q10": 0.5109
+      },
+      "initial_risk": {
+        "R_acc": 1.0765,
+        "R_acc_q90": 1.9098
+      },
+      "selected_action": "REASSESS",
+      "triggered_rules": [
+        "R2A_RISK_Q90_EXCEEDS_C_REVIEW",
+        "R2B_LOW_MARGIN_SNR_Q10",
+        "R2D_HIGH_RECORD_ENTROPY",
+        "R3_REASSESS_RESOLVED_TO_ACCEPT"
+      ],
+      "warnings": [
+        "LOW_LOGIT_MARGIN_SNR",
+        "HIGH_EXPECTED_MISCLASSIFICATION_RISK"
+      ],
+      "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+      "reassessment_executed": true,
+      "reassessment_result": {
+        "predicted_class": "wear",
+        "probabilities": {
+          "healthy": 0.003964,
+          "broken": 0.017715,
+          "missing_tooth": 0.0,
+          "root_crack": 0.003616,
+          "wear": 0.974705
+        },
+        "H_r": 0.13868,
+        "U_epi_r": 0.030633,
+        "R_acc": 0.111,
+        "R_acc_q90": 0.2141
+      },
+      "final_prediction": "wear",
+      "final_probabilities": {
+        "healthy": 0.003964,
+        "broken": 0.017715,
+        "missing_tooth": 0.0,
+        "root_crack": 0.003616,
+        "wear": 0.974705
+      },
+      "final_uncertainty": {
+        "H_r": 0.13868,
+        "U_epi_r": 0.030633,
+        "snr_q10": 0.5109
+      },
+      "final_risk": {
+        "R_acc": 0.111,
+        "R_acc_q90": 0.2141
+      },
+      "final_action": "ACCEPT",
+      "evidence": {
+        "d_js_mean": 0.09069,
+        "delta_g1_mean": 0.12301,
+        "d_phys_q90_info": 8.74,
+        "d_wave_q90_info": 17.68,
+        "raw_shift_gating": false
+      }
+    },
+    {
+      "split": "source_oof",
+      "true_class": "wear",
+      "speed_hz": 25.0,
+      "record_id": "W1_25.MAT",
+      "model_version": "HierSOIP-Unified-v1.0.0",
+      "initial_prediction": "wear",
+      "initial_probabilities": {
+        "healthy": 0.001499,
+        "broken": 0.131463,
+        "missing_tooth": 0.009385,
+        "root_crack": 0.000267,
+        "wear": 0.857387
+      },
+      "initial_uncertainty": {
+        "H_r": 0.45442,
+        "U_epi_r": 0.029023,
+        "snr_q10": 1.0224
+      },
+      "initial_risk": {
+        "R_acc": 0.6989,
+        "R_acc_q90": 1.1653
+      },
+      "selected_action": "REASSESS",
+      "triggered_rules": [
+        "R2B_LOW_MARGIN_SNR_Q10",
+        "R2D_HIGH_RECORD_ENTROPY",
+        "R3_REASSESS_RESOLVED_TO_ACCEPT"
+      ],
+      "warnings": [
+        "LOW_LOGIT_MARGIN_SNR"
+      ],
+      "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+      "reassessment_executed": true,
+      "reassessment_result": {
+        "predicted_class": "wear",
+        "probabilities": {
+          "healthy": 0.000731,
+          "broken": 0.011404,
+          "missing_tooth": 8.7e-05,
+          "root_crack": 0.000128,
+          "wear": 0.987649
+        },
+        "H_r": 0.07054,
+        "U_epi_r": 0.020868,
+        "R_acc": 0.0593,
+        "R_acc_q90": 0.1132
+      },
+      "final_prediction": "wear",
+      "final_probabilities": {
+        "healthy": 0.000731,
+        "broken": 0.011404,
+        "missing_tooth": 8.7e-05,
+        "root_crack": 0.000128,
+        "wear": 0.987649
+      },
+      "final_uncertainty": {
+        "H_r": 0.07054,
+        "U_epi_r": 0.020868,
+        "snr_q10": 1.0224
+      },
+      "final_risk": {
+        "R_acc": 0.0593,
+        "R_acc_q90": 0.1132
+      },
+      "final_action": "ACCEPT",
+      "evidence": {
+        "d_js_mean": 0.11429,
+        "delta_g1_mean": 0.1586,
+        "d_phys_q90_info": 8.474,
+        "d_wave_q90_info": 22.678,
+        "raw_shift_gating": false
+      }
+    },
+    {
+      "split": "source_oof",
+      "true_class": "wear",
+      "speed_hz": 30.0,
+      "record_id": "W1_30.MAT",
+      "model_version": "HierSOIP-Unified-v1.0.0",
+      "initial_prediction": "wear",
+      "initial_probabilities": {
+        "healthy": 0.002561,
+        "broken": 0.227603,
+        "missing_tooth": 0.00015,
+        "root_crack": 0.00043,
+        "wear": 0.769256
+      },
+      "initial_uncertainty": {
+        "H_r": 0.55862,
+        "U_epi_r": 0.022705,
+        "snr_q10": 0.4522
+      },
+      "initial_risk": {
+        "R_acc": 1.1455,
+        "R_acc_q90": 1.6903
+      },
+      "selected_action": "REASSESS",
+      "triggered_rules": [
+        "R2A_RISK_Q90_EXCEEDS_C_REVIEW",
+        "R2B_LOW_MARGIN_SNR_Q10",
+        "R2D_HIGH_RECORD_ENTROPY",
+        "R3_REASSESS_RESOLVED_TO_ACCEPT"
+      ],
+      "warnings": [
+        "LOW_LOGIT_MARGIN_SNR",
+        "HIGH_EXPECTED_MISCLASSIFICATION_RISK"
+      ],
+      "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+      "reassessment_executed": true,
+      "reassessment_result": {
+        "predicted_class": "wear",
+        "probabilities": {
+          "healthy": 0.00092,
+          "broken": 0.012562,
+          "missing_tooth": 0.0,
+          "root_crack": 0.000147,
+          "wear": 0.98637
+        },
+        "H_r": 0.07625,
+        "U_epi_r": 0.012216,
+        "R_acc": 0.0652,
+        "R_acc_q90": 0.1456
+      },
+      "final_prediction": "wear",
+      "final_probabilities": {
+        "healthy": 0.00092,
+        "broken": 0.012562,
+        "missing_tooth": 0.0,
+        "root_crack": 0.000147,
+        "wear": 0.98637
+      },
+      "final_uncertainty": {
+        "H_r": 0.07625,
+        "U_epi_r": 0.012216,
+        "snr_q10": 0.4522
+      },
+      "final_risk": {
+        "R_acc": 0.0652,
+        "R_acc_q90": 0.1456
+      },
+      "final_action": "ACCEPT",
+      "evidence": {
+        "d_js_mean": 0.11156,
+        "delta_g1_mean": 0.16225,
+        "d_phys_q90_info": 9.1,
+        "d_wave_q90_info": 19.571,
+        "raw_shift_gating": false
+      }
+    },
+    {
+      "split": "source_oof",
+      "true_class": "wear",
+      "speed_hz": 35.0,
+      "record_id": "W1_35.MAT",
+      "model_version": "HierSOIP-Unified-v1.0.0",
+      "initial_prediction": "wear",
+      "initial_probabilities": {
+        "healthy": 0.000876,
+        "broken": 0.165351,
+        "missing_tooth": 2.2e-05,
+        "root_crack": 0.000281,
+        "wear": 0.83347
+      },
+      "initial_uncertainty": {
+        "H_r": 0.45811,
+        "U_epi_r": 0.016689,
+        "snr_q10": 0.7427
+      },
+      "initial_risk": {
+        "R_acc": 0.8297,
+        "R_acc_q90": 1.2653
+      },
+      "selected_action": "REASSESS",
+      "triggered_rules": [
+        "R2B_LOW_MARGIN_SNR_Q10",
+        "R2D_HIGH_RECORD_ENTROPY",
+        "R3_REASSESS_RESOLVED_TO_ACCEPT"
+      ],
+      "warnings": [
+        "LOW_LOGIT_MARGIN_SNR"
+      ],
+      "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+      "reassessment_executed": true,
+      "reassessment_result": {
+        "predicted_class": "wear",
+        "probabilities": {
+          "healthy": 0.000529,
+          "broken": 0.01425,
+          "missing_tooth": 0.0,
+          "root_crack": 0.000171,
+          "wear": 0.98505
+        },
+        "H_r": 0.08089,
+        "U_epi_r": 0.017431,
+        "R_acc": 0.073,
+        "R_acc_q90": 0.2041
+      },
+      "final_prediction": "wear",
+      "final_probabilities": {
+        "healthy": 0.000529,
+        "broken": 0.01425,
+        "missing_tooth": 0.0,
+        "root_crack": 0.000171,
+        "wear": 0.98505
+      },
+      "final_uncertainty": {
+        "H_r": 0.08089,
+        "U_epi_r": 0.017431,
+        "snr_q10": 0.7427
+      },
+      "final_risk": {
+        "R_acc": 0.073,
+        "R_acc_q90": 0.2041
+      },
+      "final_action": "ACCEPT",
+      "evidence": {
+        "d_js_mean": 0.11235,
+        "delta_g1_mean": 0.18165,
+        "d_phys_q90_info": 9.131,
+        "d_wave_q90_info": 18.584,
+        "raw_shift_gating": false
+      }
+    },
+    {
+      "split": "calib",
+      "true_class": "broken",
+      "speed_hz": 20.0,
+      "record_id": "B2_20.MAT",
+      "model_version": "HierSOIP-Unified-v1.0.0",
+      "initial_prediction": "broken",
+      "initial_probabilities": {
+        "healthy": 0.071394,
+        "broken": 0.567121,
+        "missing_tooth": 0.000239,
+        "root_crack": 0.318365,
+        "wear": 0.042881
+      },
+      "initial_uncertainty": {
+        "H_r": 1.01154,
+        "U_epi_r": 0.037439,
+        "snr_q10": 0.2118
+      },
+      "initial_risk": {
+        "R_acc": 1.313,
+        "R_acc_q90": 1.7059
+      },
+      "selected_action": "REASSESS",
+      "triggered_rules": [
+        "R2A_RISK_Q90_EXCEEDS_C_REVIEW",
+        "R2B_LOW_MARGIN_SNR_Q10",
+        "R2D_HIGH_RECORD_ENTROPY",
+        "R3_REASSESS_STILL_UNCERTAIN_HUMAN_REVIEW"
+      ],
+      "warnings": [
+        "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+        "LOW_LOGIT_MARGIN_SNR",
+        "HIGH_EXPECTED_MISCLASSIFICATION_RISK",
+        "ESCALATED_AFTER_REASSESSMENT"
+      ],
+      "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+      "reassessment_executed": true,
+      "reassessment_result": {
+        "predicted_class": "broken",
+        "probabilities": {
+          "healthy": 0.02711,
+          "broken": 0.697716,
+          "missing_tooth": 0.0,
+          "root_crack": 0.274331,
+          "wear": 0.000843
+        },
+        "H_r": 0.70974,
+        "U_epi_r": 0.054297,
+        "R_acc": 0.8814,
+        "R_acc_q90": 1.4163
+      },
+      "final_prediction": "broken",
+      "final_probabilities": {
+        "healthy": 0.02711,
+        "broken": 0.697716,
+        "missing_tooth": 0.0,
+        "root_crack": 0.274331,
+        "wear": 0.000843
+      },
+      "final_uncertainty": {
+        "H_r": 0.70974,
+        "U_epi_r": 0.054297,
+        "snr_q10": 0.2118
+      },
+      "final_risk": {
+        "R_acc": 0.8814,
+        "R_acc_q90": 1.4163
+      },
+      "final_action": "HUMAN_REVIEW",
+      "evidence": {
+        "d_js_mean": 0.11169,
+        "delta_g1_mean": 0.2299,
+        "d_phys_q90_info": 11.251,
+        "d_wave_q90_info": 214.746,
+        "raw_shift_gating": false
+      }
+    },
+    {
+      "split": "calib",
+      "true_class": "missing_tooth",
+      "speed_hz": 20.0,
+      "record_id": "M2_20.MAT",
+      "model_version": "HierSOIP-Unified-v1.0.0",
+      "initial_prediction": "missing_tooth",
+      "initial_probabilities": {
+        "healthy": 3e-06,
+        "broken": 0.005255,
+        "missing_tooth": 0.994692,
+        "root_crack": 5e-06,
+        "wear": 4.5e-05
+      },
+      "initial_uncertainty": {
+        "H_r": 0.03343,
+        "U_epi_r": 0.001099,
+        "snr_q10": 3.8057
+      },
+      "initial_risk": {
+        "R_acc": 0.0161,
+        "R_acc_q90": 0.0284
+      },
+      "selected_action": "ACCEPT",
+      "triggered_rules": [
+        "R0_LOW_RISK_CONSISTENT_ACCEPT"
+      ],
+      "warnings": [
+        "WAVEFORM_FEATURE_SHIFT_INFO_ONLY"
+      ],
+      "reassessment_tool": null,
+      "reassessment_executed": false,
+      "reassessment_result": null,
+      "final_prediction": "missing_tooth",
+      "final_probabilities": {
+        "healthy": 3e-06,
+        "broken": 0.005255,
+        "missing_tooth": 0.994692,
+        "root_crack": 5e-06,
+        "wear": 4.5e-05
+      },
+      "final_uncertainty": {
+        "H_r": 0.03343,
+        "U_epi_r": 0.001099,
+        "snr_q10": 3.8057
+      },
+      "final_risk": {
+        "R_acc": 0.0161,
+        "R_acc_q90": 0.0284
+      },
+      "final_action": "ACCEPT",
+      "evidence": {
+        "d_js_mean": 0.10723,
+        "delta_g1_mean": 0.12844,
+        "d_phys_q90_info": 12.151,
+        "d_wave_q90_info": 207.804,
+        "raw_shift_gating": false
+      }
+    },
+    {
+      "split": "calib",
+      "true_class": "healthy",
+      "speed_hz": 20.0,
+      "record_id": "N2_20.MAT",
+      "model_version": "HierSOIP-Unified-v1.0.0",
+      "initial_prediction": "healthy",
+      "initial_probabilities": {
+        "healthy": 0.965491,
+        "broken": 0.009845,
+        "missing_tooth": 1.6e-05,
+        "root_crack": 0.023506,
+        "wear": 0.001142
+      },
+      "initial_uncertainty": {
+        "H_r": 0.17547,
+        "U_epi_r": 0.010028,
+        "snr_q10": 3.0626
+      },
+      "initial_risk": {
+        "R_acc": 0.3003,
+        "R_acc_q90": 0.4708
+      },
+      "selected_action": "ACCEPT",
+      "triggered_rules": [
+        "R0_LOW_RISK_CONSISTENT_ACCEPT"
+      ],
+      "warnings": [
+        "WAVEFORM_FEATURE_SHIFT_INFO_ONLY"
+      ],
+      "reassessment_tool": null,
+      "reassessment_executed": false,
+      "reassessment_result": null,
+      "final_prediction": "healthy",
+      "final_probabilities": {
+        "healthy": 0.965491,
+        "broken": 0.009845,
+        "missing_tooth": 1.6e-05,
+        "root_crack": 0.023506,
+        "wear": 0.001142
+      },
+      "final_uncertainty": {
+        "H_r": 0.17547,
+        "U_epi_r": 0.010028,
+        "snr_q10": 3.0626
+      },
+      "final_risk": {
+        "R_acc": 0.3003,
+        "R_acc_q90": 0.4708
+      },
+      "final_action": "ACCEPT",
+      "evidence": {
+        "d_js_mean": 0.09592,
+        "delta_g1_mean": 0.21091,
+        "d_phys_q90_info": 13.036,
+        "d_wave_q90_info": 217.318,
+        "raw_shift_gating": false
+      }
+    },
+    {
+      "split": "calib",
+      "true_class": "root_crack",
+      "speed_hz": 20.0,
+      "record_id": "R2_20.MAT",
+      "model_version": "HierSOIP-Unified-v1.0.0",
+      "initial_prediction": "root_crack",
+      "initial_probabilities": {
+        "healthy": 0.363471,
+        "broken": 0.001975,
+        "missing_tooth": 0.0,
+        "root_crack": 0.633657,
+        "wear": 0.000896
+      },
+      "initial_uncertainty": {
+        "H_r": 0.67555,
+        "U_epi_r": 0.006555,
+        "snr_q10": 0.7184
+      },
+      "initial_risk": {
+        "R_acc": 0.7373,
+        "R_acc_q90": 0.8555
+      },
+      "selected_action": "REASSESS",
+      "triggered_rules": [
+        "R2B_LOW_MARGIN_SNR_Q10",
+        "R2C_BRANCH_DISAGREEMENT",
+        "R2D_HIGH_RECORD_ENTROPY",
+        "R3_REASSESS_RESOLVED_TO_ACCEPT"
+      ],
+      "warnings": [
+        "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+        "CROSS_BRANCH_DISAGREEMENT",
+        "LOW_LOGIT_MARGIN_SNR"
+      ],
+      "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+      "reassessment_executed": true,
+      "reassessment_result": {
+        "predicted_class": "root_crack",
+        "probabilities": {
+          "healthy": 0.191755,
+          "broken": 0.000422,
+          "missing_tooth": 0.0,
+          "root_crack": 0.807501,
+          "wear": 0.000323
+        },
+        "H_r": 0.49522,
+        "U_epi_r": 0.008516,
+        "R_acc": 0.3864,
+        "R_acc_q90": 0.5092
+      },
+      "final_prediction": "root_crack",
+      "final_probabilities": {
+        "healthy": 0.191755,
+        "broken": 0.000422,
+        "missing_tooth": 0.0,
+        "root_crack": 0.807501,
+        "wear": 0.000323
+      },
+      "final_uncertainty": {
+        "H_r": 0.49522,
+        "U_epi_r": 0.008516,
+        "snr_q10": 0.7184
+      },
+      "final_risk": {
+        "R_acc": 0.3864,
+        "R_acc_q90": 0.5092
+      },
+      "final_action": "ACCEPT",
+      "evidence": {
+        "d_js_mean": 0.3256,
+        "delta_g1_mean": 0.64792,
+        "d_phys_q90_info": 9.812,
+        "d_wave_q90_info": 211.372,
+        "raw_shift_gating": false
+      }
+    },
+    {
+      "split": "calib",
+      "true_class": "wear",
+      "speed_hz": 20.0,
+      "record_id": "W2_20.MAT",
+      "model_version": "HierSOIP-Unified-v1.0.0",
+      "initial_prediction": "wear",
+      "initial_probabilities": {
+        "healthy": 0.005109,
+        "broken": 0.272772,
+        "missing_tooth": 0.001408,
+        "root_crack": 0.082645,
+        "wear": 0.638066
+      },
+      "initial_uncertainty": {
+        "H_r": 0.88331,
+        "U_epi_r": 0.039706,
+        "snr_q10": 0.2552
+      },
+      "initial_risk": {
+        "R_acc": 1.7103,
+        "R_acc_q90": 2.5379
+      },
+      "selected_action": "HUMAN_REVIEW",
+      "triggered_rules": [
+        "R1_UNRESOLVABLE_SEVERE_RISK_AND_ENTROPY"
+      ],
+      "warnings": [
+        "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+        "CROSS_BRANCH_DISAGREEMENT",
+        "LOW_LOGIT_MARGIN_SNR",
+        "HIGH_EXPECTED_MISCLASSIFICATION_RISK",
+        "ESCALATED_TO_HUMAN_REVIEW"
+      ],
+      "reassessment_tool": null,
+      "reassessment_executed": false,
+      "reassessment_result": null,
+      "final_prediction": "wear",
+      "final_probabilities": {
+        "healthy": 0.005109,
+        "broken": 0.272772,
+        "missing_tooth": 0.001408,
+        "root_crack": 0.082645,
+        "wear": 0.638066
+      },
+      "final_uncertainty": {
+        "H_r": 0.88331,
+        "U_epi_r": 0.039706,
+        "snr_q10": 0.2552
+      },
+      "final_risk": {
+        "R_acc": 1.7103,
+        "R_acc_q90": 2.5379
+      },
+      "final_action": "HUMAN_REVIEW",
+      "evidence": {
+        "d_js_mean": 0.36452,
+        "delta_g1_mean": 0.30171,
+        "d_phys_q90_info": 11.748,
+        "d_wave_q90_info": 174.739,
+        "raw_shift_gating": false
+      }
+    },
+    {
+      "split": "test",
+      "true_class": "broken",
+      "speed_hz": 25.0,
+      "record_id": "B2_25.MAT",
+      "model_version": "HierSOIP-Unified-v1.0.0",
+      "initial_prediction": "broken",
+      "initial_probabilities": {
+        "healthy": 0.003185,
+        "broken": 0.769656,
+        "missing_tooth": 0.001534,
+        "root_crack": 0.134588,
+        "wear": 0.091037
+      },
+      "initial_uncertainty": {
+        "H_r": 0.71784,
+        "U_epi_r": 0.015334,
+        "snr_q10": 0.7423
+      },
+      "initial_risk": {
+        "R_acc": 0.8699,
+        "R_acc_q90": 1.1577
+      },
+      "selected_action": "REASSESS",
+      "triggered_rules": [
+        "R2B_LOW_MARGIN_SNR_Q10",
+        "R2C_BRANCH_DISAGREEMENT",
+        "R2D_HIGH_RECORD_ENTROPY",
+        "R3_REASSESS_RESOLVED_TO_ACCEPT"
+      ],
+      "warnings": [
+        "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+        "CROSS_BRANCH_DISAGREEMENT",
+        "LOW_LOGIT_MARGIN_SNR"
+      ],
+      "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+      "reassessment_executed": true,
+      "reassessment_result": {
+        "predicted_class": "broken",
+        "probabilities": {
+          "healthy": 0.000921,
+          "broken": 0.948029,
+          "missing_tooth": 0.0,
+          "root_crack": 0.049886,
+          "wear": 0.001164
+        },
+        "H_r": 0.21446,
+        "U_epi_r": 0.007572,
+        "R_acc": 0.1573,
+        "R_acc_q90": 0.2605
+      },
+      "final_prediction": "broken",
+      "final_probabilities": {
+        "healthy": 0.000921,
+        "broken": 0.948029,
+        "missing_tooth": 0.0,
+        "root_crack": 0.049886,
+        "wear": 0.001164
+      },
+      "final_uncertainty": {
+        "H_r": 0.21446,
+        "U_epi_r": 0.007572,
+        "snr_q10": 0.7423
+      },
+      "final_risk": {
+        "R_acc": 0.1573,
+        "R_acc_q90": 0.2605
+      },
+      "final_action": "ACCEPT",
+      "evidence": {
+        "d_js_mean": 0.2228,
+        "delta_g1_mean": 0.42217,
+        "d_phys_q90_info": 10.868,
+        "d_wave_q90_info": 201.343,
+        "raw_shift_gating": false
+      }
+    },
+    {
+      "split": "test",
+      "true_class": "missing_tooth",
+      "speed_hz": 25.0,
+      "record_id": "M2_25.MAT",
+      "model_version": "HierSOIP-Unified-v1.0.0",
+      "initial_prediction": "missing_tooth",
+      "initial_probabilities": {
+        "healthy": 2e-06,
+        "broken": 0.024302,
+        "missing_tooth": 0.97533,
+        "root_crack": 4e-06,
+        "wear": 0.000362
+      },
+      "initial_uncertainty": {
+        "H_r": 0.11764,
+        "U_epi_r": 0.003749,
+        "snr_q10": 2.749
+      },
+      "initial_risk": {
+        "R_acc": 0.0751,
+        "R_acc_q90": 0.1302
+      },
+      "selected_action": "ACCEPT",
+      "triggered_rules": [
+        "R0_LOW_RISK_CONSISTENT_ACCEPT"
+      ],
+      "warnings": [
+        "WAVEFORM_FEATURE_SHIFT_INFO_ONLY"
+      ],
+      "reassessment_tool": null,
+      "reassessment_executed": false,
+      "reassessment_result": null,
+      "final_prediction": "missing_tooth",
+      "final_probabilities": {
+        "healthy": 2e-06,
+        "broken": 0.024302,
+        "missing_tooth": 0.97533,
+        "root_crack": 4e-06,
+        "wear": 0.000362
+      },
+      "final_uncertainty": {
+        "H_r": 0.11764,
+        "U_epi_r": 0.003749,
+        "snr_q10": 2.749
+      },
+      "final_risk": {
+        "R_acc": 0.0751,
+        "R_acc_q90": 0.1302
+      },
+      "final_action": "ACCEPT",
+      "evidence": {
+        "d_js_mean": 0.10636,
+        "delta_g1_mean": 0.1235,
+        "d_phys_q90_info": 11.546,
+        "d_wave_q90_info": 201.692,
+        "raw_shift_gating": false
+      }
+    },
+    {
+      "split": "test",
+      "true_class": "healthy",
+      "speed_hz": 25.0,
+      "record_id": "N2_25.MAT",
+      "model_version": "HierSOIP-Unified-v1.0.0",
+      "initial_prediction": "healthy",
+      "initial_probabilities": {
+        "healthy": 0.949986,
+        "broken": 0.029315,
+        "missing_tooth": 0.000562,
+        "root_crack": 0.015556,
+        "wear": 0.004581
+      },
+      "initial_uncertainty": {
+        "H_r": 0.24586,
+        "U_epi_r": 0.013804,
+        "snr_q10": 2.4492
+      },
+      "initial_risk": {
+        "R_acc": 0.4771,
+        "R_acc_q90": 0.8417
+      },
+      "selected_action": "ACCEPT",
+      "triggered_rules": [
+        "R0_LOW_RISK_CONSISTENT_ACCEPT"
+      ],
+      "warnings": [
+        "WAVEFORM_FEATURE_SHIFT_INFO_ONLY"
+      ],
+      "reassessment_tool": null,
+      "reassessment_executed": false,
+      "reassessment_result": null,
+      "final_prediction": "healthy",
+      "final_probabilities": {
+        "healthy": 0.949986,
+        "broken": 0.029315,
+        "missing_tooth": 0.000562,
+        "root_crack": 0.015556,
+        "wear": 0.004581
+      },
+      "final_uncertainty": {
+        "H_r": 0.24586,
+        "U_epi_r": 0.013804,
+        "snr_q10": 2.4492
+      },
+      "final_risk": {
+        "R_acc": 0.4771,
+        "R_acc_q90": 0.8417
+      },
+      "final_action": "ACCEPT",
+      "evidence": {
+        "d_js_mean": 0.10503,
+        "delta_g1_mean": 0.24098,
+        "d_phys_q90_info": 13.215,
+        "d_wave_q90_info": 216.11,
+        "raw_shift_gating": false
+      }
+    },
+    {
+      "split": "test",
+      "true_class": "root_crack",
+      "speed_hz": 25.0,
+      "record_id": "R2_25.MAT",
+      "model_version": "HierSOIP-Unified-v1.0.0",
+      "initial_prediction": "root_crack",
+      "initial_probabilities": {
+        "healthy": 0.02075,
+        "broken": 0.016248,
+        "missing_tooth": 0.0,
+        "root_crack": 0.955656,
+        "wear": 0.007345
+      },
+      "initial_uncertainty": {
+        "H_r": 0.22679,
+        "U_epi_r": 0.00589,
+        "snr_q10": 3.3338
+      },
+      "initial_risk": {
+        "R_acc": 0.127,
+        "R_acc_q90": 0.1868
+      },
+      "selected_action": "REASSESS",
+      "triggered_rules": [
+        "R2C_BRANCH_DISAGREEMENT",
+        "R3_REASSESS_RESOLVED_TO_ACCEPT"
+      ],
+      "warnings": [
+        "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+        "CROSS_BRANCH_DISAGREEMENT"
+      ],
+      "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+      "reassessment_executed": true,
+      "reassessment_result": {
+        "predicted_class": "root_crack",
+        "probabilities": {
+          "healthy": 0.012839,
+          "broken": 0.003234,
+          "missing_tooth": 0.0,
+          "root_crack": 0.981424,
+          "wear": 0.002502
+        },
+        "H_r": 0.10786,
+        "U_epi_r": 0.003434,
+        "R_acc": 0.0479,
+        "R_acc_q90": 0.0726
+      },
+      "final_prediction": "root_crack",
+      "final_probabilities": {
+        "healthy": 0.012839,
+        "broken": 0.003234,
+        "missing_tooth": 0.0,
+        "root_crack": 0.981424,
+        "wear": 0.002502
+      },
+      "final_uncertainty": {
+        "H_r": 0.10786,
+        "U_epi_r": 0.003434,
+        "snr_q10": 3.3338
+      },
+      "final_risk": {
+        "R_acc": 0.0479,
+        "R_acc_q90": 0.0726
+      },
+      "final_action": "ACCEPT",
+      "evidence": {
+        "d_js_mean": 0.13904,
+        "delta_g1_mean": 0.32402,
+        "d_phys_q90_info": 9.738,
+        "d_wave_q90_info": 196.256,
+        "raw_shift_gating": false
+      }
+    },
+    {
+      "split": "test",
+      "true_class": "wear",
+      "speed_hz": 25.0,
+      "record_id": "W2_25.MAT",
+      "model_version": "HierSOIP-Unified-v1.0.0",
+      "initial_prediction": "wear",
+      "initial_probabilities": {
+        "healthy": 0.000634,
+        "broken": 0.255256,
+        "missing_tooth": 0.007799,
+        "root_crack": 0.015455,
+        "wear": 0.720856
+      },
+      "initial_uncertainty": {
+        "H_r": 0.69146,
+        "U_epi_r": 0.031258,
+        "snr_q10": 0.3613
+      },
+      "initial_risk": {
+        "R_acc": 1.3706,
+        "R_acc_q90": 2.0512
+      },
+      "selected_action": "REASSESS",
+      "triggered_rules": [
+        "R2A_RISK_Q90_EXCEEDS_C_REVIEW",
+        "R2B_LOW_MARGIN_SNR_Q10",
+        "R2C_BRANCH_DISAGREEMENT",
+        "R2D_HIGH_RECORD_ENTROPY",
+        "R3_REASSESS_RESOLVED_TO_ACCEPT"
+      ],
+      "warnings": [
+        "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+        "CROSS_BRANCH_DISAGREEMENT",
+        "LOW_LOGIT_MARGIN_SNR",
+        "HIGH_EXPECTED_MISCLASSIFICATION_RISK"
+      ],
+      "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+      "reassessment_executed": true,
+      "reassessment_result": {
+        "predicted_class": "wear",
+        "probabilities": {
+          "healthy": 0.000126,
+          "broken": 0.060344,
+          "missing_tooth": 6e-06,
+          "root_crack": 0.004109,
+          "wear": 0.935415
+        },
+        "H_r": 0.25566,
+        "U_epi_r": 0.060115,
+        "R_acc": 0.3184,
+        "R_acc_q90": 0.8688
+      },
+      "final_prediction": "wear",
+      "final_probabilities": {
+        "healthy": 0.000126,
+        "broken": 0.060344,
+        "missing_tooth": 6e-06,
+        "root_crack": 0.004109,
+        "wear": 0.935415
+      },
+      "final_uncertainty": {
+        "H_r": 0.25566,
+        "U_epi_r": 0.060115,
+        "snr_q10": 0.3613
+      },
+      "final_risk": {
+        "R_acc": 0.3184,
+        "R_acc_q90": 0.8688
+      },
+      "final_action": "ACCEPT",
+      "evidence": {
+        "d_js_mean": 0.41526,
+        "delta_g1_mean": 0.31792,
+        "d_phys_q90_info": 12.631,
+        "d_wave_q90_info": 176.892,
+        "raw_shift_gating": false
+      }
+    },
+    {
+      "split": "test_ood",
+      "true_class": "broken",
+      "speed_hz": 30.0,
+      "record_id": "B2_30.MAT",
+      "model_version": "HierSOIP-Unified-v1.0.0",
+      "initial_prediction": "broken",
+      "initial_probabilities": {
+        "healthy": 0.001702,
+        "broken": 0.824329,
+        "missing_tooth": 0.004072,
+        "root_crack": 0.106528,
+        "wear": 0.063369
+      },
+      "initial_uncertainty": {
+        "H_r": 0.60588,
+        "U_epi_r": 0.012461,
+        "snr_q10": 1.1148
+      },
+      "initial_risk": {
+        "R_acc": 0.652,
+        "R_acc_q90": 0.8363
+      },
+      "selected_action": "REASSESS",
+      "triggered_rules": [
+        "R2B_LOW_MARGIN_SNR_Q10",
+        "R2C_BRANCH_DISAGREEMENT",
+        "R2D_HIGH_RECORD_ENTROPY",
+        "R3_REASSESS_RESOLVED_TO_ACCEPT"
+      ],
+      "warnings": [
+        "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+        "CROSS_BRANCH_DISAGREEMENT",
+        "LOW_LOGIT_MARGIN_SNR"
+      ],
+      "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+      "reassessment_executed": true,
+      "reassessment_result": {
+        "predicted_class": "broken",
+        "probabilities": {
+          "healthy": 0.000338,
+          "broken": 0.975875,
+          "missing_tooth": 0.0,
+          "root_crack": 0.023403,
+          "wear": 0.000384
+        },
+        "H_r": 0.11743,
+        "U_epi_r": 0.003566,
+        "R_acc": 0.0728,
+        "R_acc_q90": 0.1191
+      },
+      "final_prediction": "broken",
+      "final_probabilities": {
+        "healthy": 0.000338,
+        "broken": 0.975875,
+        "missing_tooth": 0.0,
+        "root_crack": 0.023403,
+        "wear": 0.000384
+      },
+      "final_uncertainty": {
+        "H_r": 0.11743,
+        "U_epi_r": 0.003566,
+        "snr_q10": 1.1148
+      },
+      "final_risk": {
+        "R_acc": 0.0728,
+        "R_acc_q90": 0.1191
+      },
+      "final_action": "ACCEPT",
+      "evidence": {
+        "d_js_mean": 0.25855,
+        "delta_g1_mean": 0.47808,
+        "d_phys_q90_info": 11.155,
+        "d_wave_q90_info": 202.175,
+        "raw_shift_gating": false
+      }
+    },
+    {
+      "split": "test_ood",
+      "true_class": "broken",
+      "speed_hz": 35.0,
+      "record_id": "B2_35.MAT",
+      "model_version": "HierSOIP-Unified-v1.0.0",
+      "initial_prediction": "broken",
+      "initial_probabilities": {
+        "healthy": 0.000903,
+        "broken": 0.856595,
+        "missing_tooth": 0.006904,
+        "root_crack": 0.037806,
+        "wear": 0.097792
+      },
+      "initial_uncertainty": {
+        "H_r": 0.52445,
+        "U_epi_r": 0.009819,
+        "snr_q10": 1.1924
+      },
+      "initial_risk": {
+        "R_acc": 0.6249,
+        "R_acc_q90": 0.8302
+      },
+      "selected_action": "REASSESS",
+      "triggered_rules": [
+        "R2B_LOW_MARGIN_SNR_Q10",
+        "R2C_BRANCH_DISAGREEMENT",
+        "R2D_HIGH_RECORD_ENTROPY",
+        "R3_REASSESS_RESOLVED_TO_ACCEPT"
+      ],
+      "warnings": [
+        "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+        "CROSS_BRANCH_DISAGREEMENT",
+        "LOW_LOGIT_MARGIN_SNR"
+      ],
+      "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+      "reassessment_executed": true,
+      "reassessment_result": {
+        "predicted_class": "broken",
+        "probabilities": {
+          "healthy": 0.000168,
+          "broken": 0.990235,
+          "missing_tooth": 0.0,
+          "root_crack": 0.00903,
+          "wear": 0.000567
+        },
+        "H_r": 0.05792,
+        "U_epi_r": 0.001975,
+        "R_acc": 0.0303,
+        "R_acc_q90": 0.0542
+      },
+      "final_prediction": "broken",
+      "final_probabilities": {
+        "healthy": 0.000168,
+        "broken": 0.990235,
+        "missing_tooth": 0.0,
+        "root_crack": 0.00903,
+        "wear": 0.000567
+      },
+      "final_uncertainty": {
+        "H_r": 0.05792,
+        "U_epi_r": 0.001975,
+        "snr_q10": 1.1924
+      },
+      "final_risk": {
+        "R_acc": 0.0303,
+        "R_acc_q90": 0.0542
+      },
+      "final_action": "ACCEPT",
+      "evidence": {
+        "d_js_mean": 0.26087,
+        "delta_g1_mean": 0.46425,
+        "d_phys_q90_info": 11.451,
+        "d_wave_q90_info": 205.459,
+        "raw_shift_gating": false
+      }
+    },
+    {
+      "split": "test_ood",
+      "true_class": "missing_tooth",
+      "speed_hz": 30.0,
+      "record_id": "M2_30.MAT",
+      "model_version": "HierSOIP-Unified-v1.0.0",
+      "initial_prediction": "missing_tooth",
+      "initial_probabilities": {
+        "healthy": 0.0,
+        "broken": 0.010704,
+        "missing_tooth": 0.988824,
+        "root_crack": 1e-06,
+        "wear": 0.000471
+      },
+      "initial_uncertainty": {
+        "H_r": 0.0633,
+        "U_epi_r": 0.002897,
+        "snr_q10": 3.2805
+      },
+      "initial_risk": {
+        "R_acc": 0.0349,
+        "R_acc_q90": 0.0682
+      },
+      "selected_action": "ACCEPT",
+      "triggered_rules": [
+        "R0_LOW_RISK_CONSISTENT_ACCEPT"
+      ],
+      "warnings": [
+        "WAVEFORM_FEATURE_SHIFT_INFO_ONLY"
+      ],
+      "reassessment_tool": null,
+      "reassessment_executed": false,
+      "reassessment_result": null,
+      "final_prediction": "missing_tooth",
+      "final_probabilities": {
+        "healthy": 0.0,
+        "broken": 0.010704,
+        "missing_tooth": 0.988824,
+        "root_crack": 1e-06,
+        "wear": 0.000471
+      },
+      "final_uncertainty": {
+        "H_r": 0.0633,
+        "U_epi_r": 0.002897,
+        "snr_q10": 3.2805
+      },
+      "final_risk": {
+        "R_acc": 0.0349,
+        "R_acc_q90": 0.0682
+      },
+      "final_action": "ACCEPT",
+      "evidence": {
+        "d_js_mean": 0.11304,
+        "delta_g1_mean": 0.11492,
+        "d_phys_q90_info": 11.665,
+        "d_wave_q90_info": 195.173,
+        "raw_shift_gating": false
+      }
+    },
+    {
+      "split": "test_ood",
+      "true_class": "missing_tooth",
+      "speed_hz": 35.0,
+      "record_id": "M2_35.MAT",
+      "model_version": "HierSOIP-Unified-v1.0.0",
+      "initial_prediction": "missing_tooth",
+      "initial_probabilities": {
+        "healthy": 0.0,
+        "broken": 0.022968,
+        "missing_tooth": 0.976358,
+        "root_crack": 0.0,
+        "wear": 0.000673
+      },
+      "initial_uncertainty": {
+        "H_r": 0.11496,
+        "U_epi_r": 0.006009,
+        "snr_q10": 2.8757
+      },
+      "initial_risk": {
+        "R_acc": 0.0729,
+        "R_acc_q90": 0.1186
+      },
+      "selected_action": "ACCEPT",
+      "triggered_rules": [
+        "R0_LOW_RISK_CONSISTENT_ACCEPT"
+      ],
+      "warnings": [
+        "WAVEFORM_FEATURE_SHIFT_INFO_ONLY"
+      ],
+      "reassessment_tool": null,
+      "reassessment_executed": false,
+      "reassessment_result": null,
+      "final_prediction": "missing_tooth",
+      "final_probabilities": {
+        "healthy": 0.0,
+        "broken": 0.022968,
+        "missing_tooth": 0.976358,
+        "root_crack": 0.0,
+        "wear": 0.000673
+      },
+      "final_uncertainty": {
+        "H_r": 0.11496,
+        "U_epi_r": 0.006009,
+        "snr_q10": 2.8757
+      },
+      "final_risk": {
+        "R_acc": 0.0729,
+        "R_acc_q90": 0.1186
+      },
+      "final_action": "ACCEPT",
+      "evidence": {
+        "d_js_mean": 0.11624,
+        "delta_g1_mean": 0.10874,
+        "d_phys_q90_info": 11.768,
+        "d_wave_q90_info": 190.918,
+        "raw_shift_gating": false
+      }
+    },
+    {
+      "split": "test_ood",
+      "true_class": "healthy",
+      "speed_hz": 30.0,
+      "record_id": "N2_30.MAT",
+      "model_version": "HierSOIP-Unified-v1.0.0",
+      "initial_prediction": "healthy",
+      "initial_probabilities": {
+        "healthy": 0.917468,
+        "broken": 0.016077,
+        "missing_tooth": 9e-06,
+        "root_crack": 0.061391,
+        "wear": 0.005056
+      },
+      "initial_uncertainty": {
+        "H_r": 0.34358,
+        "U_epi_r": 0.014764,
+        "snr_q10": 2.7314
+      },
+      "initial_risk": {
+        "R_acc": 0.7126,
+        "R_acc_q90": 1.0905
+      },
+      "selected_action": "REASSESS",
+      "triggered_rules": [
+        "R2C_BRANCH_DISAGREEMENT",
+        "R3_REASSESS_RESOLVED_TO_ACCEPT"
+      ],
+      "warnings": [
+        "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+        "CROSS_BRANCH_DISAGREEMENT"
+      ],
+      "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+      "reassessment_executed": true,
+      "reassessment_result": {
+        "predicted_class": "healthy",
+        "probabilities": {
+          "healthy": 0.955655,
+          "broken": 0.005413,
+          "missing_tooth": 0.0,
+          "root_crack": 0.035166,
+          "wear": 0.003766
+        },
+        "H_r": 0.21034,
+        "U_epi_r": 0.013587,
+        "R_acc": 0.3806,
+        "R_acc_q90": 0.5971
+      },
+      "final_prediction": "healthy",
+      "final_probabilities": {
+        "healthy": 0.955655,
+        "broken": 0.005413,
+        "missing_tooth": 0.0,
+        "root_crack": 0.035166,
+        "wear": 0.003766
+      },
+      "final_uncertainty": {
+        "H_r": 0.21034,
+        "U_epi_r": 0.013587,
+        "snr_q10": 2.7314
+      },
+      "final_risk": {
+        "R_acc": 0.3806,
+        "R_acc_q90": 0.5971
+      },
+      "final_action": "ACCEPT",
+      "evidence": {
+        "d_js_mean": 0.20571,
+        "delta_g1_mean": 0.45494,
+        "d_phys_q90_info": 12.947,
+        "d_wave_q90_info": 219.606,
+        "raw_shift_gating": false
+      }
+    },
+    {
+      "split": "test_ood",
+      "true_class": "healthy",
+      "speed_hz": 35.0,
+      "record_id": "N2_35.MAT",
+      "model_version": "HierSOIP-Unified-v1.0.0",
+      "initial_prediction": "healthy",
+      "initial_probabilities": {
+        "healthy": 0.889938,
+        "broken": 0.022758,
+        "missing_tooth": 2e-06,
+        "root_crack": 0.07563,
+        "wear": 0.011672
+      },
+      "initial_uncertainty": {
+        "H_r": 0.4371,
+        "U_epi_r": 0.014508,
+        "snr_q10": 2.3068
+      },
+      "initial_risk": {
+        "R_acc": 0.9727,
+        "R_acc_q90": 1.4443
+      },
+      "selected_action": "REASSESS",
+      "triggered_rules": [
+        "R2C_BRANCH_DISAGREEMENT",
+        "R3_REASSESS_RESOLVED_TO_ACCEPT"
+      ],
+      "warnings": [
+        "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+        "CROSS_BRANCH_DISAGREEMENT"
+      ],
+      "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+      "reassessment_executed": true,
+      "reassessment_result": {
+        "predicted_class": "healthy",
+        "probabilities": {
+          "healthy": 0.943903,
+          "broken": 0.005987,
+          "missing_tooth": 0.0,
+          "root_crack": 0.04532,
+          "wear": 0.00479
+        },
+        "H_r": 0.25094,
+        "U_epi_r": 0.010466,
+        "R_acc": 0.4799,
+        "R_acc_q90": 0.7184
+      },
+      "final_prediction": "healthy",
+      "final_probabilities": {
+        "healthy": 0.943903,
+        "broken": 0.005987,
+        "missing_tooth": 0.0,
+        "root_crack": 0.04532,
+        "wear": 0.00479
+      },
+      "final_uncertainty": {
+        "H_r": 0.25094,
+        "U_epi_r": 0.010466,
+        "snr_q10": 2.3068
+      },
+      "final_risk": {
+        "R_acc": 0.4799,
+        "R_acc_q90": 0.7184
+      },
+      "final_action": "ACCEPT",
+      "evidence": {
+        "d_js_mean": 0.18709,
+        "delta_g1_mean": 0.42468,
+        "d_phys_q90_info": 11.98,
+        "d_wave_q90_info": 215.52,
+        "raw_shift_gating": false
+      }
+    },
+    {
+      "split": "test_ood",
+      "true_class": "root_crack",
+      "speed_hz": 30.0,
+      "record_id": "R2_30.MAT",
+      "model_version": "HierSOIP-Unified-v1.0.0",
+      "initial_prediction": "root_crack",
+      "initial_probabilities": {
+        "healthy": 0.009301,
+        "broken": 0.015788,
+        "missing_tooth": 0.0,
+        "root_crack": 0.963719,
+        "wear": 0.011192
+      },
+      "initial_uncertainty": {
+        "H_r": 0.1949,
+        "U_epi_r": 0.005129,
+        "snr_q10": 3.3308
+      },
+      "initial_risk": {
+        "R_acc": 0.1219,
+        "R_acc_q90": 0.1916
+      },
+      "selected_action": "ACCEPT",
+      "triggered_rules": [
+        "R0_LOW_RISK_CONSISTENT_ACCEPT"
+      ],
+      "warnings": [
+        "WAVEFORM_FEATURE_SHIFT_INFO_ONLY"
+      ],
+      "reassessment_tool": null,
+      "reassessment_executed": false,
+      "reassessment_result": null,
+      "final_prediction": "root_crack",
+      "final_probabilities": {
+        "healthy": 0.009301,
+        "broken": 0.015788,
+        "missing_tooth": 0.0,
+        "root_crack": 0.963719,
+        "wear": 0.011192
+      },
+      "final_uncertainty": {
+        "H_r": 0.1949,
+        "U_epi_r": 0.005129,
+        "snr_q10": 3.3308
+      },
+      "final_risk": {
+        "R_acc": 0.1219,
+        "R_acc_q90": 0.1916
+      },
+      "final_action": "ACCEPT",
+      "evidence": {
+        "d_js_mean": 0.10326,
+        "delta_g1_mean": 0.25182,
+        "d_phys_q90_info": 9.041,
+        "d_wave_q90_info": 199.195,
+        "raw_shift_gating": false
+      }
+    },
+    {
+      "split": "test_ood",
+      "true_class": "root_crack",
+      "speed_hz": 35.0,
+      "record_id": "R2_35.MAT",
+      "model_version": "HierSOIP-Unified-v1.0.0",
+      "initial_prediction": "root_crack",
+      "initial_probabilities": {
+        "healthy": 0.007675,
+        "broken": 0.025207,
+        "missing_tooth": 0.0,
+        "root_crack": 0.946872,
+        "wear": 0.020247
+      },
+      "initial_uncertainty": {
+        "H_r": 0.2608,
+        "U_epi_r": 0.006151,
+        "snr_q10": 2.7042
+      },
+      "initial_risk": {
+        "R_acc": 0.1922,
+        "R_acc_q90": 0.2878
+      },
+      "selected_action": "ACCEPT",
+      "triggered_rules": [
+        "R0_LOW_RISK_CONSISTENT_ACCEPT"
+      ],
+      "warnings": [
+        "WAVEFORM_FEATURE_SHIFT_INFO_ONLY"
+      ],
+      "reassessment_tool": null,
+      "reassessment_executed": false,
+      "reassessment_result": null,
+      "final_prediction": "root_crack",
+      "final_probabilities": {
+        "healthy": 0.007675,
+        "broken": 0.025207,
+        "missing_tooth": 0.0,
+        "root_crack": 0.946872,
+        "wear": 0.020247
+      },
+      "final_uncertainty": {
+        "H_r": 0.2608,
+        "U_epi_r": 0.006151,
+        "snr_q10": 2.7042
+      },
+      "final_risk": {
+        "R_acc": 0.1922,
+        "R_acc_q90": 0.2878
+      },
+      "final_action": "ACCEPT",
+      "evidence": {
+        "d_js_mean": 0.07929,
+        "delta_g1_mean": 0.19929,
+        "d_phys_q90_info": 9.623,
+        "d_wave_q90_info": 202.707,
+        "raw_shift_gating": false
+      }
+    },
+    {
+      "split": "test_ood",
+      "true_class": "wear",
+      "speed_hz": 30.0,
+      "record_id": "W2_30.MAT",
+      "model_version": "HierSOIP-Unified-v1.0.0",
+      "initial_prediction": "wear",
+      "initial_probabilities": {
+        "healthy": 0.000416,
+        "broken": 0.326993,
+        "missing_tooth": 0.002124,
+        "root_crack": 0.023614,
+        "wear": 0.646853
+      },
+      "initial_uncertainty": {
+        "H_r": 0.75208,
+        "U_epi_r": 0.028825,
+        "snr_q10": 0.264
+      },
+      "initial_risk": {
+        "R_acc": 1.7388,
+        "R_acc_q90": 2.4835
+      },
+      "selected_action": "REASSESS",
+      "triggered_rules": [
+        "R2A_RISK_Q90_EXCEEDS_C_REVIEW",
+        "R2B_LOW_MARGIN_SNR_Q10",
+        "R2C_BRANCH_DISAGREEMENT",
+        "R2D_HIGH_RECORD_ENTROPY",
+        "R3_REASSESS_STILL_UNCERTAIN_HUMAN_REVIEW"
+      ],
+      "warnings": [
+        "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+        "CROSS_BRANCH_DISAGREEMENT",
+        "LOW_LOGIT_MARGIN_SNR",
+        "HIGH_EXPECTED_MISCLASSIFICATION_RISK",
+        "ESCALATED_AFTER_REASSESSMENT"
+      ],
+      "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+      "reassessment_executed": true,
+      "reassessment_result": {
+        "predicted_class": "wear",
+        "probabilities": {
+          "healthy": 0.000122,
+          "broken": 0.112789,
+          "missing_tooth": 0.0,
+          "root_crack": 0.007483,
+          "wear": 0.879606
+        },
+        "H_r": 0.3967,
+        "U_epi_r": 0.081477,
+        "R_acc": 0.5941,
+        "R_acc_q90": 1.713
+      },
+      "final_prediction": "wear",
+      "final_probabilities": {
+        "healthy": 0.000122,
+        "broken": 0.112789,
+        "missing_tooth": 0.0,
+        "root_crack": 0.007483,
+        "wear": 0.879606
+      },
+      "final_uncertainty": {
+        "H_r": 0.3967,
+        "U_epi_r": 0.081477,
+        "snr_q10": 0.264
+      },
+      "final_risk": {
+        "R_acc": 0.5941,
+        "R_acc_q90": 1.713
+      },
+      "final_action": "HUMAN_REVIEW",
+      "evidence": {
+        "d_js_mean": 0.39668,
+        "delta_g1_mean": 0.42366,
+        "d_phys_q90_info": 13.865,
+        "d_wave_q90_info": 181.132,
+        "raw_shift_gating": false
+      }
+    },
+    {
+      "split": "test_ood",
+      "true_class": "wear",
+      "speed_hz": 35.0,
+      "record_id": "W2_35.MAT",
+      "model_version": "HierSOIP-Unified-v1.0.0",
+      "initial_prediction": "wear",
+      "initial_probabilities": {
+        "healthy": 0.000195,
+        "broken": 0.359922,
+        "missing_tooth": 0.000689,
+        "root_crack": 0.02215,
+        "wear": 0.617045
+      },
+      "initial_uncertainty": {
+        "H_r": 0.75678,
+        "U_epi_r": 0.027672,
+        "snr_q10": 0.2491
+      },
+      "initial_risk": {
+        "R_acc": 1.8914,
+        "R_acc_q90": 2.525
+      },
+      "selected_action": "REASSESS",
+      "triggered_rules": [
+        "R2A_RISK_Q90_EXCEEDS_C_REVIEW",
+        "R2B_LOW_MARGIN_SNR_Q10",
+        "R2C_BRANCH_DISAGREEMENT",
+        "R2D_HIGH_RECORD_ENTROPY",
+        "R3_REASSESS_STILL_UNCERTAIN_HUMAN_REVIEW"
+      ],
+      "warnings": [
+        "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+        "CROSS_BRANCH_DISAGREEMENT",
+        "LOW_LOGIT_MARGIN_SNR",
+        "HIGH_EXPECTED_MISCLASSIFICATION_RISK",
+        "ESCALATED_AFTER_REASSESSMENT"
+      ],
+      "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+      "reassessment_executed": true,
+      "reassessment_result": {
+        "predicted_class": "wear",
+        "probabilities": {
+          "healthy": 4.3e-05,
+          "broken": 0.135641,
+          "missing_tooth": 0.0,
+          "root_crack": 0.005403,
+          "wear": 0.858913
+        },
+        "H_r": 0.43024,
+        "U_epi_r": 0.072532,
+        "R_acc": 0.6999,
+        "R_acc_q90": 1.8264
+      },
+      "final_prediction": "wear",
+      "final_probabilities": {
+        "healthy": 4.3e-05,
+        "broken": 0.135641,
+        "missing_tooth": 0.0,
+        "root_crack": 0.005403,
+        "wear": 0.858913
+      },
+      "final_uncertainty": {
+        "H_r": 0.43024,
+        "U_epi_r": 0.072532,
+        "snr_q10": 0.2491
+      },
+      "final_risk": {
+        "R_acc": 0.6999,
+        "R_acc_q90": 1.8264
+      },
+      "final_action": "HUMAN_REVIEW",
+      "evidence": {
+        "d_js_mean": 0.41317,
+        "delta_g1_mean": 0.64845,
+        "d_phys_q90_info": 13.52,
+        "d_wave_q90_info": 198.669,
+        "raw_shift_gating": false
+      }
+    }
+  ]
+}

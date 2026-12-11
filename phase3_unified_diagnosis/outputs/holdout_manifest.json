@@ -1,0 +1,688 @@
+{
+  "protocol_status": "SEALED_HOLDOUT_40_55HZ_SAME_RIG_UNSEEN_SPEED",
+  "generalization_scope": "unseen_operating_condition_same_BJUT_rig_and_specimens (NOT cross-device)",
+  "frozen_bundle_sha256_count": 9,
+  "frozen_bundle_manifest": {
+    "calibration.json": {
+      "bytes": 387,
+      "sha256": "937908cd25ea3388f8146426e1edac1f352468480cebb13198879a1f3b6f6828"
+    },
+    "checkpoints/gapgmp_full.pt": {
+      "bytes": 8773,
+      "sha256": "90290f1b30dfb5e2ae1760b48339088d9edc1cc1753e6609f0bdfacd0876fb2d"
+    },
+    "checkpoints/W_full.pt": {
+      "bytes": 829613,
+      "sha256": "1ec41a59579ba3b8b7864e5cbc12ed18968ed0790483bda8fd5d60a9857441a8"
+    },
+    "model_config.json": {
+      "bytes": 3760,
+      "sha256": "eee0782049a7a70787e94f45555f8d5e2ed1716cab44c8f128667ac273e3f20f"
+    },
+    "physics_unified.npz": {
+      "bytes": 134121,
+      "sha256": "ef4e8889fd14576a7bf2f0ab2cb74e0c54c473a26a1a5cf27e14ebcf61643491"
+    },
+    "policy_config.json": {
+      "bytes": 756,
+      "sha256": "c8440d4abce0953fc4efd312bd4c4525b8eca48ac4b5d787bf0eff0cd7c4d752"
+    },
+    "reassess_16rev.npz": {
+      "bytes": 134605,
+      "sha256": "0508610618e9e9bc2dec1c32592c11b980302bcb8405535a32074e7e740972fe"
+    },
+    "schema_v1.json": {
+      "bytes": 918,
+      "sha256": "d89a7584890ed024e5be0ad76de3a80243fbfd6c6047ffdb5c8e5839bad26be7"
+    },
+    "shift_detectors.npz": {
+      "bytes": 1172027,
+      "sha256": "218ec8ccf36b82c8273f7cd31617fda2fbf23e8006f0b56d4efaa8b54f5b567c"
+    }
+  },
+  "n_local_files": 40,
+  "overlap_with_local_files": [],
+  "n_holdout_verified": 40,
+  "files": [
+    {
+      "file": "N2_40.MAT",
+      "rel_path": "healthy/2/N2_40.MAT",
+      "class": "healthy",
+      "condition": 2,
+      "speed_hz": 40,
+      "bytes": 471335408,
+      "sha256": "de669aebc5f658d5a1e9eeccf0b637f04d4be2c0bd886e9fb0a43a20e406b61c",
+      "mat_integrity": {
+        "sample_rate": 48000,
+        "n_samples": 14729216,
+        "n_channels": 4,
+        "duration_sec": 306.86,
+        "all_finite": true
+      }
+    },
+    {
+      "file": "B2_40.MAT",
+      "rel_path": "broken/2/B2_40.MAT",
+      "class": "broken",
+      "condition": 2,
+      "speed_hz": 40,
+      "bytes": 464519664,
+      "sha256": "c5affbd28dfb8c4e63cd0986541cff51c4f2a4d051af72ebcc7d754d01f3bba0",
+      "mat_integrity": {
+        "sample_rate": 48000,
+        "n_samples": 14516224,
+        "n_channels": 4,
+        "duration_sec": 302.42,
+        "all_finite": true
+      }
+    },
+    {
+      "file": "M2_40.MAT",
+      "rel_path": "missing_tooth/2/M2_40.MAT",
+      "class": "missing_tooth",
+      "condition": 2,
+      "speed_hz": 40,
+      "bytes": 467665392,
+      "sha256": "e6766fecbd5eb7666d71c2cc949f3fff51161e7d1bf3ce5362befff9f404c4ab",
+      "mat_integrity": {
+        "sample_rate": 48000,
+        "n_samples": 14614528,
+        "n_channels": 4,
+        "duration_sec": 304.47,
+        "all_finite": true
+      }
+    },
+    {
+      "file": "R2_40.MAT",
+      "rel_path": "root_crack/2/R2_40.MAT",
+      "class": "root_crack",
+      "condition": 2,
+      "speed_hz": 40,
+      "bytes": 494928368,
+      "sha256": "cf9c13e30dab5055e5756a6907ca553d7d0cac0212d197ff71da44a087794e58",
+      "mat_integrity": {
+        "sample_rate": 48000,
+        "n_samples": 15466496,
+        "n_channels": 4,
+        "duration_sec": 322.22,
+        "all_finite": true
+      }
+    },
+    {
+      "file": "W2_40.MAT",
+      "rel_path": "wear/2/W2_40.MAT",
+      "class": "wear",
+      "condition": 2,
+      "speed_hz": 40,
+      "bytes": 462422512,
+      "sha256": "7ca74cba70e18b45a19ab0f5f9816519da623d6197632e0860d39e5aa54149ec",
+      "mat_integrity": {
+        "sample_rate": 48000,
+        "n_samples": 14450688,
+        "n_channels": 4,
+        "duration_sec": 301.06,
+        "all_finite": true
+      }
+    },
+    {
+      "file": "N2_45.MAT",
+      "rel_path": "healthy/2/N2_45.MAT",
+      "class": "healthy",
+      "condition": 2,
+      "speed_hz": 45,
+      "bytes": 484966896,
+      "sha256": "84e8c3e2aa2186457780c200c6f438d0bc4efdde8fdec931df03673c15f9633f",
+      "mat_integrity": {
+        "sample_rate": 48000,
+        "n_samples": 15155200,
+        "n_channels": 4,
+        "duration_sec": 315.73,
+        "all_finite": true
+      }
+    },
+    {
+      "file": "B2_45.MAT",
+      "rel_path": "broken/2/B2_45.MAT",
+      "class": "broken",
+      "condition": 2,
+      "speed_hz": 45,
+      "bytes": 472383984,
+      "sha256": "102255eb05ebcd075f3deb9ac4f1e23c60cdbf29425aa0f804e9840614178279",
+      "mat_integrity": {
+        "sample_rate": 48000,
+        "n_samples": 14761984,
+        "n_channels": 4,
+        "duration_sec": 307.54,
+        "all_finite": true
+      }
+    },
+    {
+      "file": "M2_45.MAT",
+      "rel_path": "missing_tooth/2/M2_45.MAT",
+      "class": "missing_tooth",
+      "condition": 2,
+      "speed_hz": 45,
+      "bytes": 467665392,
+      "sha256": "c4f66df81e9494b596c975a65eb34ee2e94025c7f73226b7b53df9cd99ecadd2",
+      "mat_integrity": {
+        "sample_rate": 48000,
+        "n_samples": 14614528,
+        "n_channels": 4,
+        "duration_sec": 304.47,
+        "all_finite": true
+      }
+    },
+    {
+      "file": "R2_45.MAT",
+      "rel_path": "root_crack/2/R2_45.MAT",
+      "class": "root_crack",
+      "condition": 2,
+      "speed_hz": 45,
+      "bytes": 463471088,
+      "sha256": "9cb00b5b70f4555f1ae673fb69f84b9149ab5e24cbcb4e45936dbbe4e00c3f44",
+      "mat_integrity": {
+        "sample_rate": 48000,
+        "n_samples": 14483456,
+        "n_channels": 4,
+        "duration_sec": 301.74,
+        "all_finite": true
+      }
+    },
+    {
+      "file": "W2_45.MAT",
+      "rel_path": "wear/2/W2_45.MAT",
+      "class": "wear",
+      "condition": 2,
+      "speed_hz": 45,
+      "bytes": 465043952,
+      "sha256": "1b6b6321a0769809708f7e1fc25bc565087edf17e0cb8272f16de80e47317041",
+      "mat_integrity": {
+        "sample_rate": 48000,
+        "n_samples": 14532608,
+        "n_channels": 4,
+        "duration_sec": 302.76,
+        "all_finite": true
+      }
+    },
+    {
+      "file": "N2_50.MAT",
+      "rel_path": "healthy/2/N2_50.MAT",
+      "class": "healthy",
+      "condition": 2,
+      "speed_hz": 50,
+      "bytes": 490734064,
+      "sha256": "c47a5de4d4298d6ea0161b33a47b414a351c5d1c0079b675cb2fc27c7b17454a",
+      "mat_integrity": {
+        "sample_rate": 48000,
+        "n_samples": 15335424,
+        "n_channels": 4,
+        "duration_sec": 319.49,
+        "all_finite": true
+      }
+    },
+    {
+      "file": "B2_50.MAT",
+      "rel_path": "broken/2/B2_50.MAT",
+      "class": "broken",
+      "condition": 2,
+      "speed_hz": 50,
+      "bytes": 461898224,
+      "sha256": "e92a55985256ab8223ccb2ec81616cd7a356d346f140e7eaf74c9dd90adfc272",
+      "mat_integrity": {
+        "sample_rate": 48000,
+        "n_samples": 14434304,
+        "n_channels": 4,
+        "duration_sec": 300.71,
+        "all_finite": true
+      }
+    },
+    {
+      "file": "M2_50.MAT",
+      "rel_path": "missing_tooth/2/M2_50.MAT",
+      "class": "missing_tooth",
+      "condition": 2,
+      "speed_hz": 50,
+      "bytes": 463471088,
+      "sha256": "d78d13e3509482a25856a8674489068315742c553c2da86cc01d9088c8def409",
+      "mat_integrity": {
+        "sample_rate": 48000,
+        "n_samples": 14483456,
+        "n_channels": 4,
+        "duration_sec": 301.74,
+        "all_finite": true
+      }
+    },
+    {
+      "file": "R2_50.MAT",
+      "rel_path": "root_crack/2/R2_50.MAT",
+      "class": "root_crack",
+      "condition": 2,
+      "speed_hz": 50,
+      "bytes": 462946800,
+      "sha256": "14f836520b1071883042961ccc9193a2b4290ac450bd3f435de0fffa4b4644ff",
+      "mat_integrity": {
+        "sample_rate": 48000,
+        "n_samples": 14467072,
+        "n_channels": 4,
+        "duration_sec": 301.4,
+        "all_finite": true
+      }
+    },
+    {
+      "file": "W2_50.MAT",
+      "rel_path": "wear/2/W2_50.MAT",
+      "class": "wear",
+      "condition": 2,
+      "speed_hz": 50,
+      "bytes": 463995376,
+      "sha256": "413cdcd95b072a26a0b806996011a08aa386576d9628378210ce60f935c8ea83",
+      "mat_integrity": {
+        "sample_rate": 48000,
+        "n_samples": 14499840,
+        "n_channels": 4,
+        "duration_sec": 302.08,
+        "all_finite": true
+      }
+    },
+    {
+      "file": "N2_55.MAT",
+      "rel_path": "healthy/2/N2_55.MAT",
+      "class": "healthy",
+      "condition": 2,
+      "speed_hz": 55,
+      "bytes": 472383984,
+      "sha256": "bb5a546eaaca177c9c85c0b61306f0e88b6c5ef97f21b7061eb022d1b05b6c9e",
+      "mat_integrity": {
+        "sample_rate": 48000,
+        "n_samples": 14761984,
+        "n_channels": 4,
+        "duration_sec": 307.54,
+        "all_finite": true
+      }
+    },
+    {
+      "file": "B2_55.MAT",
+      "rel_path": "broken/2/B2_55.MAT",
+      "class": "broken",
+      "condition": 2,
+      "speed_hz": 55,
+      "bytes": 462422512,
+      "sha256": "2b82744e5ac5f94eb7e23372439e3287073cc58d5b7c8239a508e4039f42e9f1",
+      "mat_integrity": {
+        "sample_rate": 48000,
+        "n_samples": 14450688,
+        "n_channels": 4,
+        "duration_sec": 301.06,
+        "all_finite": true
+      }
+    },
+    {
+      "file": "M2_55.MAT",
+      "rel_path": "missing_tooth/2/M2_55.MAT",
+      "class": "missing_tooth",
+      "condition": 2,
+      "speed_hz": 55,
+      "bytes": 462422512,
+      "sha256": "427d8bf4720bac85e02d3d62c85de1e8798e3fbbf648f435404dd270feb6be5f",
+      "mat_integrity": {
+        "sample_rate": 48000,
+        "n_samples": 14450688,
+        "n_channels": 4,
+        "duration_sec": 301.06,
+        "all_finite": true
+      }
+    },
+    {
+      "file": "R2_55.MAT",
+      "rel_path": "root_crack/2/R2_55.MAT",
+      "class": "root_crack",
+      "condition": 2,
+      "speed_hz": 55,
+      "bytes": 462946800,
+      "sha256": "f18580478aaea17ce34dc31709c626836591b36e02ae32c123572a085aa9f0f7",
+      "mat_integrity": {
+        "sample_rate": 48000,
+        "n_samples": 14467072,
+        "n_channels": 4,
+        "duration_sec": 301.4,
+        "all_finite": true
+      }
+    },
+    {
+      "file": "W2_55.MAT",
+      "rel_path": "wear/2/W2_55.MAT",
+      "class": "wear",
+      "condition": 2,
+      "speed_hz": 55,
+      "bytes": 461898224,
+      "sha256": "45a2cfa1e6d4f6b85a055c03174304c5a3656159e673b9ce44fadf5b036334c6",
+      "mat_integrity": {
+        "sample_rate": 48000,
+        "n_samples": 14434304,
+        "n_channels": 4,
+        "duration_sec": 300.71,
+        "all_finite": true
+      }
+    },
+    {
+      "file": "N1_40.MAT",
+      "rel_path": "healthy/1/N1_40.MAT",
+      "class": "healthy",
+      "condition": 1,
+      "speed_hz": 40,
+      "bytes": 467141104,
+      "sha256": "7a690b4af84dc4db6044dfd9a027034ecef95ea19736712df5e35b0a236fb1d3",
+      "mat_integrity": {
+        "sample_rate": 48000,
+        "n_samples": 14598144,
+        "n_channels": 4,
+        "duration_sec": 304.13,
+        "all_finite": true
+      }
+    },
+    {
+      "file": "B1_40.MAT",
+      "rel_path": "broken/1/B1_40.MAT",
+      "class": "broken",
+      "condition": 1,
+      "speed_hz": 40,
+      "bytes": 464519664,
+      "sha256": "1327c9bc16aff1d1b89cbd596a9e76d378941618d4e02ac791aa7cbcdbe86a56",
+      "mat_integrity": {
+        "sample_rate": 48000,
+        "n_samples": 14516224,
+        "n_channels": 4,
+        "duration_sec": 302.42,
+        "all_finite": true
+      }
+    },
+    {
+      "file": "M1_40.MAT",
+      "rel_path": "missing_tooth/1/M1_40.MAT",
+      "class": "missing_tooth",
+      "condition": 1,
+      "speed_hz": 40,
+      "bytes": 462946800,
+      "sha256": "cae469d89c27970c201a57a25e1a6d572661e711f1f32a823ea2083df5ea5d4b",
+      "mat_integrity": {
+        "sample_rate": 48000,
+        "n_samples": 14467072,
+        "n_channels": 4,
+        "duration_sec": 301.4,
+        "all_finite": true
+      }
+    },
+    {
+      "file": "R1_40.MAT",
+      "rel_path": "root_crack/1/R1_40.MAT",
+      "class": "root_crack",
+      "condition": 1,
+      "speed_hz": 40,
+      "bytes": 462946800,
+      "sha256": "373dd9f142fcc4c83f0595aeb1137f7d8b3aff4bb2802280a4e41e2ab2eebc0b",
+      "mat_integrity": {
+        "sample_rate": 48000,
+        "n_samples": 14467072,
+        "n_channels": 4,
+        "duration_sec": 301.4,
+        "all_finite": true
+      }
+    },
+    {
+      "file": "W1_40.MAT",
+      "rel_path": "wear/1/W1_40.MAT",
+      "class": "wear",
+      "condition": 1,
+      "speed_hz": 40,
+      "bytes": 465043952,
+      "sha256": "591f14d119547399a3980356d8f6bc232ea2d9034ccc22a322b6a87a43f0d67d",
+      "mat_integrity": {
+        "sample_rate": 48000,
+        "n_samples": 14532608,
+        "n_channels": 4,
+        "duration_sec": 302.76,
+        "all_finite": true
+      }
+    },
+    {
+      "file": "N1_45.MAT",
+      "rel_path": "healthy/1/N1_45.MAT",
+      "class": "healthy",
+      "condition": 1,
+      "speed_hz": 45,
+      "bytes": 463471088,
+      "sha256": "aa0c6b64bcb4a7941d383776af17f051143f6479258ac844899d148f4883ffe3",
+      "mat_integrity": {
+        "sample_rate": 48000,
+        "n_samples": 14483456,
+        "n_channels": 4,
+        "duration_sec": 301.74,
+        "all_finite": true
+      }
+    },
+    {
+      "file": "B1_45.MAT",
+      "rel_path": "broken/1/B1_45.MAT",
+      "class": "broken",
+      "condition": 1,
+      "speed_hz": 45,
+      "bytes": 463995376,
+      "sha256": "18fda542eabac83024dc922893f17fd430d5da37917b484f99b26db5cd15c72b",
+      "mat_integrity": {
+        "sample_rate": 48000,
+        "n_samples": 14499840,
+        "n_channels": 4,
+        "duration_sec": 302.08,
+        "all_finite": true
+      }
+    },
+    {
+      "file": "M1_45.MAT",
+      "rel_path": "missing_tooth/1/M1_45.MAT",
+      "class": "missing_tooth",
+      "condition": 1,
+      "speed_hz": 45,
+      "bytes": 463471088,
+      "sha256": "67f8b74efe1e856e2640f37443f9d5d3fc806697f14d17afc005e18054101694",
+      "mat_integrity": {
+        "sample_rate": 48000,
+        "n_samples": 14483456,
+        "n_channels": 4,
+        "duration_sec": 301.74,
+        "all_finite": true
+      }
+    },
+    {
+      "file": "R1_45.MAT",
+      "rel_path": "root_crack/1/R1_45.MAT",
+      "class": "root_crack",
+      "condition": 1,
+      "speed_hz": 45,
+      "bytes": 503841264,
+      "sha256": "00294ea48db9348101a17fdf4624a110c5095ea85d53aeca0fda40a5cfba38d4",
+      "mat_integrity": {
+        "sample_rate": 48000,
+        "n_samples": 15745024,
+        "n_channels": 4,
+        "duration_sec": 328.02,
+        "all_finite": true
+      }
+    },
+    {
+      "file": "W1_45.MAT",
+      "rel_path": "wear/1/W1_45.MAT",
+      "class": "wear",
+      "condition": 1,
+      "speed_hz": 45,
+      "bytes": 462946800,
+      "sha256": "d6d7a1621787d18b9625378c20ae8bfac5ce41ecdea10e8cb1cbc497791dd01c",
+      "mat_integrity": {
+        "sample_rate": 48000,
+        "n_samples": 14467072,
+        "n_channels": 4,
+        "duration_sec": 301.4,
+        "all_finite": true
+      }
+    },
+    {
+      "file": "N1_50.MAT",
+      "rel_path": "healthy/1/N1_50.MAT",
+      "class": "healthy",
+      "condition": 1,
+      "speed_hz": 50,
+      "bytes": 463995376,
+      "sha256": "dc225b34acc0bf181fdd7e34c6142dca6734d593aab97ec26e95502faeb9c328",
+      "mat_integrity": {
+        "sample_rate": 48000,
+        "n_samples": 14499840,
+        "n_channels": 4,
+        "duration_sec": 302.08,
+        "all_finite": true
+      }
+    },
+    {
+      "file": "B1_50.MAT",
+      "rel_path": "broken/1/B1_50.MAT",
+      "class": "broken",
+      "condition": 1,
+      "speed_hz": 50,
+      "bytes": 462946800,
+      "sha256": "cb188c4ccd698c8baefc6646b9aa11ef37660b3220378c60e7cc1cc744abd652",
+      "mat_integrity": {
+        "sample_rate": 48000,
+        "n_samples": 14467072,
+        "n_channels": 4,
+        "duration_sec": 301.4,
+        "all_finite": true
+      }
+    },
+    {
+      "file": "M1_50.MAT",
+      "rel_path": "missing_tooth/1/M1_50.MAT",
+      "class": "missing_tooth",
+      "condition": 1,
+      "speed_hz": 50,
+      "bytes": 463995376,
+      "sha256": "33697321c2c32a238d05a8b6fc0cb37c0eed81f04e1fdfca599f421bc367d343",
+      "mat_integrity": {
+        "sample_rate": 48000,
+        "n_samples": 14499840,
+        "n_channels": 4,
+        "duration_sec": 302.08,
+        "all_finite": true
+      }
+    },
+    {
+      "file": "R1_50.MAT",
+      "rel_path": "root_crack/1/R1_50.MAT",
+      "class": "root_crack",
+      "condition": 1,
+      "speed_hz": 50,
+      "bytes": 462422512,
+      "sha256": "7d8dc2f25148598f4c45d1e67460746adeb2e2e3dfd4547ad4ceac100712beee",
+      "mat_integrity": {
+        "sample_rate": 48000,
+        "n_samples": 14450688,
+        "n_channels": 4,
+        "duration_sec": 301.06,
+        "all_finite": true
+      }
+    },
+    {
+      "file": "W1_50.MAT",
+      "rel_path": "wear/1/W1_50.MAT",
+      "class": "wear",
+      "condition": 1,
+      "speed_hz": 50,
+      "bytes": 462422512,
+      "sha256": "647410c14b6176abeac64b6162be08dfe238dee1a0122cf169536f3cab218aa0",
+      "mat_integrity": {
+        "sample_rate": 48000,
+        "n_samples": 14450688,
+        "n_channels": 4,
+        "duration_sec": 301.06,
+        "all_finite": true
+      }
+    },
+    {
+      "file": "N1_55.MAT",
+      "rel_path": "healthy/1/N1_55.MAT",
+      "class": "healthy",
+      "condition": 1,
+      "speed_hz": 55,
+      "bytes": 462422512,
+      "sha256": "d5df02028ad1a920452cd52d5f12cd85f7088e7d2ee4e7a2e279c583fb38d505",
+      "mat_integrity": {
+        "sample_rate": 48000,
+        "n_samples": 14450688,
+        "n_channels": 4,
+        "duration_sec": 301.06,
+        "all_finite": true
+      }
+    },
+    {
+      "file": "B1_55.MAT",
+      "rel_path": "broken/1/B1_55.MAT",
+      "class": "broken",
+      "condition": 1,
+      "speed_hz": 55,
+      "bytes": 469762544,
+      "sha256": "b992ec80948a79cc8b3db844deb130ca8caccd8803d9765337dac6cfce36a218",
+      "mat_integrity": {
+        "sample_rate": 48000,
+        "n_samples": 14680064,
+        "n_channels": 4,
+        "duration_sec": 305.83,
+        "all_finite": true
+      }
+    },
+    {
+      "file": "M1_55.MAT",
+      "rel_path": "missing_tooth/1/M1_55.MAT",
+      "class": "missing_tooth",
+      "condition": 1,
+      "speed_hz": 55,
+      "bytes": 463995376,
+      "sha256": "b1a153c0fe5f82f87f92fedb8da7c1b8e77a0c31aad8d5f767e408f1fd913558",
+      "mat_integrity": {
+        "sample_rate": 48000,
+        "n_samples": 14499840,
+        "n_channels": 4,
+        "duration_sec": 302.08,
+        "all_finite": true
+      }
+    },
+    {
+      "file": "R1_55.MAT",
+      "rel_path": "root_crack/1/R1_55.MAT",
+      "class": "root_crack",
+      "condition": 1,
+      "speed_hz": 55,
+      "bytes": 466616816,
+      "sha256": "f2123bf5c04522a14448e9e6e3390b1d009c1dbd5835b7fcff2f3c2e0ee68040",
+      "mat_integrity": {
+        "sample_rate": 48000,
+        "n_samples": 14581760,
+        "n_channels": 4,
+        "duration_sec": 303.79,
+        "all_finite": true
+      }
+    },
+    {
+      "file": "W1_55.MAT",
+      "rel_path": "wear/1/W1_55.MAT",
+      "class": "wear",
+      "condition": 1,
+      "speed_hz": 55,
+      "bytes": 472383984,
+      "sha256": "b756ae0ea3e958902ff08168be6d7c82103383e3ceb68b49feba50098aae2e45",
+      "mat_integrity": {
+        "sample_rate": 48000,
+        "n_samples": 14761984,
+        "n_channels": 4,
+        "duration_sec": 307.54,
+        "all_finite": true
+      }
+    }
+  ]
+}

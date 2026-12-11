@@ -1,0 +1,105 @@
+{
+  "frozen_cal_map": {
+    "T_coarse": 1.99856,
+    "T_miss": 0.81716,
+    "T_wb": 1.30799,
+    "b_wb": 0.0,
+    "T_g2": 3.74461
+  },
+  "covariance_diagnostics": {
+    "c": {
+      "estimator": "hybrid_cr1_fp_null",
+      "d_aug": 61,
+      "rank": 61,
+      "trace": 6.9326,
+      "max_eig": 0.8387,
+      "min_eig": 6.73538596530313e-07,
+      "cond_pos": 1245229.6381435527
+    },
+    "m": {
+      "estimator": "hybrid_cr1_fp_null",
+      "d_aug": 49,
+      "rank": 49,
+      "trace": 4.4528,
+      "max_eig": 0.3294,
+      "min_eig": 4.824798931678675e-05,
+      "cond_pos": 6826.304942833877
+    },
+    "w": {
+      "estimator": "hybrid_cr1_fp_null",
+      "d_aug": 49,
+      "rank": 49,
+      "trace": 4.2092,
+      "max_eig": 0.4535,
+      "min_eig": 0.02639296624223649,
+      "cond_pos": 17.182657844927085
+    }
+  },
+  "m_convergence_test": [
+    {
+      "M": 30,
+      "acc": 0.96528,
+      "nll": 0.1269,
+      "mean_u_epi": 0.043108,
+      "auroc_epi": 0.931,
+      "auroc_snr_z": 0.95926,
+      "max_l1_vs_256": 0.203012,
+      "mean_l1_vs_256": 0.012597,
+      "max_u_diff_vs_256": 0.20696
+    },
+    {
+      "M": 64,
+      "acc": 0.96523,
+      "nll": 0.12676,
+      "mean_u_epi": 0.042106,
+      "auroc_epi": 0.93765,
+      "auroc_snr_z": 0.95935,
+      "max_l1_vs_256": 0.107169,
+      "mean_l1_vs_256": 0.008078,
+      "max_u_diff_vs_256": 0.101447
+    },
+    {
+      "M": 128,
+      "acc": 0.96534,
+      "nll": 0.12633,
+      "mean_u_epi": 0.041774,
+      "auroc_epi": 0.93761,
+      "auroc_snr_z": 0.9592,
+      "max_l1_vs_256": 0.087968,
+      "mean_l1_vs_256": 0.004992,
+      "max_u_diff_vs_256": 0.076964
+    },
+    {
+      "M": 256,
+      "acc": 0.96525,
+      "nll": 0.12781,
+      "mean_u_epi": 0.044735,
+      "auroc_epi": 0.93661,
+      "auroc_snr_z": 0.95933,
+      "max_l1_vs_256": 0.0,
+      "mean_l1_vs_256": 0.0,
+      "max_u_diff_vs_256": 0.0
+    }
+  ],
+  "jensen_gap_mean_draws_vs_det_plug": {
+    "calib": {
+      "mean_l1_jensen_gap": 0.045566,
+      "max_l1_jensen_gap": 0.401055
+    },
+    "test": {
+      "mean_l1_jensen_gap": 0.046754,
+      "max_l1_jensen_gap": 0.441091
+    },
+    "test_ood": {
+      "mean_l1_jensen_gap": 0.042927,
+      "max_l1_jensen_gap": 0.404335
+    }
+  },
+  "locked_vs_iid_mc_R2_20": {
+    "n_windows": 7503,
+    "locked_record_q2_std": 0.070878,
+    "iid_window_record_q2_std": 0.001466,
+    "locked_record_u_epi_g2": 0.0130836,
+    "iid_window_record_u_epi_g2": 5.6e-06
+  }
+}

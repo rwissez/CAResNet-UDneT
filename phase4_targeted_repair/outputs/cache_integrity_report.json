@@ -1,0 +1,279 @@
+{
+  "status": "PASS",
+  "bundle_path": "C:\\Users\\34748\\Desktop\\ai4engine\\windgear_ud\\windgear_ud\\phase4_targeted_repair\\cache\\holdout_40_55_bundle.npz",
+  "n_files": 40,
+  "n_windows": 285464,
+  "n_segments_16rev": 960,
+  "shapes": {
+    "phys8": [
+      285464,
+      60
+    ],
+    "pooled_gapgmp": [
+      285464,
+      384
+    ],
+    "w5_probs": [
+      285464,
+      5
+    ],
+    "dz_g2_det": [
+      285464
+    ],
+    "phys16": [
+      960,
+      60
+    ]
+  },
+  "nan_inf_counts": {
+    "phys8": 0,
+    "pooled_gapgmp": 0,
+    "w5_probs": 0,
+    "dz_g2_det": 0,
+    "phys16": 0
+  },
+  "w5_probs_max_simplex_err": 2.3462381548711164e-07,
+  "max_phys8_diff_vs_phase3_cache": 0.0,
+  "per_file_summary": [
+    {
+      "file": "N2_40.MAT",
+      "windows": 7191,
+      "segments_16rev": 24,
+      "phys8_max_abs_diff": 0.0
+    },
+    {
+      "file": "B2_40.MAT",
+      "windows": 7087,
+      "segments_16rev": 24,
+      "phys8_max_abs_diff": 0.0
+    },
+    {
+      "file": "M2_40.MAT",
+      "windows": 7135,
+      "segments_16rev": 24,
+      "phys8_max_abs_diff": 0.0
+    },
+    {
+      "file": "R2_40.MAT",
+      "windows": 7551,
+      "segments_16rev": 24,
+      "phys8_max_abs_diff": 0.0
+    },
+    {
+      "file": "W2_40.MAT",
+      "windows": 7055,
+      "segments_16rev": 24,
+      "phys8_max_abs_diff": 0.0
+    },
+    {
+      "file": "N2_45.MAT",
+      "windows": 7399,
+      "segments_16rev": 24,
+      "phys8_max_abs_diff": 0.0
+    },
+    {
+      "file": "B2_45.MAT",
+      "windows": 7207,
+      "segments_16rev": 24,
+      "phys8_max_abs_diff": 0.0
+    },
+    {
+      "file": "M2_45.MAT",
+      "windows": 7135,
+      "segments_16rev": 24,
+      "phys8_max_abs_diff": 0.0
+    },
+    {
+      "file": "R2_45.MAT",
+      "windows": 7071,
+      "segments_16rev": 24,
+      "phys8_max_abs_diff": 0.0
+    },
+    {
+      "file": "W2_45.MAT",
+      "windows": 7095,
+      "segments_16rev": 24,
+      "phys8_max_abs_diff": 0.0
+    },
+    {
+      "file": "N2_50.MAT",
+      "windows": 7487,
+      "segments_16rev": 24,
+      "phys8_max_abs_diff": 0.0
+    },
+    {
+      "file": "B2_50.MAT",
+      "windows": 7047,
+      "segments_16rev": 24,
+      "phys8_max_abs_diff": 0.0
+    },
+    {
+      "file": "M2_50.MAT",
+      "windows": 7071,
+      "segments_16rev": 24,
+      "phys8_max_abs_diff": 0.0
+    },
+    {
+      "file": "R2_50.MAT",
+      "windows": 7063,
+      "segments_16rev": 24,
+      "phys8_max_abs_diff": 0.0
+    },
+    {
+      "file": "W2_50.MAT",
+      "windows": 7079,
+      "segments_16rev": 24,
+      "phys8_max_abs_diff": 0.0
+    },
+    {
+      "file": "N2_55.MAT",
+      "windows": 7207,
+      "segments_16rev": 24,
+      "phys8_max_abs_diff": 0.0
+    },
+    {
+      "file": "B2_55.MAT",
+      "windows": 7055,
+      "segments_16rev": 24,
+      "phys8_max_abs_diff": 0.0
+    },
+    {
+      "file": "M2_55.MAT",
+      "windows": 7055,
+      "segments_16rev": 24,
+      "phys8_max_abs_diff": 0.0
+    },
+    {
+      "file": "R2_55.MAT",
+      "windows": 7063,
+      "segments_16rev": 24,
+      "phys8_max_abs_diff": 0.0
+    },
+    {
+      "file": "W2_55.MAT",
+      "windows": 7047,
+      "segments_16rev": 24,
+      "phys8_max_abs_diff": 0.0
+    },
+    {
+      "file": "N1_40.MAT",
+      "windows": 7127,
+      "segments_16rev": 24,
+      "phys8_max_abs_diff": 0.0
+    },
+    {
+      "file": "B1_40.MAT",
+      "windows": 7087,
+      "segments_16rev": 24,
+      "phys8_max_abs_diff": 0.0
+    },
+    {
+      "file": "M1_40.MAT",
+      "windows": 7063,
+      "segments_16rev": 24,
+      "phys8_max_abs_diff": 0.0
+    },
+    {
+      "file": "R1_40.MAT",
+      "windows": 7063,
+      "segments_16rev": 24,
+      "phys8_max_abs_diff": 0.0
+    },
+    {
+      "file": "W1_40.MAT",
+      "windows": 7095,
+      "segments_16rev": 24,
+      "phys8_max_abs_diff": 0.0
+    },
+    {
+      "file": "N1_45.MAT",
+      "windows": 7071,
+      "segments_16rev": 24,
+      "phys8_max_abs_diff": 0.0
+    },
+    {
+      "file": "B1_45.MAT",
+      "windows": 7079,
+      "segments_16rev": 24,
+      "phys8_max_abs_diff": 0.0
+    },
+    {
+      "file": "M1_45.MAT",
+      "windows": 7071,
+      "segments_16rev": 24,
+      "phys8_max_abs_diff": 0.0
+    },
+    {
+      "file": "R1_45.MAT",
+      "windows": 7687,
+      "segments_16rev": 24,
+      "phys8_max_abs_diff": 0.0
+    },
+    {
+      "file": "W1_45.MAT",
+      "windows": 7063,
+      "segments_16rev": 24,
+      "phys8_max_abs_diff": 0.0
+    },
+    {
+      "file": "N1_50.MAT",
+      "windows": 7079,
+      "segments_16rev": 24,
+      "phys8_max_abs_diff": 0.0
+    },
+    {
+      "file": "B1_50.MAT",
+      "windows": 7063,
+      "segments_16rev": 24,
+      "phys8_max_abs_diff": 0.0
+    },
+    {
+      "file": "M1_50.MAT",
+      "windows": 7079,
+      "segments_16rev": 24,
+      "phys8_max_abs_diff": 0.0
+    },
+    {
+      "file": "R1_50.MAT",
+      "windows": 7055,
+      "segments_16rev": 24,
+      "phys8_max_abs_diff": 0.0
+    },
+    {
+      "file": "W1_50.MAT",
+      "windows": 7055,
+      "segments_16rev": 24,
+      "phys8_max_abs_diff": 0.0
+    },
+    {
+      "file": "N1_55.MAT",
+      "windows": 7055,
+      "segments_16rev": 24,
+      "phys8_max_abs_diff": 0.0
+    },
+    {
+      "file": "B1_55.MAT",
+      "windows": 7167,
+      "segments_16rev": 24,
+      "phys8_max_abs_diff": 0.0
+    },
+    {
+      "file": "M1_55.MAT",
+      "windows": 7079,
+      "segments_16rev": 24,
+      "phys8_max_abs_diff": 0.0
+    },
+    {
+      "file": "R1_55.MAT",
+      "windows": 7119,
+      "segments_16rev": 24,
+      "phys8_max_abs_diff": 0.0
+    },
+    {
+      "file": "W1_55.MAT",
+      "windows": 7207,
+      "segments_16rev": 24,
+      "phys8_max_abs_diff": 0.0
+    }
+  ]
+}

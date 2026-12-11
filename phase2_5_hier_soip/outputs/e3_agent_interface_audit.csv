@@ -1,0 +1,5 @@
+split,n_files,tau_cost,tau_js,tau_dg1,tau_shift,accept_final_rate,reassess_rate,human_review_rate,iaar_accept_err,avg_agent_cost,always_accept_cost,always_review_cost
+source_oof,20,1.5,0.1794,0.2746,1.0,0.75,0.2,0.25,0.0667,0.575,0.15,1.5
+calib,5,1.5,0.1794,0.2746,1.0,0.8,0.4,0.2,0.0,0.4,0.0,1.5
+test,5,1.5,0.1794,0.2746,1.0,1.0,0.6,0.0,0.0,0.15,0.0,1.5
+test_ood,10,1.5,0.1794,0.2746,1.0,0.9,0.6,0.1,0.0,0.3,0.0,1.5

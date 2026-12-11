@@ -1,0 +1,24 @@
+{
+  "command": "phase2_5_hier_soip/run_phase2_5.py --device cpu",
+  "device": "cpu",
+  "elapsed_sec": 760.06,
+  "e1_top_overall_macro_f1": "A1_Cscaled_uniform",
+  "e1_winner_source_oof": "E1_SP_ridge_g005",
+  "alpha0_star_source_oof": 10.0,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "scales": [
+    "300",
+    "all_valid"
+  ],
+  "protocols": [
+    "native_scale",
+    "fixed_eval300"
+  ],
+  "zero_gpu_training": true
+}

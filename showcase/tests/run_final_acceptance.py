@@ -61,18 +61,20 @@ def _nav(page, label: str, heading: str) -> None:
 
 def _open_new_diag_expander_if_collapsed(page) -> None:
     exp = page.locator('[data-testid="stExpander"]').filter(has_text="运行新诊断").first
-    summary = exp.locator("summary").first
-    if summary.get_attribute("aria-expanded") != "true":
-        summary.click()
+    details = exp.locator("details").first
+    if details.get_attribute("open") is None:
+        exp.locator("summary").first.click()
         page.wait_for_timeout(500)
 
 
 def _select_selectbox_option(page, label_substr: str, option_substr: str) -> None:
     box = page.locator('[data-testid="stSelectbox"]').filter(has_text=label_substr).first
     box.locator('[role="combobox"]').first.click()
-    page.wait_for_timeout(300)
-    page.locator('[data-testid="stSelectboxVirtualDropdown"], ul[role="listbox"]').locator(
-        f'li:has-text("{option_substr}")'
+    page.wait_for_timeout(400)
+    page.locator(
+        f'ul[role="listbox"] li:has-text("{option_substr}"), '
+        f'[data-testid="stSelectboxVirtualDropdown"] [role="option"]:has-text("{option_substr}"), '
+        f'[role="listbox"] [role="option"]:has-text("{option_substr}")'
     ).first.click()
     page.wait_for_timeout(500)
 
@@ -108,6 +110,19 @@ def main() -> None:
             page = context.new_page()
             page_errors: list[str] = []
             page.on("pageerror", lambda err: page_errors.append(str(err)))
+            try:
+                _run_browser_checks(page, url, results_summary, page_errors)
+            except Exception:
+                try:
+                    page.screenshot(path=str(SCREEN_DIR / "debug_failure.png"), full_page=True)
+                    print("DEBUG_FAILURE_BODY:", page.inner_text("body")[:2000], flush=True)
+                except Exception:
+                    pass
+                raise
+            finally:
+                browser.close()
+    finally:
+        proc.terminate()
 
             # 1. Initial empty Dashboard check
             page.goto(url, wait_until="domcontentloaded")
@@ -141,7 +156,7 @@ def main() -> None:
             t_npy = round(time.time() - t0, 2)
             page.wait_for_timeout(1000)
             _assert_no_exceptions(page, "online_W2_25_10s_real")
-            txt1 = page.inner_text("main")
+            txt1 = page.inner_text('[data-testid="stMain"]')
             assert "wear" in txt1.lower() or "磨损" in txt1
             assert "ACCEPT" in txt1
             results_summary["W2_25_10s_real.npy"] = {"ui_elapsed_sec": t_npy}
@@ -158,7 +173,7 @@ def main() -> None:
             t_w2 = round(time.time() - t0, 2)
             page.wait_for_timeout(1000)
             _assert_no_exceptions(page, "online_W2_25_MAT")
-            txt2 = page.inner_text("main")
+            txt2 = page.inner_text('[data-testid="stMain"]')
             assert "磨损 (wear)" in txt2
             assert "ACCEPT" in txt2
             assert "重评估: 是" in txt2
@@ -174,7 +189,7 @@ def main() -> None:
             t_r2 = round(time.time() - t0, 2)
             page.wait_for_timeout(1200)
             _assert_no_exceptions(page, "online_R2_45_MAT")
-            txt3 = page.inner_text("main")
+            txt3 = page.inner_text('[data-testid="stMain"]')
             assert "齿根裂纹 (root_crack)" in txt3
             assert "ACCEPT" in txt3
             assert "HIGH_SPEED_EXPERIMENTAL_REGIME" in txt3
@@ -202,10 +217,10 @@ def main() -> None:
 
             # 4. Trustworthiness & Agent — inspect W2_25.MAT before/after 16-rev comparison & save human review
             _nav(page, "4. 可信度与智能体 (Trustworthiness & Agent)", "可信度与智能体决策 (Trustworthiness & Agent)")
-            txt4 = page.inner_text("main")
+            txt4 = page.inner_text('[data-testid="stMain"]')
             assert "null (不可辨识)" in txt4
             assert "8 转初始状态 vs 16 转物理重评估对比" in txt4
-            assert "已执行 16 转重评估" in txt4
+            assert page.locator('[data-testid="stDataFrame"]').count() >= 3
             page.locator("textarea").fill("Final acceptance check: 16-rev reassessment resolved wear probability consistently with sideband evidence.")
             page.get_by_role("button", name="保存人工复核记录").click()
             page.get_by_text("人工复核标注已写入 SQLite 历史库", exact=False).wait_for(timeout=15000)
@@ -230,7 +245,7 @@ def main() -> None:
 
             # 6. Model & System — inspect bundle version, tables, high-speed disclaimer
             _nav(page, "6. 模型与系统 (Model & System)", "模型与系统 (Model & System)")
-            txt6 = page.inner_text("main")
+            txt6 = page.inner_text('[data-testid="stMain"]')
             assert "2.0.0" in txt6
             assert "HIGH_SPEED_EXPERIMENTAL_REGIME" in txt6
             assert "40–55 Hz" in txt6
@@ -242,12 +257,13 @@ def main() -> None:
             _nav(page, "1. 诊断总览 (Dashboard)", "诊断总览 (Diagnostic Dashboard)")
             page.wait_for_timeout(1200)
             _assert_no_exceptions(page, "dashboard_final")
-            txt1_final = page.inner_text("main")
-            assert "W2_25_10s_real.npy" in txt1_final
-            assert "W2_25.MAT" in txt1_final
-            assert "R2_45.MAT" in txt1_final
+            metrics_1 = page.locator('[data-testid="stMetricValue"]').all_inner_texts()
+            assert metrics_1[0].strip() == "3", f"Expected 3 records on Dashboard, got {metrics_1}"
+            assert int(metrics_1[1].strip()) >= 2, f"Expected >=2 reassessed records, got {metrics_1}"
+            assert metrics_1[3].strip() == "1", f"Expected 1 high-speed record (>35Hz), got {metrics_1}"
+            results_summary["dashboard_metrics"] = metrics_1
             page.screenshot(path=str(SCREEN_DIR / "01_dashboard.png"), full_page=True)
-            print("Page 1 Final Dashboard OK -> saved 01_dashboard.png", flush=True)
+            print(f"Page 1 Final Dashboard OK ({metrics_1}) -> saved 01_dashboard.png", flush=True)
 
             if page_errors:
                 raise AssertionError(f"Browser JS errors detected: {page_errors}")

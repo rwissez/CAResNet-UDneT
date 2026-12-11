@@ -1,0 +1,2357 @@
+[
+  {
+    "condition": 2,
+    "speed_hz": 40.0,
+    "true_class": "healthy",
+    "initial_prediction": "healthy",
+    "initial_probabilities": {
+      "healthy": 0.799535,
+      "broken": 0.095617,
+      "missing_tooth": 0.000284,
+      "root_crack": 0.05188,
+      "wear": 0.052683
+    },
+    "initial_uncertainty": {
+      "H_r": 0.71422,
+      "U_epi_r": 0.034297,
+      "snr_q10": 0.763
+    },
+    "initial_risk": {
+      "R_acc": 2.0057,
+      "R_acc_q90": 3.1266
+    },
+    "selected_action": "REASSESS",
+    "triggered_rules": [
+      "R2A_RISK_Q90_EXCEEDS_C_REVIEW",
+      "R2B_LOW_MARGIN_SNR_Q10",
+      "R2C_BRANCH_DISAGREEMENT",
+      "R2D_HIGH_RECORD_ENTROPY",
+      "R3_REASSESS_STILL_UNCERTAIN_HUMAN_REVIEW"
+    ],
+    "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+    "reassessment_executed": true,
+    "reassessment_result": {
+      "predicted_class": "healthy",
+      "probabilities": {
+        "healthy": 0.850833,
+        "broken": 0.061282,
+        "missing_tooth": 0.0,
+        "root_crack": 0.037823,
+        "wear": 0.050061
+      },
+      "H_r": 0.58233,
+      "U_epi_r": 0.076758,
+      "R_acc": 1.5161,
+      "R_acc_q90": 3.0685
+    },
+    "final_prediction": "healthy",
+    "final_action": "HUMAN_REVIEW",
+    "agent_action": "HUMAN_REVIEW",
+    "warnings": [
+      "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+      "CROSS_BRANCH_DISAGREEMENT",
+      "LOW_LOGIT_MARGIN_SNR",
+      "HIGH_EXPECTED_MISCLASSIFICATION_RISK",
+      "ESCALATED_AFTER_REASSESSMENT"
+    ],
+    "processing_time": {
+      "windowing_sec": 0.1864,
+      "physics_8rev_sec": 0.0,
+      "waveform_mc_sec": 1.0425,
+      "uncertainty_fusion_sec": 4.0775,
+      "reassessment_sec": 0.2831,
+      "total_sec": 5.5896
+    }
+  },
+  {
+    "condition": 2,
+    "speed_hz": 40.0,
+    "true_class": "broken",
+    "initial_prediction": "broken",
+    "initial_probabilities": {
+      "healthy": 0.000901,
+      "broken": 0.829204,
+      "missing_tooth": 0.01023,
+      "root_crack": 0.007219,
+      "wear": 0.152446
+    },
+    "initial_uncertainty": {
+      "H_r": 0.53084,
+      "U_epi_r": 0.017329,
+      "snr_q10": 0.8234
+    },
+    "initial_risk": {
+      "R_acc": 0.8164,
+      "R_acc_q90": 1.2322
+    },
+    "selected_action": "REASSESS",
+    "triggered_rules": [
+      "R2B_LOW_MARGIN_SNR_Q10",
+      "R2D_HIGH_RECORD_ENTROPY",
+      "R3_REASSESS_RESOLVED_TO_ACCEPT"
+    ],
+    "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+    "reassessment_executed": true,
+    "reassessment_result": {
+      "predicted_class": "broken",
+      "probabilities": {
+        "healthy": 0.000175,
+        "broken": 0.991579,
+        "missing_tooth": 2e-06,
+        "root_crack": 0.001961,
+        "wear": 0.006283
+      },
+      "H_r": 0.05401,
+      "U_epi_r": 0.006315,
+      "R_acc": 0.0377,
+      "R_acc_q90": 0.0954
+    },
+    "final_prediction": "broken",
+    "final_action": "ACCEPT",
+    "agent_action": "ACCEPT",
+    "warnings": [
+      "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+      "LOW_LOGIT_MARGIN_SNR"
+    ],
+    "processing_time": {
+      "windowing_sec": 0.1983,
+      "physics_8rev_sec": 0.0,
+      "waveform_mc_sec": 0.9291,
+      "uncertainty_fusion_sec": 4.0369,
+      "reassessment_sec": 0.2808,
+      "total_sec": 5.4451
+    }
+  },
+  {
+    "condition": 2,
+    "speed_hz": 40.0,
+    "true_class": "missing_tooth",
+    "initial_prediction": "missing_tooth",
+    "initial_probabilities": {
+      "healthy": 0.0,
+      "broken": 0.107787,
+      "missing_tooth": 0.878976,
+      "root_crack": 0.0,
+      "wear": 0.013236
+    },
+    "initial_uncertainty": {
+      "H_r": 0.41074,
+      "U_epi_r": 0.014489,
+      "snr_q10": 0.9954
+    },
+    "initial_risk": {
+      "R_acc": 0.4028,
+      "R_acc_q90": 0.5916
+    },
+    "selected_action": "REASSESS",
+    "triggered_rules": [
+      "R2B_LOW_MARGIN_SNR_Q10",
+      "R3_REASSESS_RESOLVED_TO_ACCEPT"
+    ],
+    "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+    "reassessment_executed": true,
+    "reassessment_result": {
+      "predicted_class": "missing_tooth",
+      "probabilities": {
+        "healthy": 0.0,
+        "broken": 0.004685,
+        "missing_tooth": 0.994837,
+        "root_crack": 0.0,
+        "wear": 0.000478
+      },
+      "H_r": 0.03393,
+      "U_epi_r": 0.012297,
+      "R_acc": 0.0169,
+      "R_acc_q90": 0.0255
+    },
+    "final_prediction": "missing_tooth",
+    "final_action": "ACCEPT",
+    "agent_action": "ACCEPT",
+    "warnings": [
+      "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+      "LOW_LOGIT_MARGIN_SNR"
+    ],
+    "processing_time": {
+      "windowing_sec": 0.204,
+      "physics_8rev_sec": 0.0,
+      "waveform_mc_sec": 0.9596,
+      "uncertainty_fusion_sec": 3.9238,
+      "reassessment_sec": 0.2048,
+      "total_sec": 5.2922
+    }
+  },
+  {
+    "condition": 2,
+    "speed_hz": 40.0,
+    "true_class": "root_crack",
+    "initial_prediction": "root_crack",
+    "initial_probabilities": {
+      "healthy": 0.005424,
+      "broken": 0.146346,
+      "missing_tooth": 1e-05,
+      "root_crack": 0.674575,
+      "wear": 0.173645
+    },
+    "initial_uncertainty": {
+      "H_r": 0.87922,
+      "U_epi_r": 0.024662,
+      "snr_q10": 0.2904
+    },
+    "initial_risk": {
+      "R_acc": 1.3181,
+      "R_acc_q90": 1.7433
+    },
+    "selected_action": "REASSESS",
+    "triggered_rules": [
+      "R2A_RISK_Q90_EXCEEDS_C_REVIEW",
+      "R2B_LOW_MARGIN_SNR_Q10",
+      "R2D_HIGH_RECORD_ENTROPY",
+      "R3_REASSESS_STILL_UNCERTAIN_HUMAN_REVIEW"
+    ],
+    "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+    "reassessment_executed": true,
+    "reassessment_result": {
+      "predicted_class": "root_crack",
+      "probabilities": {
+        "healthy": 0.006067,
+        "broken": 0.058696,
+        "missing_tooth": 0.0,
+        "root_crack": 0.764213,
+        "wear": 0.171024
+      },
+      "H_r": 0.70492,
+      "U_epi_r": 0.083516,
+      "R_acc": 1.0433,
+      "R_acc_q90": 1.7109
+    },
+    "final_prediction": "root_crack",
+    "final_action": "HUMAN_REVIEW",
+    "agent_action": "HUMAN_REVIEW",
+    "warnings": [
+      "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+      "LOW_LOGIT_MARGIN_SNR",
+      "HIGH_EXPECTED_MISCLASSIFICATION_RISK",
+      "ESCALATED_AFTER_REASSESSMENT"
+    ],
+    "processing_time": {
+      "windowing_sec": 0.2105,
+      "physics_8rev_sec": 0.0,
+      "waveform_mc_sec": 1.0189,
+      "uncertainty_fusion_sec": 4.1849,
+      "reassessment_sec": 0.2598,
+      "total_sec": 5.6741
+    }
+  },
+  {
+    "condition": 2,
+    "speed_hz": 40.0,
+    "true_class": "wear",
+    "initial_prediction": "broken",
+    "initial_probabilities": {
+      "healthy": 0.000187,
+      "broken": 0.552453,
+      "missing_tooth": 0.001132,
+      "root_crack": 0.004462,
+      "wear": 0.441767
+    },
+    "initial_uncertainty": {
+      "H_r": 0.72216,
+      "U_epi_r": 0.030147,
+      "snr_q10": 0.21
+    },
+    "initial_risk": {
+      "R_acc": 2.226,
+      "R_acc_q90": 2.9539
+    },
+    "selected_action": "REASSESS",
+    "triggered_rules": [
+      "R2A_RISK_Q90_EXCEEDS_C_REVIEW",
+      "R2B_LOW_MARGIN_SNR_Q10",
+      "R2C_BRANCH_DISAGREEMENT",
+      "R2D_HIGH_RECORD_ENTROPY",
+      "R3_REASSESS_STILL_UNCERTAIN_HUMAN_REVIEW"
+    ],
+    "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+    "reassessment_executed": true,
+    "reassessment_result": {
+      "predicted_class": "broken",
+      "probabilities": {
+        "healthy": 4.3e-05,
+        "broken": 0.547918,
+        "missing_tooth": 0.0,
+        "root_crack": 0.002016,
+        "wear": 0.450023
+      },
+      "H_r": 0.70192,
+      "U_epi_r": 0.237109,
+      "R_acc": 2.2562,
+      "R_acc_q90": 4.4999
+    },
+    "final_prediction": "broken",
+    "final_action": "HUMAN_REVIEW",
+    "agent_action": "HUMAN_REVIEW",
+    "warnings": [
+      "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+      "CROSS_BRANCH_DISAGREEMENT",
+      "LOW_LOGIT_MARGIN_SNR",
+      "HIGH_EXPECTED_MISCLASSIFICATION_RISK",
+      "ESCALATED_AFTER_REASSESSMENT"
+    ],
+    "processing_time": {
+      "windowing_sec": 0.2006,
+      "physics_8rev_sec": 0.0,
+      "waveform_mc_sec": 0.9122,
+      "uncertainty_fusion_sec": 3.986,
+      "reassessment_sec": 0.2799,
+      "total_sec": 5.3788
+    }
+  },
+  {
+    "condition": 2,
+    "speed_hz": 45.0,
+    "true_class": "healthy",
+    "initial_prediction": "healthy",
+    "initial_probabilities": {
+      "healthy": 0.552647,
+      "broken": 0.182895,
+      "missing_tooth": 0.003972,
+      "root_crack": 0.09012,
+      "wear": 0.170367
+    },
+    "initial_uncertainty": {
+      "H_r": 1.17881,
+      "U_epi_r": 0.082128,
+      "snr_q10": 0.1589
+    },
+    "initial_risk": {
+      "R_acc": 4.6261,
+      "R_acc_q90": 6.643
+    },
+    "selected_action": "HUMAN_REVIEW",
+    "triggered_rules": [
+      "R1_UNRESOLVABLE_SEVERE_RISK_AND_ENTROPY"
+    ],
+    "reassessment_tool": null,
+    "reassessment_executed": false,
+    "reassessment_result": null,
+    "final_prediction": "healthy",
+    "final_action": "HUMAN_REVIEW",
+    "agent_action": "HUMAN_REVIEW",
+    "warnings": [
+      "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+      "PHYSICS_FEATURE_SHIFT_INFO_ONLY",
+      "CROSS_BRANCH_DISAGREEMENT",
+      "LOW_LOGIT_MARGIN_SNR",
+      "HIGH_EXPECTED_MISCLASSIFICATION_RISK",
+      "ESCALATED_TO_HUMAN_REVIEW"
+    ],
+    "processing_time": {
+      "windowing_sec": 0.2111,
+      "physics_8rev_sec": 0.0,
+      "waveform_mc_sec": 0.9544,
+      "uncertainty_fusion_sec": 4.0868,
+      "reassessment_sec": 0.0,
+      "total_sec": 5.2527
+    }
+  },
+  {
+    "condition": 2,
+    "speed_hz": 45.0,
+    "true_class": "broken",
+    "initial_prediction": "broken",
+    "initial_probabilities": {
+      "healthy": 0.000965,
+      "broken": 0.734799,
+      "missing_tooth": 0.039178,
+      "root_crack": 0.005506,
+      "wear": 0.219552
+    },
+    "initial_uncertainty": {
+      "H_r": 0.72158,
+      "U_epi_r": 0.037216,
+      "snr_q10": 0.3999
+    },
+    "initial_risk": {
+      "R_acc": 1.2337,
+      "R_acc_q90": 1.9335
+    },
+    "selected_action": "REASSESS",
+    "triggered_rules": [
+      "R2A_RISK_Q90_EXCEEDS_C_REVIEW",
+      "R2B_LOW_MARGIN_SNR_Q10",
+      "R2D_HIGH_RECORD_ENTROPY",
+      "R3_REASSESS_RESOLVED_TO_ACCEPT"
+    ],
+    "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+    "reassessment_executed": true,
+    "reassessment_result": {
+      "predicted_class": "broken",
+      "probabilities": {
+        "healthy": 8.7e-05,
+        "broken": 0.915956,
+        "missing_tooth": 0.000107,
+        "root_crack": 0.000831,
+        "wear": 0.083018
+      },
+      "H_r": 0.2947,
+      "U_epi_r": 0.137655,
+      "R_acc": 0.4181,
+      "R_acc_q90": 0.9663
+    },
+    "final_prediction": "broken",
+    "final_action": "ACCEPT",
+    "agent_action": "ACCEPT",
+    "warnings": [
+      "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+      "LOW_LOGIT_MARGIN_SNR",
+      "HIGH_EXPECTED_MISCLASSIFICATION_RISK"
+    ],
+    "processing_time": {
+      "windowing_sec": 0.207,
+      "physics_8rev_sec": 0.0,
+      "waveform_mc_sec": 0.961,
+      "uncertainty_fusion_sec": 4.0809,
+      "reassessment_sec": 0.4247,
+      "total_sec": 5.6737
+    }
+  },
+  {
+    "condition": 2,
+    "speed_hz": 45.0,
+    "true_class": "missing_tooth",
+    "initial_prediction": "missing_tooth",
+    "initial_probabilities": {
+      "healthy": 0.0,
+      "broken": 0.137047,
+      "missing_tooth": 0.824036,
+      "root_crack": 0.0,
+      "wear": 0.038917
+    },
+    "initial_uncertainty": {
+      "H_r": 0.5582,
+      "U_epi_r": 0.03512,
+      "snr_q10": 0.6564
+    },
+    "initial_risk": {
+      "R_acc": 0.6446,
+      "R_acc_q90": 0.9901
+    },
+    "selected_action": "REASSESS",
+    "triggered_rules": [
+      "R2B_LOW_MARGIN_SNR_Q10",
+      "R2D_HIGH_RECORD_ENTROPY",
+      "R3_REASSESS_RESOLVED_TO_ACCEPT"
+    ],
+    "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+    "reassessment_executed": true,
+    "reassessment_result": {
+      "predicted_class": "missing_tooth",
+      "probabilities": {
+        "healthy": 0.0,
+        "broken": 0.015226,
+        "missing_tooth": 0.979387,
+        "root_crack": 0.0,
+        "wear": 0.005387
+      },
+      "H_r": 0.11226,
+      "U_epi_r": 0.06056,
+      "R_acc": 0.078,
+      "R_acc_q90": 0.0785
+    },
+    "final_prediction": "missing_tooth",
+    "final_action": "ACCEPT",
+    "agent_action": "ACCEPT",
+    "warnings": [
+      "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+      "LOW_LOGIT_MARGIN_SNR"
+    ],
+    "processing_time": {
+      "windowing_sec": 0.2024,
+      "physics_8rev_sec": 0.0,
+      "waveform_mc_sec": 0.9672,
+      "uncertainty_fusion_sec": 3.8527,
+      "reassessment_sec": 0.3487,
+      "total_sec": 5.371
+    }
+  },
+  {
+    "condition": 2,
+    "speed_hz": 45.0,
+    "true_class": "root_crack",
+    "initial_prediction": "wear",
+    "initial_probabilities": {
+      "healthy": 0.002965,
+      "broken": 0.197372,
+      "missing_tooth": 0.000147,
+      "root_crack": 0.384736,
+      "wear": 0.414779
+    },
+    "initial_uncertainty": {
+      "H_r": 1.07134,
+      "U_epi_r": 0.077075,
+      "snr_q10": 0.1179
+    },
+    "initial_risk": {
+      "R_acc": 2.5323,
+      "R_acc_q90": 3.2916
+    },
+    "selected_action": "HUMAN_REVIEW",
+    "triggered_rules": [
+      "R1_UNRESOLVABLE_SEVERE_RISK_AND_ENTROPY"
+    ],
+    "reassessment_tool": null,
+    "reassessment_executed": false,
+    "reassessment_result": null,
+    "final_prediction": "wear",
+    "final_action": "HUMAN_REVIEW",
+    "agent_action": "HUMAN_REVIEW",
+    "warnings": [
+      "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+      "CROSS_BRANCH_DISAGREEMENT",
+      "LOW_LOGIT_MARGIN_SNR",
+      "HIGH_EXPECTED_MISCLASSIFICATION_RISK",
+      "ESCALATED_TO_HUMAN_REVIEW"
+    ],
+    "processing_time": {
+      "windowing_sec": 0.1658,
+      "physics_8rev_sec": 0.0,
+      "waveform_mc_sec": 0.9591,
+      "uncertainty_fusion_sec": 3.9838,
+      "reassessment_sec": 0.0,
+      "total_sec": 5.1091
+    }
+  },
+  {
+    "condition": 2,
+    "speed_hz": 45.0,
+    "true_class": "wear",
+    "initial_prediction": "wear",
+    "initial_probabilities": {
+      "healthy": 3.1e-05,
+      "broken": 0.371304,
+      "missing_tooth": 0.021868,
+      "root_crack": 0.001235,
+      "wear": 0.605561
+    },
+    "initial_uncertainty": {
+      "H_r": 0.7638,
+      "U_epi_r": 0.047717,
+      "snr_q10": 0.2174
+    },
+    "initial_risk": {
+      "R_acc": 1.949,
+      "R_acc_q90": 2.754
+    },
+    "selected_action": "REASSESS",
+    "triggered_rules": [
+      "R2A_RISK_Q90_EXCEEDS_C_REVIEW",
+      "R2B_LOW_MARGIN_SNR_Q10",
+      "R2C_BRANCH_DISAGREEMENT",
+      "R2D_HIGH_RECORD_ENTROPY",
+      "R3_REASSESS_STILL_UNCERTAIN_HUMAN_REVIEW"
+    ],
+    "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+    "reassessment_executed": true,
+    "reassessment_result": {
+      "predicted_class": "wear",
+      "probabilities": {
+        "healthy": 6e-06,
+        "broken": 0.146223,
+        "missing_tooth": 8.7e-05,
+        "root_crack": 0.000388,
+        "wear": 0.853296
+      },
+      "H_r": 0.42044,
+      "U_epi_r": 0.210734,
+      "R_acc": 0.733,
+      "R_acc_q90": 2.4328
+    },
+    "final_prediction": "wear",
+    "final_action": "HUMAN_REVIEW",
+    "agent_action": "HUMAN_REVIEW",
+    "warnings": [
+      "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+      "CROSS_BRANCH_DISAGREEMENT",
+      "LOW_LOGIT_MARGIN_SNR",
+      "HIGH_EXPECTED_MISCLASSIFICATION_RISK",
+      "ESCALATED_AFTER_REASSESSMENT"
+    ],
+    "processing_time": {
+      "windowing_sec": 0.16,
+      "physics_8rev_sec": 0.0,
+      "waveform_mc_sec": 0.9099,
+      "uncertainty_fusion_sec": 3.8398,
+      "reassessment_sec": 0.4128,
+      "total_sec": 5.3225
+    }
+  },
+  {
+    "condition": 2,
+    "speed_hz": 50.0,
+    "true_class": "healthy",
+    "initial_prediction": "healthy",
+    "initial_probabilities": {
+      "healthy": 0.566062,
+      "broken": 0.192167,
+      "missing_tooth": 0.001402,
+      "root_crack": 0.005813,
+      "wear": 0.234556
+    },
+    "initial_uncertainty": {
+      "H_r": 1.01833,
+      "U_epi_r": 0.060806,
+      "snr_q10": 0.133
+    },
+    "initial_risk": {
+      "R_acc": 4.7941,
+      "R_acc_q90": 6.4765
+    },
+    "selected_action": "HUMAN_REVIEW",
+    "triggered_rules": [
+      "R1_UNRESOLVABLE_SEVERE_RISK_AND_ENTROPY"
+    ],
+    "reassessment_tool": null,
+    "reassessment_executed": false,
+    "reassessment_result": null,
+    "final_prediction": "healthy",
+    "final_action": "HUMAN_REVIEW",
+    "agent_action": "HUMAN_REVIEW",
+    "warnings": [
+      "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+      "CROSS_BRANCH_DISAGREEMENT",
+      "LOW_LOGIT_MARGIN_SNR",
+      "HIGH_EXPECTED_MISCLASSIFICATION_RISK",
+      "ESCALATED_TO_HUMAN_REVIEW"
+    ],
+    "processing_time": {
+      "windowing_sec": 0.2244,
+      "physics_8rev_sec": 0.0,
+      "waveform_mc_sec": 1.1635,
+      "uncertainty_fusion_sec": 4.0594,
+      "reassessment_sec": 0.0,
+      "total_sec": 5.4477
+    }
+  },
+  {
+    "condition": 2,
+    "speed_hz": 50.0,
+    "true_class": "broken",
+    "initial_prediction": "broken",
+    "initial_probabilities": {
+      "healthy": 0.00013,
+      "broken": 0.579508,
+      "missing_tooth": 0.034937,
+      "root_crack": 0.004313,
+      "wear": 0.381112
+    },
+    "initial_uncertainty": {
+      "H_r": 0.82565,
+      "U_epi_r": 0.050549,
+      "snr_q10": 0.1795
+    },
+    "initial_risk": {
+      "R_acc": 2.0236,
+      "R_acc_q90": 2.8969
+    },
+    "selected_action": "REASSESS",
+    "triggered_rules": [
+      "R2A_RISK_Q90_EXCEEDS_C_REVIEW",
+      "R2B_LOW_MARGIN_SNR_Q10",
+      "R2C_BRANCH_DISAGREEMENT",
+      "R2D_HIGH_RECORD_ENTROPY",
+      "R3_REASSESS_STILL_UNCERTAIN_HUMAN_REVIEW"
+    ],
+    "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+    "reassessment_executed": true,
+    "reassessment_result": {
+      "predicted_class": "broken",
+      "probabilities": {
+        "healthy": 1.9e-05,
+        "broken": 0.584019,
+        "missing_tooth": 8.8e-05,
+        "root_crack": 0.000948,
+        "wear": 0.414926
+      },
+      "H_r": 0.68671,
+      "U_epi_r": 0.31698,
+      "R_acc": 2.0778,
+      "R_acc_q90": 4.6893
+    },
+    "final_prediction": "broken",
+    "final_action": "HUMAN_REVIEW",
+    "agent_action": "HUMAN_REVIEW",
+    "warnings": [
+      "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+      "CROSS_BRANCH_DISAGREEMENT",
+      "LOW_LOGIT_MARGIN_SNR",
+      "HIGH_EXPECTED_MISCLASSIFICATION_RISK",
+      "ESCALATED_AFTER_REASSESSMENT"
+    ],
+    "processing_time": {
+      "windowing_sec": 0.2076,
+      "physics_8rev_sec": 0.0,
+      "waveform_mc_sec": 1.0001,
+      "uncertainty_fusion_sec": 3.991,
+      "reassessment_sec": 0.261,
+      "total_sec": 5.4597
+    }
+  },
+  {
+    "condition": 2,
+    "speed_hz": 50.0,
+    "true_class": "missing_tooth",
+    "initial_prediction": "missing_tooth",
+    "initial_probabilities": {
+      "healthy": 1e-06,
+      "broken": 0.21418,
+      "missing_tooth": 0.727217,
+      "root_crack": 0.0,
+      "wear": 0.058602
+    },
+    "initial_uncertainty": {
+      "H_r": 0.72795,
+      "U_epi_r": 0.042287,
+      "snr_q10": 0.4061
+    },
+    "initial_risk": {
+      "R_acc": 0.9942,
+      "R_acc_q90": 1.5025
+    },
+    "selected_action": "REASSESS",
+    "triggered_rules": [
+      "R2A_RISK_Q90_EXCEEDS_C_REVIEW",
+      "R2B_LOW_MARGIN_SNR_Q10",
+      "R2D_HIGH_RECORD_ENTROPY",
+      "R3_REASSESS_RESOLVED_TO_ACCEPT"
+    ],
+    "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+    "reassessment_executed": true,
+    "reassessment_result": {
+      "predicted_class": "missing_tooth",
+      "probabilities": {
+        "healthy": 0.0,
+        "broken": 0.052733,
+        "missing_tooth": 0.923093,
+        "root_crack": 0.0,
+        "wear": 0.024174
+      },
+      "H_r": 0.31903,
+      "U_epi_r": 0.154633,
+      "R_acc": 0.3032,
+      "R_acc_q90": 1.2474
+    },
+    "final_prediction": "missing_tooth",
+    "final_action": "ACCEPT",
+    "agent_action": "ACCEPT",
+    "warnings": [
+      "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+      "LOW_LOGIT_MARGIN_SNR",
+      "HIGH_EXPECTED_MISCLASSIFICATION_RISK"
+    ],
+    "processing_time": {
+      "windowing_sec": 0.2093,
+      "physics_8rev_sec": 0.0,
+      "waveform_mc_sec": 1.1307,
+      "uncertainty_fusion_sec": 3.9933,
+      "reassessment_sec": 0.2646,
+      "total_sec": 5.5979
+    }
+  },
+  {
+    "condition": 2,
+    "speed_hz": 50.0,
+    "true_class": "root_crack",
+    "initial_prediction": "wear",
+    "initial_probabilities": {
+      "healthy": 0.003287,
+      "broken": 0.169367,
+      "missing_tooth": 0.000274,
+      "root_crack": 0.290788,
+      "wear": 0.536285
+    },
+    "initial_uncertainty": {
+      "H_r": 1.0151,
+      "U_epi_r": 0.090007,
+      "snr_q10": 0.1503
+    },
+    "initial_risk": {
+      "R_acc": 2.0177,
+      "R_acc_q90": 2.9853
+    },
+    "selected_action": "HUMAN_REVIEW",
+    "triggered_rules": [
+      "R1_UNRESOLVABLE_SEVERE_RISK_AND_ENTROPY"
+    ],
+    "reassessment_tool": null,
+    "reassessment_executed": false,
+    "reassessment_result": null,
+    "final_prediction": "wear",
+    "final_action": "HUMAN_REVIEW",
+    "agent_action": "HUMAN_REVIEW",
+    "warnings": [
+      "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+      "CROSS_BRANCH_DISAGREEMENT",
+      "LOW_LOGIT_MARGIN_SNR",
+      "HIGH_EXPECTED_MISCLASSIFICATION_RISK",
+      "ESCALATED_TO_HUMAN_REVIEW"
+    ],
+    "processing_time": {
+      "windowing_sec": 0.214,
+      "physics_8rev_sec": 0.0,
+      "waveform_mc_sec": 1.1324,
+      "uncertainty_fusion_sec": 3.9946,
+      "reassessment_sec": 0.0,
+      "total_sec": 5.3414
+    }
+  },
+  {
+    "condition": 2,
+    "speed_hz": 50.0,
+    "true_class": "wear",
+    "initial_prediction": "wear",
+    "initial_probabilities": {
+      "healthy": 0.000203,
+      "broken": 0.41585,
+      "missing_tooth": 0.004888,
+      "root_crack": 0.00113,
+      "wear": 0.577929
+    },
+    "initial_uncertainty": {
+      "H_r": 0.71716,
+      "U_epi_r": 0.060863,
+      "snr_q10": 0.1688
+    },
+    "initial_risk": {
+      "R_acc": 2.1037,
+      "R_acc_q90": 3.2559
+    },
+    "selected_action": "REASSESS",
+    "triggered_rules": [
+      "R2A_RISK_Q90_EXCEEDS_C_REVIEW",
+      "R2B_LOW_MARGIN_SNR_Q10",
+      "R2C_BRANCH_DISAGREEMENT",
+      "R2D_HIGH_RECORD_ENTROPY",
+      "R3_REASSESS_STILL_UNCERTAIN_HUMAN_REVIEW"
+    ],
+    "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+    "reassessment_executed": true,
+    "reassessment_result": {
+      "predicted_class": "wear",
+      "probabilities": {
+        "healthy": 4.1e-05,
+        "broken": 0.257786,
+        "missing_tooth": 8e-06,
+        "root_crack": 0.000414,
+        "wear": 0.741751
+      },
+      "H_r": 0.57479,
+      "U_epi_r": 0.234556,
+      "R_acc": 1.2907,
+      "R_acc_q90": 3.7304
+    },
+    "final_prediction": "wear",
+    "final_action": "HUMAN_REVIEW",
+    "agent_action": "HUMAN_REVIEW",
+    "warnings": [
+      "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+      "CROSS_BRANCH_DISAGREEMENT",
+      "LOW_LOGIT_MARGIN_SNR",
+      "HIGH_EXPECTED_MISCLASSIFICATION_RISK",
+      "ESCALATED_AFTER_REASSESSMENT"
+    ],
+    "processing_time": {
+      "windowing_sec": 0.2111,
+      "physics_8rev_sec": 0.0,
+      "waveform_mc_sec": 1.0751,
+      "uncertainty_fusion_sec": 4.0266,
+      "reassessment_sec": 0.2649,
+      "total_sec": 5.5778
+    }
+  },
+  {
+    "condition": 2,
+    "speed_hz": 55.0,
+    "true_class": "healthy",
+    "initial_prediction": "healthy",
+    "initial_probabilities": {
+      "healthy": 0.548668,
+      "broken": 0.168429,
+      "missing_tooth": 0.000532,
+      "root_crack": 0.013054,
+      "wear": 0.269318
+    },
+    "initial_uncertainty": {
+      "H_r": 1.04331,
+      "U_epi_r": 0.045583,
+      "snr_q10": 0.1503
+    },
+    "initial_risk": {
+      "R_acc": 5.0248,
+      "R_acc_q90": 6.4726
+    },
+    "selected_action": "HUMAN_REVIEW",
+    "triggered_rules": [
+      "R1_UNRESOLVABLE_SEVERE_RISK_AND_ENTROPY"
+    ],
+    "reassessment_tool": null,
+    "reassessment_executed": false,
+    "reassessment_result": null,
+    "final_prediction": "healthy",
+    "final_action": "HUMAN_REVIEW",
+    "agent_action": "HUMAN_REVIEW",
+    "warnings": [
+      "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+      "CROSS_BRANCH_DISAGREEMENT",
+      "LOW_LOGIT_MARGIN_SNR",
+      "HIGH_EXPECTED_MISCLASSIFICATION_RISK",
+      "ESCALATED_TO_HUMAN_REVIEW"
+    ],
+    "processing_time": {
+      "windowing_sec": 0.2109,
+      "physics_8rev_sec": 0.0,
+      "waveform_mc_sec": 1.152,
+      "uncertainty_fusion_sec": 4.094,
+      "reassessment_sec": 0.0,
+      "total_sec": 5.4573
+    }
+  },
+  {
+    "condition": 2,
+    "speed_hz": 55.0,
+    "true_class": "broken",
+    "initial_prediction": "broken",
+    "initial_probabilities": {
+      "healthy": 3.4e-05,
+      "broken": 0.586265,
+      "missing_tooth": 0.040939,
+      "root_crack": 0.002702,
+      "wear": 0.37006
+    },
+    "initial_uncertainty": {
+      "H_r": 0.82808,
+      "U_epi_r": 0.067306,
+      "snr_q10": 0.1584
+    },
+    "initial_risk": {
+      "R_acc": 1.9813,
+      "R_acc_q90": 2.9858
+    },
+    "selected_action": "REASSESS",
+    "triggered_rules": [
+      "R2A_RISK_Q90_EXCEEDS_C_REVIEW",
+      "R2B_LOW_MARGIN_SNR_Q10",
+      "R2C_BRANCH_DISAGREEMENT",
+      "R2D_HIGH_RECORD_ENTROPY",
+      "R3_REASSESS_STILL_UNCERTAIN_HUMAN_REVIEW"
+    ],
+    "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+    "reassessment_executed": true,
+    "reassessment_result": {
+      "predicted_class": "broken",
+      "probabilities": {
+        "healthy": 6e-06,
+        "broken": 0.741607,
+        "missing_tooth": 0.000307,
+        "root_crack": 0.000486,
+        "wear": 0.257594
+      },
+      "H_r": 0.57735,
+      "U_epi_r": 0.271919,
+      "R_acc": 1.2904,
+      "R_acc_q90": 4.2991
+    },
+    "final_prediction": "broken",
+    "final_action": "HUMAN_REVIEW",
+    "agent_action": "HUMAN_REVIEW",
+    "warnings": [
+      "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+      "PHYSICS_FEATURE_SHIFT_INFO_ONLY",
+      "CROSS_BRANCH_DISAGREEMENT",
+      "LOW_LOGIT_MARGIN_SNR",
+      "HIGH_EXPECTED_MISCLASSIFICATION_RISK",
+      "ESCALATED_AFTER_REASSESSMENT"
+    ],
+    "processing_time": {
+      "windowing_sec": 0.2023,
+      "physics_8rev_sec": 0.0,
+      "waveform_mc_sec": 1.1266,
+      "uncertainty_fusion_sec": 3.975,
+      "reassessment_sec": 0.2899,
+      "total_sec": 5.5938
+    }
+  },
+  {
+    "condition": 2,
+    "speed_hz": 55.0,
+    "true_class": "missing_tooth",
+    "initial_prediction": "broken",
+    "initial_probabilities": {
+      "healthy": 4e-06,
+      "broken": 0.463287,
+      "missing_tooth": 0.40403,
+      "root_crack": 2e-06,
+      "wear": 0.132677
+    },
+    "initial_uncertainty": {
+      "H_r": 0.99068,
+      "U_epi_r": 0.045126,
+      "snr_q10": 0.1986
+    },
+    "initial_risk": {
+      "R_acc": 1.8755,
+      "R_acc_q90": 2.4455
+    },
+    "selected_action": "REASSESS",
+    "triggered_rules": [
+      "R2A_RISK_Q90_EXCEEDS_C_REVIEW",
+      "R2B_LOW_MARGIN_SNR_Q10",
+      "R2C_BRANCH_DISAGREEMENT",
+      "R2D_HIGH_RECORD_ENTROPY",
+      "R3_REASSESS_STILL_UNCERTAIN_HUMAN_REVIEW"
+    ],
+    "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+    "reassessment_executed": true,
+    "reassessment_result": {
+      "predicted_class": "broken",
+      "probabilities": {
+        "healthy": 1e-06,
+        "broken": 0.613823,
+        "missing_tooth": 0.23728,
+        "root_crack": 0.0,
+        "wear": 0.148895
+      },
+      "H_r": 0.9245,
+      "U_epi_r": 0.422383,
+      "R_acc": 1.4563,
+      "R_acc_q90": 3.305
+    },
+    "final_prediction": "broken",
+    "final_action": "HUMAN_REVIEW",
+    "agent_action": "HUMAN_REVIEW",
+    "warnings": [
+      "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+      "CROSS_BRANCH_DISAGREEMENT",
+      "LOW_LOGIT_MARGIN_SNR",
+      "HIGH_EXPECTED_MISCLASSIFICATION_RISK",
+      "ESCALATED_AFTER_REASSESSMENT"
+    ],
+    "processing_time": {
+      "windowing_sec": 0.1568,
+      "physics_8rev_sec": 0.0,
+      "waveform_mc_sec": 1.0837,
+      "uncertainty_fusion_sec": 3.4429,
+      "reassessment_sec": 0.2276,
+      "total_sec": 4.9109
+    }
+  },
+  {
+    "condition": 2,
+    "speed_hz": 55.0,
+    "true_class": "root_crack",
+    "initial_prediction": "wear",
+    "initial_probabilities": {
+      "healthy": 0.003322,
+      "broken": 0.143455,
+      "missing_tooth": 3.2e-05,
+      "root_crack": 0.217831,
+      "wear": 0.63536
+    },
+    "initial_uncertainty": {
+      "H_r": 0.918,
+      "U_epi_r": 0.054579,
+      "snr_q10": 0.2562
+    },
+    "initial_risk": {
+      "R_acc": 1.5954,
+      "R_acc_q90": 2.2917
+    },
+    "selected_action": "REASSESS",
+    "triggered_rules": [
+      "R2A_RISK_Q90_EXCEEDS_C_REVIEW",
+      "R2B_LOW_MARGIN_SNR_Q10",
+      "R2C_BRANCH_DISAGREEMENT",
+      "R2D_HIGH_RECORD_ENTROPY",
+      "R3_REASSESS_RESOLVED_TO_ACCEPT"
+    ],
+    "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+    "reassessment_executed": true,
+    "reassessment_result": {
+      "predicted_class": "wear",
+      "probabilities": {
+        "healthy": 0.001891,
+        "broken": 0.012072,
+        "missing_tooth": 0.0,
+        "root_crack": 0.14385,
+        "wear": 0.842188
+      },
+      "H_r": 0.48875,
+      "U_epi_r": 0.076335,
+      "R_acc": 0.6395,
+      "R_acc_q90": 1.3148
+    },
+    "final_prediction": "wear",
+    "final_action": "ACCEPT",
+    "agent_action": "ACCEPT",
+    "warnings": [
+      "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+      "CROSS_BRANCH_DISAGREEMENT",
+      "LOW_LOGIT_MARGIN_SNR",
+      "HIGH_EXPECTED_MISCLASSIFICATION_RISK"
+    ],
+    "processing_time": {
+      "windowing_sec": 0.1438,
+      "physics_8rev_sec": 0.0,
+      "waveform_mc_sec": 1.1375,
+      "uncertainty_fusion_sec": 3.408,
+      "reassessment_sec": 0.2257,
+      "total_sec": 4.9151
+    }
+  },
+  {
+    "condition": 2,
+    "speed_hz": 55.0,
+    "true_class": "wear",
+    "initial_prediction": "wear",
+    "initial_probabilities": {
+      "healthy": 0.000148,
+      "broken": 0.363577,
+      "missing_tooth": 0.001934,
+      "root_crack": 0.001032,
+      "wear": 0.633308
+    },
+    "initial_uncertainty": {
+      "H_r": 0.67764,
+      "U_epi_r": 0.061079,
+      "snr_q10": 0.1973
+    },
+    "initial_risk": {
+      "R_acc": 1.83,
+      "R_acc_q90": 2.8924
+    },
+    "selected_action": "REASSESS",
+    "triggered_rules": [
+      "R2A_RISK_Q90_EXCEEDS_C_REVIEW",
+      "R2B_LOW_MARGIN_SNR_Q10",
+      "R2C_BRANCH_DISAGREEMENT",
+      "R2D_HIGH_RECORD_ENTROPY",
+      "R3_REASSESS_STILL_UNCERTAIN_HUMAN_REVIEW"
+    ],
+    "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+    "reassessment_executed": true,
+    "reassessment_result": {
+      "predicted_class": "wear",
+      "probabilities": {
+        "healthy": 3.5e-05,
+        "broken": 0.144888,
+        "missing_tooth": 3e-06,
+        "root_crack": 0.000432,
+        "wear": 0.854641
+      },
+      "H_r": 0.41789,
+      "U_epi_r": 0.209384,
+      "R_acc": 0.7263,
+      "R_acc_q90": 2.7063
+    },
+    "final_prediction": "wear",
+    "final_action": "HUMAN_REVIEW",
+    "agent_action": "HUMAN_REVIEW",
+    "warnings": [
+      "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+      "CROSS_BRANCH_DISAGREEMENT",
+      "LOW_LOGIT_MARGIN_SNR",
+      "HIGH_EXPECTED_MISCLASSIFICATION_RISK",
+      "ESCALATED_AFTER_REASSESSMENT"
+    ],
+    "processing_time": {
+      "windowing_sec": 0.1492,
+      "physics_8rev_sec": 0.0,
+      "waveform_mc_sec": 1.1373,
+      "uncertainty_fusion_sec": 3.3819,
+      "reassessment_sec": 0.2353,
+      "total_sec": 4.9037
+    }
+  },
+  {
+    "condition": 1,
+    "speed_hz": 40.0,
+    "true_class": "healthy",
+    "initial_prediction": "healthy",
+    "initial_probabilities": {
+      "healthy": 0.558172,
+      "broken": 0.162686,
+      "missing_tooth": 1e-06,
+      "root_crack": 0.008171,
+      "wear": 0.270971
+    },
+    "initial_uncertainty": {
+      "H_r": 1.014,
+      "U_epi_r": 0.046314,
+      "snr_q10": 0.1424
+    },
+    "initial_risk": {
+      "R_acc": 4.9439,
+      "R_acc_q90": 6.5597
+    },
+    "selected_action": "HUMAN_REVIEW",
+    "triggered_rules": [
+      "R1_UNRESOLVABLE_SEVERE_RISK_AND_ENTROPY"
+    ],
+    "reassessment_tool": null,
+    "reassessment_executed": false,
+    "reassessment_result": null,
+    "final_prediction": "healthy",
+    "final_action": "HUMAN_REVIEW",
+    "agent_action": "HUMAN_REVIEW",
+    "warnings": [
+      "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+      "CROSS_BRANCH_DISAGREEMENT",
+      "LOW_LOGIT_MARGIN_SNR",
+      "HIGH_EXPECTED_MISCLASSIFICATION_RISK",
+      "ESCALATED_TO_HUMAN_REVIEW"
+    ],
+    "processing_time": {
+      "windowing_sec": 0.1461,
+      "physics_8rev_sec": 0.0,
+      "waveform_mc_sec": 1.1226,
+      "uncertainty_fusion_sec": 3.4327,
+      "reassessment_sec": 0.0,
+      "total_sec": 4.7017
+    }
+  },
+  {
+    "condition": 1,
+    "speed_hz": 40.0,
+    "true_class": "broken",
+    "initial_prediction": "broken",
+    "initial_probabilities": {
+      "healthy": 0.000796,
+      "broken": 0.792175,
+      "missing_tooth": 0.006049,
+      "root_crack": 0.000215,
+      "wear": 0.200764
+    },
+    "initial_uncertainty": {
+      "H_r": 0.5453,
+      "U_epi_r": 0.01814,
+      "snr_q10": 0.5504
+    },
+    "initial_risk": {
+      "R_acc": 1.0242,
+      "R_acc_q90": 1.4877
+    },
+    "selected_action": "REASSESS",
+    "triggered_rules": [
+      "R2B_LOW_MARGIN_SNR_Q10",
+      "R2D_HIGH_RECORD_ENTROPY",
+      "R3_REASSESS_RESOLVED_TO_ACCEPT"
+    ],
+    "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+    "reassessment_executed": true,
+    "reassessment_result": {
+      "predicted_class": "broken",
+      "probabilities": {
+        "healthy": 0.000247,
+        "broken": 0.989067,
+        "missing_tooth": 4e-06,
+        "root_crack": 5.8e-05,
+        "wear": 0.010624
+      },
+      "H_r": 0.06183,
+      "U_epi_r": 0.010935,
+      "R_acc": 0.0538,
+      "R_acc_q90": 0.1487
+    },
+    "final_prediction": "broken",
+    "final_action": "ACCEPT",
+    "agent_action": "ACCEPT",
+    "warnings": [
+      "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+      "LOW_LOGIT_MARGIN_SNR"
+    ],
+    "processing_time": {
+      "windowing_sec": 0.1568,
+      "physics_8rev_sec": 0.0,
+      "waveform_mc_sec": 1.0219,
+      "uncertainty_fusion_sec": 3.4102,
+      "reassessment_sec": 0.2158,
+      "total_sec": 4.8046
+    }
+  },
+  {
+    "condition": 1,
+    "speed_hz": 40.0,
+    "true_class": "missing_tooth",
+    "initial_prediction": "missing_tooth",
+    "initial_probabilities": {
+      "healthy": 0.0,
+      "broken": 0.063445,
+      "missing_tooth": 0.926247,
+      "root_crack": 0.0,
+      "wear": 0.010309
+    },
+    "initial_uncertainty": {
+      "H_r": 0.29308,
+      "U_epi_r": 0.014838,
+      "snr_q10": 1.4443
+    },
+    "initial_risk": {
+      "R_acc": 0.2522,
+      "R_acc_q90": 0.4555
+    },
+    "selected_action": "REASSESS",
+    "triggered_rules": [
+      "R2B_LOW_MARGIN_SNR_Q10",
+      "R3_REASSESS_RESOLVED_TO_ACCEPT"
+    ],
+    "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+    "reassessment_executed": true,
+    "reassessment_result": {
+      "predicted_class": "missing_tooth",
+      "probabilities": {
+        "healthy": 0.0,
+        "broken": 0.001413,
+        "missing_tooth": 0.998419,
+        "root_crack": 0.0,
+        "wear": 0.000167
+      },
+      "H_r": 0.01231,
+      "U_epi_r": 0.003098,
+      "R_acc": 0.0052,
+      "R_acc_q90": 0.0152
+    },
+    "final_prediction": "missing_tooth",
+    "final_action": "ACCEPT",
+    "agent_action": "ACCEPT",
+    "warnings": [
+      "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+      "LOW_LOGIT_MARGIN_SNR"
+    ],
+    "processing_time": {
+      "windowing_sec": 0.1626,
+      "physics_8rev_sec": 0.0,
+      "waveform_mc_sec": 1.0407,
+      "uncertainty_fusion_sec": 3.4007,
+      "reassessment_sec": 0.2053,
+      "total_sec": 4.8094
+    }
+  },
+  {
+    "condition": 1,
+    "speed_hz": 40.0,
+    "true_class": "root_crack",
+    "initial_prediction": "root_crack",
+    "initial_probabilities": {
+      "healthy": 0.01122,
+      "broken": 0.164976,
+      "missing_tooth": 4e-06,
+      "root_crack": 0.638112,
+      "wear": 0.185688
+    },
+    "initial_uncertainty": {
+      "H_r": 0.94701,
+      "U_epi_r": 0.036122,
+      "snr_q10": 0.2246
+    },
+    "initial_risk": {
+      "R_acc": 1.4458,
+      "R_acc_q90": 1.9432
+    },
+    "selected_action": "REASSESS",
+    "triggered_rules": [
+      "R2A_RISK_Q90_EXCEEDS_C_REVIEW",
+      "R2B_LOW_MARGIN_SNR_Q10",
+      "R2C_BRANCH_DISAGREEMENT",
+      "R2D_HIGH_RECORD_ENTROPY",
+      "R3_REASSESS_STILL_UNCERTAIN_HUMAN_REVIEW"
+    ],
+    "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+    "reassessment_executed": true,
+    "reassessment_result": {
+      "predicted_class": "root_crack",
+      "probabilities": {
+        "healthy": 0.009243,
+        "broken": 0.085064,
+        "missing_tooth": 0.0,
+        "root_crack": 0.688943,
+        "wear": 0.21675
+      },
+      "H_r": 0.84103,
+      "U_epi_r": 0.108896,
+      "R_acc": 1.3574,
+      "R_acc_q90": 2.2467
+    },
+    "final_prediction": "root_crack",
+    "final_action": "HUMAN_REVIEW",
+    "agent_action": "HUMAN_REVIEW",
+    "warnings": [
+      "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+      "CROSS_BRANCH_DISAGREEMENT",
+      "LOW_LOGIT_MARGIN_SNR",
+      "HIGH_EXPECTED_MISCLASSIFICATION_RISK",
+      "ESCALATED_AFTER_REASSESSMENT"
+    ],
+    "processing_time": {
+      "windowing_sec": 0.1505,
+      "physics_8rev_sec": 0.0,
+      "waveform_mc_sec": 1.1369,
+      "uncertainty_fusion_sec": 3.4375,
+      "reassessment_sec": 0.2082,
+      "total_sec": 4.9331
+    }
+  },
+  {
+    "condition": 1,
+    "speed_hz": 40.0,
+    "true_class": "wear",
+    "initial_prediction": "wear",
+    "initial_probabilities": {
+      "healthy": 0.000794,
+      "broken": 0.220245,
+      "missing_tooth": 9.7e-05,
+      "root_crack": 4.6e-05,
+      "wear": 0.778818
+    },
+    "initial_uncertainty": {
+      "H_r": 0.53494,
+      "U_epi_r": 0.024624,
+      "snr_q10": 0.4979
+    },
+    "initial_risk": {
+      "R_acc": 1.1034,
+      "R_acc_q90": 1.6935
+    },
+    "selected_action": "REASSESS",
+    "triggered_rules": [
+      "R2A_RISK_Q90_EXCEEDS_C_REVIEW",
+      "R2B_LOW_MARGIN_SNR_Q10",
+      "R2D_HIGH_RECORD_ENTROPY",
+      "R3_REASSESS_RESOLVED_TO_ACCEPT"
+    ],
+    "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+    "reassessment_executed": true,
+    "reassessment_result": {
+      "predicted_class": "wear",
+      "probabilities": {
+        "healthy": 0.000324,
+        "broken": 0.01805,
+        "missing_tooth": 0.0,
+        "root_crack": 2.1e-05,
+        "wear": 0.981605
+      },
+      "H_r": 0.09352,
+      "U_epi_r": 0.019985,
+      "R_acc": 0.091,
+      "R_acc_q90": 0.2214
+    },
+    "final_prediction": "wear",
+    "final_action": "ACCEPT",
+    "agent_action": "ACCEPT",
+    "warnings": [
+      "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+      "LOW_LOGIT_MARGIN_SNR",
+      "HIGH_EXPECTED_MISCLASSIFICATION_RISK"
+    ],
+    "processing_time": {
+      "windowing_sec": 0.1479,
+      "physics_8rev_sec": 0.0,
+      "waveform_mc_sec": 1.1094,
+      "uncertainty_fusion_sec": 3.442,
+      "reassessment_sec": 0.2116,
+      "total_sec": 4.9109
+    }
+  },
+  {
+    "condition": 1,
+    "speed_hz": 45.0,
+    "true_class": "healthy",
+    "initial_prediction": "wear",
+    "initial_probabilities": {
+      "healthy": 0.303693,
+      "broken": 0.136122,
+      "missing_tooth": 1.6e-05,
+      "root_crack": 0.009822,
+      "wear": 0.550348
+    },
+    "initial_uncertainty": {
+      "H_r": 1.00763,
+      "U_epi_r": 0.087196,
+      "snr_q10": 0.1688
+    },
+    "initial_risk": {
+      "R_acc": 1.3273,
+      "R_acc_q90": 1.9724
+    },
+    "selected_action": "REASSESS",
+    "triggered_rules": [
+      "R2A_RISK_Q90_EXCEEDS_C_REVIEW",
+      "R2B_LOW_MARGIN_SNR_Q10",
+      "R2C_BRANCH_DISAGREEMENT",
+      "R2D_HIGH_RECORD_ENTROPY",
+      "R3_REASSESS_STILL_UNCERTAIN_HUMAN_REVIEW"
+    ],
+    "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+    "reassessment_executed": true,
+    "reassessment_result": {
+      "predicted_class": "wear",
+      "probabilities": {
+        "healthy": 0.269347,
+        "broken": 0.023183,
+        "missing_tooth": 0.0,
+        "root_crack": 0.006934,
+        "wear": 0.700536
+      },
+      "H_r": 0.72438,
+      "U_epi_r": 0.121355,
+      "R_acc": 0.6823,
+      "R_acc_q90": 1.3114
+    },
+    "final_prediction": "wear",
+    "final_action": "HUMAN_REVIEW",
+    "agent_action": "HUMAN_REVIEW",
+    "warnings": [
+      "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+      "CROSS_BRANCH_DISAGREEMENT",
+      "LOW_LOGIT_MARGIN_SNR",
+      "HIGH_EXPECTED_MISCLASSIFICATION_RISK",
+      "ESCALATED_AFTER_REASSESSMENT"
+    ],
+    "processing_time": {
+      "windowing_sec": 0.1547,
+      "physics_8rev_sec": 0.0,
+      "waveform_mc_sec": 1.1161,
+      "uncertainty_fusion_sec": 3.3657,
+      "reassessment_sec": 0.3446,
+      "total_sec": 4.9811
+    }
+  },
+  {
+    "condition": 1,
+    "speed_hz": 45.0,
+    "true_class": "broken",
+    "initial_prediction": "broken",
+    "initial_probabilities": {
+      "healthy": 0.000557,
+      "broken": 0.660939,
+      "missing_tooth": 0.038986,
+      "root_crack": 7.1e-05,
+      "wear": 0.299448
+    },
+    "initial_uncertainty": {
+      "H_r": 0.76611,
+      "U_epi_r": 0.054207,
+      "snr_q10": 0.2335
+    },
+    "initial_risk": {
+      "R_acc": 1.6155,
+      "R_acc_q90": 2.4939
+    },
+    "selected_action": "REASSESS",
+    "triggered_rules": [
+      "R2A_RISK_Q90_EXCEEDS_C_REVIEW",
+      "R2B_LOW_MARGIN_SNR_Q10",
+      "R2C_BRANCH_DISAGREEMENT",
+      "R2D_HIGH_RECORD_ENTROPY",
+      "R3_REASSESS_STILL_UNCERTAIN_HUMAN_REVIEW"
+    ],
+    "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+    "reassessment_executed": true,
+    "reassessment_result": {
+      "predicted_class": "broken",
+      "probabilities": {
+        "healthy": 0.000131,
+        "broken": 0.786896,
+        "missing_tooth": 0.000168,
+        "root_crack": 1.7e-05,
+        "wear": 0.212788
+      },
+      "H_r": 0.52069,
+      "U_epi_r": 0.230936,
+      "R_acc": 1.0648,
+      "R_acc_q90": 3.3638
+    },
+    "final_prediction": "broken",
+    "final_action": "HUMAN_REVIEW",
+    "agent_action": "HUMAN_REVIEW",
+    "warnings": [
+      "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+      "CROSS_BRANCH_DISAGREEMENT",
+      "LOW_LOGIT_MARGIN_SNR",
+      "HIGH_EXPECTED_MISCLASSIFICATION_RISK",
+      "ESCALATED_AFTER_REASSESSMENT"
+    ],
+    "processing_time": {
+      "windowing_sec": 0.1448,
+      "physics_8rev_sec": 0.0,
+      "waveform_mc_sec": 1.0899,
+      "uncertainty_fusion_sec": 3.3957,
+      "reassessment_sec": 0.3461,
+      "total_sec": 4.9765
+    }
+  },
+  {
+    "condition": 1,
+    "speed_hz": 45.0,
+    "true_class": "missing_tooth",
+    "initial_prediction": "missing_tooth",
+    "initial_probabilities": {
+      "healthy": 0.0,
+      "broken": 0.089216,
+      "missing_tooth": 0.896775,
+      "root_crack": 0.0,
+      "wear": 0.014009
+    },
+    "initial_uncertainty": {
+      "H_r": 0.37311,
+      "U_epi_r": 0.023928,
+      "snr_q10": 1.1801
+    },
+    "initial_risk": {
+      "R_acc": 0.3517,
+      "R_acc_q90": 0.6428
+    },
+    "selected_action": "REASSESS",
+    "triggered_rules": [
+      "R2B_LOW_MARGIN_SNR_Q10",
+      "R3_REASSESS_RESOLVED_TO_ACCEPT"
+    ],
+    "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+    "reassessment_executed": true,
+    "reassessment_result": {
+      "predicted_class": "missing_tooth",
+      "probabilities": {
+        "healthy": 0.0,
+        "broken": 0.004935,
+        "missing_tooth": 0.994189,
+        "root_crack": 0.0,
+        "wear": 0.000876
+      },
+      "H_r": 0.03817,
+      "U_epi_r": 0.013061,
+      "R_acc": 0.0201,
+      "R_acc_q90": 0.0316
+    },
+    "final_prediction": "missing_tooth",
+    "final_action": "ACCEPT",
+    "agent_action": "ACCEPT",
+    "warnings": [
+      "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+      "LOW_LOGIT_MARGIN_SNR"
+    ],
+    "processing_time": {
+      "windowing_sec": 0.1633,
+      "physics_8rev_sec": 0.0,
+      "waveform_mc_sec": 1.1251,
+      "uncertainty_fusion_sec": 3.4301,
+      "reassessment_sec": 0.3538,
+      "total_sec": 5.0724
+    }
+  },
+  {
+    "condition": 1,
+    "speed_hz": 45.0,
+    "true_class": "root_crack",
+    "initial_prediction": "wear",
+    "initial_probabilities": {
+      "healthy": 0.014239,
+      "broken": 0.156282,
+      "missing_tooth": 1.8e-05,
+      "root_crack": 0.261351,
+      "wear": 0.56811
+    },
+    "initial_uncertainty": {
+      "H_r": 1.02274,
+      "U_epi_r": 0.107359,
+      "snr_q10": 0.175
+    },
+    "initial_risk": {
+      "R_acc": 1.8554,
+      "R_acc_q90": 2.8177
+    },
+    "selected_action": "HUMAN_REVIEW",
+    "triggered_rules": [
+      "R1_UNRESOLVABLE_SEVERE_RISK_AND_ENTROPY"
+    ],
+    "reassessment_tool": null,
+    "reassessment_executed": false,
+    "reassessment_result": null,
+    "final_prediction": "wear",
+    "final_action": "HUMAN_REVIEW",
+    "agent_action": "HUMAN_REVIEW",
+    "warnings": [
+      "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+      "CROSS_BRANCH_DISAGREEMENT",
+      "LOW_LOGIT_MARGIN_SNR",
+      "HIGH_EXPECTED_MISCLASSIFICATION_RISK",
+      "ESCALATED_TO_HUMAN_REVIEW"
+    ],
+    "processing_time": {
+      "windowing_sec": 0.1805,
+      "physics_8rev_sec": 0.0,
+      "waveform_mc_sec": 1.194,
+      "uncertainty_fusion_sec": 3.7357,
+      "reassessment_sec": 0.0,
+      "total_sec": 5.1106
+    }
+  },
+  {
+    "condition": 1,
+    "speed_hz": 45.0,
+    "true_class": "wear",
+    "initial_prediction": "wear",
+    "initial_probabilities": {
+      "healthy": 0.000131,
+      "broken": 0.083737,
+      "missing_tooth": 0.00089,
+      "root_crack": 1.2e-05,
+      "wear": 0.91523
+    },
+    "initial_uncertainty": {
+      "H_r": 0.29631,
+      "U_epi_r": 0.028,
+      "snr_q10": 1.4099
+    },
+    "initial_risk": {
+      "R_acc": 0.4226,
+      "R_acc_q90": 0.8305
+    },
+    "selected_action": "REASSESS",
+    "triggered_rules": [
+      "R2B_LOW_MARGIN_SNR_Q10",
+      "R3_REASSESS_RESOLVED_TO_ACCEPT"
+    ],
+    "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+    "reassessment_executed": true,
+    "reassessment_result": {
+      "predicted_class": "wear",
+      "probabilities": {
+        "healthy": 6.5e-05,
+        "broken": 0.009841,
+        "missing_tooth": 1e-06,
+        "root_crack": 6e-06,
+        "wear": 0.990088
+      },
+      "H_r": 0.05604,
+      "U_epi_r": 0.035632,
+      "R_acc": 0.0494,
+      "R_acc_q90": 0.0256
+    },
+    "final_prediction": "wear",
+    "final_action": "ACCEPT",
+    "agent_action": "ACCEPT",
+    "warnings": [
+      "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+      "LOW_LOGIT_MARGIN_SNR"
+    ],
+    "processing_time": {
+      "windowing_sec": 0.1529,
+      "physics_8rev_sec": 0.0,
+      "waveform_mc_sec": 1.11,
+      "uncertainty_fusion_sec": 3.384,
+      "reassessment_sec": 0.3444,
+      "total_sec": 4.9913
+    }
+  },
+  {
+    "condition": 1,
+    "speed_hz": 50.0,
+    "true_class": "healthy",
+    "initial_prediction": "wear",
+    "initial_probabilities": {
+      "healthy": 0.338266,
+      "broken": 0.153532,
+      "missing_tooth": 1.1e-05,
+      "root_crack": 0.027017,
+      "wear": 0.481174
+    },
+    "initial_uncertainty": {
+      "H_r": 1.10403,
+      "U_epi_r": 0.128716,
+      "snr_q10": 0.1167
+    },
+    "initial_risk": {
+      "R_acc": 1.5523,
+      "R_acc_q90": 2.325
+    },
+    "selected_action": "REASSESS",
+    "triggered_rules": [
+      "R2A_RISK_Q90_EXCEEDS_C_REVIEW",
+      "R2B_LOW_MARGIN_SNR_Q10",
+      "R2C_BRANCH_DISAGREEMENT",
+      "R2D_HIGH_RECORD_ENTROPY",
+      "R3_REASSESS_STILL_UNCERTAIN_HUMAN_REVIEW"
+    ],
+    "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+    "reassessment_executed": true,
+    "reassessment_result": {
+      "predicted_class": "wear",
+      "probabilities": {
+        "healthy": 0.42638,
+        "broken": 0.021445,
+        "missing_tooth": 0.0,
+        "root_crack": 0.018848,
+        "wear": 0.533327
+      },
+      "H_r": 0.85597,
+      "U_epi_r": 0.185727,
+      "R_acc": 1.0354,
+      "R_acc_q90": 1.7746
+    },
+    "final_prediction": "wear",
+    "final_action": "HUMAN_REVIEW",
+    "agent_action": "HUMAN_REVIEW",
+    "warnings": [
+      "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+      "CROSS_BRANCH_DISAGREEMENT",
+      "LOW_LOGIT_MARGIN_SNR",
+      "HIGH_EXPECTED_MISCLASSIFICATION_RISK",
+      "ESCALATED_AFTER_REASSESSMENT"
+    ],
+    "processing_time": {
+      "windowing_sec": 0.1609,
+      "physics_8rev_sec": 0.0,
+      "waveform_mc_sec": 1.1144,
+      "uncertainty_fusion_sec": 3.3607,
+      "reassessment_sec": 0.189,
+      "total_sec": 4.825
+    }
+  },
+  {
+    "condition": 1,
+    "speed_hz": 50.0,
+    "true_class": "broken",
+    "initial_prediction": "broken",
+    "initial_probabilities": {
+      "healthy": 0.002281,
+      "broken": 0.574032,
+      "missing_tooth": 0.015288,
+      "root_crack": 0.000227,
+      "wear": 0.408172
+    },
+    "initial_uncertainty": {
+      "H_r": 0.76408,
+      "U_epi_r": 0.052922,
+      "snr_q10": 0.1668
+    },
+    "initial_risk": {
+      "R_acc": 2.092,
+      "R_acc_q90": 3.0863
+    },
+    "selected_action": "REASSESS",
+    "triggered_rules": [
+      "R2A_RISK_Q90_EXCEEDS_C_REVIEW",
+      "R2B_LOW_MARGIN_SNR_Q10",
+      "R2C_BRANCH_DISAGREEMENT",
+      "R2D_HIGH_RECORD_ENTROPY",
+      "R3_REASSESS_STILL_UNCERTAIN_HUMAN_REVIEW"
+    ],
+    "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+    "reassessment_executed": true,
+    "reassessment_result": {
+      "predicted_class": "broken",
+      "probabilities": {
+        "healthy": 0.000649,
+        "broken": 0.507402,
+        "missing_tooth": 7.4e-05,
+        "root_crack": 7e-05,
+        "wear": 0.491806
+      },
+      "H_r": 0.6994,
+      "U_epi_r": 0.309655,
+      "R_acc": 2.4608,
+      "R_acc_q90": 4.7003
+    },
+    "final_prediction": "broken",
+    "final_action": "HUMAN_REVIEW",
+    "agent_action": "HUMAN_REVIEW",
+    "warnings": [
+      "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+      "CROSS_BRANCH_DISAGREEMENT",
+      "LOW_LOGIT_MARGIN_SNR",
+      "HIGH_EXPECTED_MISCLASSIFICATION_RISK",
+      "ESCALATED_AFTER_REASSESSMENT"
+    ],
+    "processing_time": {
+      "windowing_sec": 0.1482,
+      "physics_8rev_sec": 0.0,
+      "waveform_mc_sec": 1.0236,
+      "uncertainty_fusion_sec": 3.4475,
+      "reassessment_sec": 0.2031,
+      "total_sec": 4.8224
+    }
+  },
+  {
+    "condition": 1,
+    "speed_hz": 50.0,
+    "true_class": "missing_tooth",
+    "initial_prediction": "missing_tooth",
+    "initial_probabilities": {
+      "healthy": 0.0,
+      "broken": 0.146569,
+      "missing_tooth": 0.778164,
+      "root_crack": 0.0,
+      "wear": 0.075267
+    },
+    "initial_uncertainty": {
+      "H_r": 0.67133,
+      "U_epi_r": 0.048803,
+      "snr_q10": 0.3996
+    },
+    "initial_risk": {
+      "R_acc": 0.8913,
+      "R_acc_q90": 1.521
+    },
+    "selected_action": "REASSESS",
+    "triggered_rules": [
+      "R2A_RISK_Q90_EXCEEDS_C_REVIEW",
+      "R2B_LOW_MARGIN_SNR_Q10",
+      "R2D_HIGH_RECORD_ENTROPY",
+      "R3_REASSESS_RESOLVED_TO_ACCEPT"
+    ],
+    "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+    "reassessment_executed": true,
+    "reassessment_result": {
+      "predicted_class": "missing_tooth",
+      "probabilities": {
+        "healthy": 0.0,
+        "broken": 0.022552,
+        "missing_tooth": 0.963772,
+        "root_crack": 0.0,
+        "wear": 0.013676
+      },
+      "H_r": 0.17978,
+      "U_epi_r": 0.0919,
+      "R_acc": 0.1497,
+      "R_acc_q90": 0.375
+    },
+    "final_prediction": "missing_tooth",
+    "final_action": "ACCEPT",
+    "agent_action": "ACCEPT",
+    "warnings": [
+      "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+      "LOW_LOGIT_MARGIN_SNR",
+      "HIGH_EXPECTED_MISCLASSIFICATION_RISK"
+    ],
+    "processing_time": {
+      "windowing_sec": 0.1436,
+      "physics_8rev_sec": 0.0,
+      "waveform_mc_sec": 1.0325,
+      "uncertainty_fusion_sec": 3.415,
+      "reassessment_sec": 0.2052,
+      "total_sec": 4.7963
+    }
+  },
+  {
+    "condition": 1,
+    "speed_hz": 50.0,
+    "true_class": "root_crack",
+    "initial_prediction": "wear",
+    "initial_probabilities": {
+      "healthy": 0.060074,
+      "broken": 0.140032,
+      "missing_tooth": 4.4e-05,
+      "root_crack": 0.11398,
+      "wear": 0.685871
+    },
+    "initial_uncertainty": {
+      "H_r": 0.95081,
+      "U_epi_r": 0.087254,
+      "snr_q10": 0.3813
+    },
+    "initial_risk": {
+      "R_acc": 1.2764,
+      "R_acc_q90": 1.958
+    },
+    "selected_action": "REASSESS",
+    "triggered_rules": [
+      "R2A_RISK_Q90_EXCEEDS_C_REVIEW",
+      "R2B_LOW_MARGIN_SNR_Q10",
+      "R2C_BRANCH_DISAGREEMENT",
+      "R2D_HIGH_RECORD_ENTROPY",
+      "R3_REASSESS_RESOLVED_TO_ACCEPT"
+    ],
+    "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+    "reassessment_executed": true,
+    "reassessment_result": {
+      "predicted_class": "wear",
+      "probabilities": {
+        "healthy": 0.031462,
+        "broken": 0.025726,
+        "missing_tooth": 0.0,
+        "root_crack": 0.062544,
+        "wear": 0.880268
+      },
+      "H_r": 0.48862,
+      "U_epi_r": 0.113749,
+      "R_acc": 0.4417,
+      "R_acc_q90": 0.8045
+    },
+    "final_prediction": "wear",
+    "final_action": "ACCEPT",
+    "agent_action": "ACCEPT",
+    "warnings": [
+      "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+      "CROSS_BRANCH_DISAGREEMENT",
+      "LOW_LOGIT_MARGIN_SNR",
+      "HIGH_EXPECTED_MISCLASSIFICATION_RISK"
+    ],
+    "processing_time": {
+      "windowing_sec": 0.1482,
+      "physics_8rev_sec": 0.0,
+      "waveform_mc_sec": 1.0562,
+      "uncertainty_fusion_sec": 3.9142,
+      "reassessment_sec": 0.2109,
+      "total_sec": 5.3295
+    }
+  },
+  {
+    "condition": 1,
+    "speed_hz": 50.0,
+    "true_class": "wear",
+    "initial_prediction": "wear",
+    "initial_probabilities": {
+      "healthy": 0.000272,
+      "broken": 0.120343,
+      "missing_tooth": 0.001175,
+      "root_crack": 1.6e-05,
+      "wear": 0.878194
+    },
+    "initial_uncertainty": {
+      "H_r": 0.37922,
+      "U_epi_r": 0.041489,
+      "snr_q10": 0.9818
+    },
+    "initial_risk": {
+      "R_acc": 0.607,
+      "R_acc_q90": 1.1164
+    },
+    "selected_action": "REASSESS",
+    "triggered_rules": [
+      "R2B_LOW_MARGIN_SNR_Q10",
+      "R3_REASSESS_RESOLVED_TO_ACCEPT"
+    ],
+    "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+    "reassessment_executed": true,
+    "reassessment_result": {
+      "predicted_class": "wear",
+      "probabilities": {
+        "healthy": 0.0002,
+        "broken": 0.01397,
+        "missing_tooth": 1e-06,
+        "root_crack": 1.2e-05,
+        "wear": 0.985817
+      },
+      "H_r": 0.07559,
+      "U_epi_r": 0.031307,
+      "R_acc": 0.0703,
+      "R_acc_q90": 0.0958
+    },
+    "final_prediction": "wear",
+    "final_action": "ACCEPT",
+    "agent_action": "ACCEPT",
+    "warnings": [
+      "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+      "LOW_LOGIT_MARGIN_SNR"
+    ],
+    "processing_time": {
+      "windowing_sec": 0.1533,
+      "physics_8rev_sec": 0.0,
+      "waveform_mc_sec": 1.1037,
+      "uncertainty_fusion_sec": 3.4159,
+      "reassessment_sec": 0.1935,
+      "total_sec": 4.8664
+    }
+  },
+  {
+    "condition": 1,
+    "speed_hz": 55.0,
+    "true_class": "healthy",
+    "initial_prediction": "wear",
+    "initial_probabilities": {
+      "healthy": 0.118986,
+      "broken": 0.099535,
+      "missing_tooth": 1.5e-05,
+      "root_crack": 0.055823,
+      "wear": 0.725641
+    },
+    "initial_uncertainty": {
+      "H_r": 0.8769,
+      "U_epi_r": 0.072218,
+      "snr_q10": 0.4173
+    },
+    "initial_risk": {
+      "R_acc": 0.959,
+      "R_acc_q90": 1.5427
+    },
+    "selected_action": "REASSESS",
+    "triggered_rules": [
+      "R2A_RISK_Q90_EXCEEDS_C_REVIEW",
+      "R2B_LOW_MARGIN_SNR_Q10",
+      "R2C_BRANCH_DISAGREEMENT",
+      "R2D_HIGH_RECORD_ENTROPY",
+      "R3_REASSESS_RESOLVED_TO_ACCEPT"
+    ],
+    "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+    "reassessment_executed": true,
+    "reassessment_result": {
+      "predicted_class": "wear",
+      "probabilities": {
+        "healthy": 0.116845,
+        "broken": 0.002472,
+        "missing_tooth": 0.0,
+        "root_crack": 0.03371,
+        "wear": 0.846973
+      },
+      "H_r": 0.52064,
+      "U_epi_r": 0.058927,
+      "R_acc": 0.3809,
+      "R_acc_q90": 0.7647
+    },
+    "final_prediction": "wear",
+    "final_action": "ACCEPT",
+    "agent_action": "ACCEPT",
+    "warnings": [
+      "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+      "CROSS_BRANCH_DISAGREEMENT",
+      "LOW_LOGIT_MARGIN_SNR",
+      "HIGH_EXPECTED_MISCLASSIFICATION_RISK"
+    ],
+    "processing_time": {
+      "windowing_sec": 0.1481,
+      "physics_8rev_sec": 0.0,
+      "waveform_mc_sec": 1.1085,
+      "uncertainty_fusion_sec": 3.373,
+      "reassessment_sec": 0.2345,
+      "total_sec": 4.8641
+    }
+  },
+  {
+    "condition": 1,
+    "speed_hz": 55.0,
+    "true_class": "broken",
+    "initial_prediction": "broken",
+    "initial_probabilities": {
+      "healthy": 0.000942,
+      "broken": 0.634574,
+      "missing_tooth": 0.017328,
+      "root_crack": 0.000123,
+      "wear": 0.347033
+    },
+    "initial_uncertainty": {
+      "H_r": 0.73382,
+      "U_epi_r": 0.049678,
+      "snr_q10": 0.2
+    },
+    "initial_risk": {
+      "R_acc": 1.7894,
+      "R_acc_q90": 2.8771
+    },
+    "selected_action": "REASSESS",
+    "triggered_rules": [
+      "R2A_RISK_Q90_EXCEEDS_C_REVIEW",
+      "R2B_LOW_MARGIN_SNR_Q10",
+      "R2D_HIGH_RECORD_ENTROPY",
+      "R3_REASSESS_STILL_UNCERTAIN_HUMAN_REVIEW"
+    ],
+    "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+    "reassessment_executed": true,
+    "reassessment_result": {
+      "predicted_class": "broken",
+      "probabilities": {
+        "healthy": 0.000451,
+        "broken": 0.645276,
+        "missing_tooth": 0.000273,
+        "root_crack": 4.9e-05,
+        "wear": 0.353951
+      },
+      "H_r": 0.6565,
+      "U_epi_r": 0.31113,
+      "R_acc": 1.7716,
+      "R_acc_q90": 4.5411
+    },
+    "final_prediction": "broken",
+    "final_action": "HUMAN_REVIEW",
+    "agent_action": "HUMAN_REVIEW",
+    "warnings": [
+      "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+      "LOW_LOGIT_MARGIN_SNR",
+      "HIGH_EXPECTED_MISCLASSIFICATION_RISK",
+      "ESCALATED_AFTER_REASSESSMENT"
+    ],
+    "processing_time": {
+      "windowing_sec": 0.1575,
+      "physics_8rev_sec": 0.0,
+      "waveform_mc_sec": 1.1363,
+      "uncertainty_fusion_sec": 3.4316,
+      "reassessment_sec": 0.2328,
+      "total_sec": 4.9582
+    }
+  },
+  {
+    "condition": 1,
+    "speed_hz": 55.0,
+    "true_class": "missing_tooth",
+    "initial_prediction": "missing_tooth",
+    "initial_probabilities": {
+      "healthy": 1e-06,
+      "broken": 0.234475,
+      "missing_tooth": 0.541608,
+      "root_crack": 0.0,
+      "wear": 0.223916
+    },
+    "initial_uncertainty": {
+      "H_r": 1.00731,
+      "U_epi_r": 0.060605,
+      "snr_q10": 0.1618
+    },
+    "initial_risk": {
+      "R_acc": 2.0469,
+      "R_acc_q90": 2.7553
+    },
+    "selected_action": "HUMAN_REVIEW",
+    "triggered_rules": [
+      "R1_UNRESOLVABLE_SEVERE_RISK_AND_ENTROPY"
+    ],
+    "reassessment_tool": null,
+    "reassessment_executed": false,
+    "reassessment_result": null,
+    "final_prediction": "missing_tooth",
+    "final_action": "HUMAN_REVIEW",
+    "agent_action": "HUMAN_REVIEW",
+    "warnings": [
+      "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+      "CROSS_BRANCH_DISAGREEMENT",
+      "LOW_LOGIT_MARGIN_SNR",
+      "HIGH_EXPECTED_MISCLASSIFICATION_RISK",
+      "ESCALATED_TO_HUMAN_REVIEW"
+    ],
+    "processing_time": {
+      "windowing_sec": 0.2082,
+      "physics_8rev_sec": 0.0,
+      "waveform_mc_sec": 1.0704,
+      "uncertainty_fusion_sec": 3.9072,
+      "reassessment_sec": 0.0,
+      "total_sec": 5.1863
+    }
+  },
+  {
+    "condition": 1,
+    "speed_hz": 55.0,
+    "true_class": "root_crack",
+    "initial_prediction": "wear",
+    "initial_probabilities": {
+      "healthy": 0.052219,
+      "broken": 0.181091,
+      "missing_tooth": 0.00013,
+      "root_crack": 0.057209,
+      "wear": 0.709351
+    },
+    "initial_uncertainty": {
+      "H_r": 0.87204,
+      "U_epi_r": 0.087768,
+      "snr_q10": 0.472
+    },
+    "initial_risk": {
+      "R_acc": 1.2392,
+      "R_acc_q90": 2.1584
+    },
+    "selected_action": "REASSESS",
+    "triggered_rules": [
+      "R2A_RISK_Q90_EXCEEDS_C_REVIEW",
+      "R2B_LOW_MARGIN_SNR_Q10",
+      "R2C_BRANCH_DISAGREEMENT",
+      "R2D_HIGH_RECORD_ENTROPY",
+      "R3_REASSESS_RESOLVED_TO_ACCEPT"
+    ],
+    "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+    "reassessment_executed": true,
+    "reassessment_result": {
+      "predicted_class": "wear",
+      "probabilities": {
+        "healthy": 0.037517,
+        "broken": 0.026309,
+        "missing_tooth": 0.0,
+        "root_crack": 0.037574,
+        "wear": 0.898599
+      },
+      "H_r": 0.43825,
+      "U_epi_r": 0.098587,
+      "R_acc": 0.3569,
+      "R_acc_q90": 0.7458
+    },
+    "final_prediction": "wear",
+    "final_action": "ACCEPT",
+    "agent_action": "ACCEPT",
+    "warnings": [
+      "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+      "CROSS_BRANCH_DISAGREEMENT",
+      "LOW_LOGIT_MARGIN_SNR",
+      "HIGH_EXPECTED_MISCLASSIFICATION_RISK"
+    ],
+    "processing_time": {
+      "windowing_sec": 0.1963,
+      "physics_8rev_sec": 0.0,
+      "waveform_mc_sec": 1.1488,
+      "uncertainty_fusion_sec": 3.9324,
+      "reassessment_sec": 0.3175,
+      "total_sec": 5.5951
+    }
+  },
+  {
+    "condition": 1,
+    "speed_hz": 55.0,
+    "true_class": "wear",
+    "initial_prediction": "wear",
+    "initial_probabilities": {
+      "healthy": 0.00032,
+      "broken": 0.115338,
+      "missing_tooth": 0.000523,
+      "root_crack": 1.9e-05,
+      "wear": 0.8838
+    },
+    "initial_uncertainty": {
+      "H_r": 0.36502,
+      "U_epi_r": 0.037584,
+      "snr_q10": 1.0951
+    },
+    "initial_risk": {
+      "R_acc": 0.5795,
+      "R_acc_q90": 1.2537
+    },
+    "selected_action": "REASSESS",
+    "triggered_rules": [
+      "R2B_LOW_MARGIN_SNR_Q10",
+      "R3_REASSESS_RESOLVED_TO_ACCEPT"
+    ],
+    "reassessment_tool": "phys_16rev_plus_8rev_icc_logodds",
+    "reassessment_executed": true,
+    "reassessment_result": {
+      "predicted_class": "wear",
+      "probabilities": {
+        "healthy": 9.7e-05,
+        "broken": 0.007621,
+        "missing_tooth": 1e-06,
+        "root_crack": 6e-06,
+        "wear": 0.992275
+      },
+      "H_r": 0.04584,
+      "U_epi_r": 0.017848,
+      "R_acc": 0.0383,
+      "R_acc_q90": 0.0621
+    },
+    "final_prediction": "wear",
+    "final_action": "ACCEPT",
+    "agent_action": "ACCEPT",
+    "warnings": [
+      "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+      "LOW_LOGIT_MARGIN_SNR"
+    ],
+    "processing_time": {
+      "windowing_sec": 0.2131,
+      "physics_8rev_sec": 0.0,
+      "waveform_mc_sec": 1.124,
+      "uncertainty_fusion_sec": 3.9843,
+      "reassessment_sec": 0.2671,
+      "total_sec": 5.5886
+    }
+  }
+]

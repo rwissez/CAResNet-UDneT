@@ -1,0 +1,30 @@
+{
+  "parameter_counts": {
+    "CAResNet_total": 201903,
+    "CAResNet_feature_extractor": 140458,
+    "GAPGMPHead_W2": 1538,
+    "Physics_3_nodes_total": 159,
+    "Physics_Coarse_All60": 61,
+    "Physics_Missing_Order48": 49,
+    "Physics_WB_Order48": 49
+  },
+  "single_recording_benchmark_W2_25": {
+    "n_windows": 7055,
+    "m_samples": 128,
+    "waveform_backbone_cpu": {
+      "device": "cpu",
+      "n_windows": 7055,
+      "elapsed_sec": 3.3811,
+      "peak_vram_mb": 0.0
+    },
+    "waveform_backbone_gpu": {
+      "device": "cuda",
+      "n_windows": 7055,
+      "elapsed_sec": 0.8453,
+      "peak_vram_mb": 502.76
+    },
+    "uncertainty_mc_fusion_sec": 0.4429,
+    "python_traced_peak_mb": 166.0
+  },
+  "total_script_elapsed_sec": 239.39
+}
