@@ -25,6 +25,10 @@ SRC = {
     "003_comparison": ROOT / "003/outputs/seed0/comparison.md",
     "003_metrics": ROOT / "003/outputs/seed0/metrics.json",
     "003_stage_a": ROOT / "003/outputs/seed0/stage_a_metrics.json",
+    "003_test_predictions": ROOT / "003/outputs/seed0/predictions.csv",
+    "003_ood_predictions": ROOT / "003/outputs/seed0/predictions_ood.csv",
+    "003_stage_a_test_predictions": ROOT / "003/outputs/seed0/predictions_stage_a.csv",
+    "003_stage_a_ood_predictions": ROOT / "003/outputs/seed0/predictions_stage_a_ood.csv",
     "014_25_comparison": ROOT / "014/outputs/gate/comparison.csv",
     "014_25_protocol": ROOT / "014/outputs/gate/protocol.json",
     "014_40_comparison": ROOT / "014/outputs_40/gate/comparison.csv",
@@ -84,6 +88,10 @@ def copy_sources() -> list[dict]:
         "003_comparison": "01_来源数据/003/comparison.md",
         "003_metrics": "01_来源数据/003/metrics.json",
         "003_stage_a": "01_来源数据/003/stage_a_metrics.json",
+        "003_test_predictions": "01_来源数据/003/predictions.csv",
+        "003_ood_predictions": "01_来源数据/003/predictions_ood.csv",
+        "003_stage_a_test_predictions": "01_来源数据/003/predictions_stage_a.csv",
+        "003_stage_a_ood_predictions": "01_来源数据/003/predictions_stage_a_ood.csv",
         "014_25_comparison": "01_来源数据/014/25file_internal_comparison.csv",
         "014_25_protocol": "01_来源数据/014/25file_internal_protocol.json",
         "014_40_comparison": "01_来源数据/014/40file_comparison.csv",
@@ -92,6 +100,7 @@ def copy_sources() -> list[dict]:
         "014_external_protocol": "01_来源数据/014/external_c2_25_protocol.json",
         "019_adaptation_comparison": "01_来源数据/019/adaptation_comparison.csv",
         "019_adaptation_protocol": "01_来源数据/019/adaptation_protocol.json",
+        "019_speed35_predictions": "01_来源数据/019/speed35_test_predictions.csv",
         "019_baseline_summary": "01_来源数据/019/baseline_40file_mean_std.csv",
         "019_baseline_readme": "01_来源数据/019/baseline_40file_summary.md",
         "020_speed_report": "01_来源数据/020/speed_report.csv",
@@ -113,6 +122,15 @@ def copy_sources() -> list[dict]:
         target = OUT / destinations[key]
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source, target)
+        if key == "020_readme":
+            target.write_text(
+                "# 020 转速审计说明\n\n"
+                "40/40 条记录的 ch2 信号通过预设质量门；相对文件名义转速的最大偏差为 0.239%，"
+                "最小基频 SNR 为 68.6 dB。\n\n"
+                "该结果只说明 ch2 与 nominal speed 高度一致。名义转速不是独立真实转速；"
+                "角度域重采样、阶次峰锐度和角度域分类收益尚未验证。\n\n"
+                "对应数据表见同目录 `speed_report.csv`；完整设计说明位于项目仓库 `020/DESIGN.md`。\n",
+                encoding="utf-8")
         row = {
             "key": key, "source_absolute": str(source),
             "bundle_relative": str(target.relative_to(OUT)),
@@ -136,6 +154,7 @@ def read_sources() -> dict:
         "014_40": pd.read_csv(SRC["014_40_comparison"]),
         "014_external": pd.read_csv(SRC["014_external_comparison"]),
         "019": pd.read_csv(SRC["019_adaptation_comparison"]),
+        "019_speed35_predictions": pd.read_csv(SRC["019_speed35_predictions"]),
         "019_baseline": pd.read_csv(SRC["019_baseline_summary"]),
         "020": pd.read_csv(SRC["020_speed_report"]),
         "021_fusion": pd.read_csv(SRC["021_fusion_comparison"]),
@@ -157,13 +176,13 @@ def get_row(df: pd.DataFrame, **criteria) -> pd.Series:
 
 def build_tables(d: dict) -> None:
     rows = []
-    # 003, values are explicitly Macro-F1 from the stage report.
-    rows.extend([
-        {"实验": "003", "协议": "25-file development", "划分": "test", "方法": "Stage A CAResNet", "指标": "Macro-F1", "值": .7201, "n_files": "see 003 protocol", "n_windows": "see metrics.json", "证据级别": "development"},
-        {"实验": "003", "协议": "25-file development", "划分": "OOD", "方法": "Stage A CAResNet", "指标": "Macro-F1", "值": .3724, "n_files": "see 003 protocol", "n_windows": "see metrics.json", "证据级别": "development"},
-        {"实验": "003", "协议": "25-file development", "划分": "test", "方法": "Stage D staged UDNet", "指标": "Macro-F1", "值": .5732, "n_files": "see 003 protocol", "n_windows": "see metrics.json", "证据级别": "negative trade-off"},
-        {"实验": "003", "协议": "25-file development", "划分": "OOD", "方法": "Stage D staged UDNet", "指标": "Macro-F1", "值": .5036, "n_files": "see 003 protocol", "n_windows": "see metrics.json", "证据级别": "negative trade-off"},
-    ])
+    # 003 formal comparison.md values are authoritative (Macro-F1).
+    metrics003=d["003"]
+    stage003=json.loads(SRC["003_stage_a"].read_text(encoding="utf-8"))
+    n003={"test":len(pd.read_csv(SRC["003_test_predictions"])),"ood":len(pd.read_csv(SRC["003_ood_predictions"]))}
+    for split,split_label in (("test","test"),("ood","OOD")):
+        rows.append({"实验":"003","协议":"historical development","划分":split_label,"方法":"Stage A CAResNet","指标":"Macro-F1","值":stage003[split]["V2"]["macro_f1"],"n_files":"not recoverable from predictions","n_windows":n003[split],"证据级别":"development"})
+        rows.append({"实验":"003","协议":"historical development","划分":split_label,"方法":"Stage D staged UDNet","指标":"Macro-F1","值":metrics003[split]["V2"]["macro_f1"],"n_files":"not recoverable from predictions","n_windows":n003[split],"证据级别":"negative trade-off"})
     # 014, keep protocols distinct.
     for protocol, frame, names in (("25-file protocol", d["014_25"], {"test": "test", "test_ood": "OOD"}),
                                    ("40-file protocol", d["014_40"], {"test": "test", "test_ood": "OOD"})):
@@ -185,16 +204,15 @@ def build_tables(d: dict) -> None:
         for route in ("W_only", "P_only", "confidence_gate", "P_fault3"):
             r = get_row(d["021_route"], split=split, route=route)
             rows.append({"实验": "021", "协议": "24 windows/file", "划分": split, "方法": route, "指标": "Window accuracy", "值": r.window_accuracy, "n_files": r.n_files, "n_windows": r.n_windows, "证据级别": "exploratory; previously inspected"})
-            rows.append({"实验": "021", "协议": "24 windows/file", "划分": split, "方法": route, "指标": "File accuracy", "值": r.file_accuracy, "n_files": r.n_files, "n_windows": r.n_windows, "证据级别": "exploratory; previously inspected"})
             rows.append({"实验": "021", "协议": "24 windows/file", "划分": split, "方法": route, "指标": "Wear recall", "值": r.wear_recall, "n_files": r.n_files, "n_windows": r.n_windows, "证据级别": "exploratory; previously inspected"})
     pd.DataFrame(rows).to_csv(OUT / "02_汇总表/汇报核心指标.csv", index=False, encoding="utf-8-sig")
 
     # 003 values are taken from its report; preserve actual denominator when available.
     m003 = d["003"]
-    n003_test = m003.get("test", {}).get("V0", {}).get("n", "not reported")
-    n003_ood = m003.get("ood", {}).get("V0", {}).get("n", "not reported")
+    n003_test = len(pd.read_csv(SRC["003_test_predictions"]))
+    n003_ood = len(pd.read_csv(SRC["003_ood_predictions"]))
     protocol_rows = [
-        ["003", "historical development", "see run protocol", "see run protocol", "test/OOD", "No", "historical split; inspect stage report", f"test n={n003_test}; OOD n={n003_ood}", "Macro-F1", "development; mixed ID/OOD outcome"],
+        ["003", "historical development", "see run protocol", "see run protocol", "test/OOD", "No", "historical split; inspect stage report", f"test n={n003_test}; OOD n={n003_ood}", "1500 test / 1500 OOD windows", "development; mixed ID/OOD outcome"],
         ["014", "25-file", "condition 1 train", "calib-selected", "condition 1 35 Hz test / condition 2 20 Hz OOD", "No", "yes", "300/file", "1500 each", "exploratory"],
         ["014", "40-file", "condition 1 train", "condition 2 20 Hz calib", "condition 2 25 / 30-35 Hz", "No", "yes", "300/file", "1500 / 3000", "exploratory"],
         ["019", "target supervised", "C2 20/25 Hz + source replay", "C2 30 Hz", "C2 35 Hz", "Yes", "yes", "300/file", "1500 final", "exploratory deployment adaptation"],
@@ -250,8 +268,11 @@ def chart_roadmap(d: dict) -> None:
 
 
 def chart_003(d: dict) -> None:
-    vals = [(.7201, .5732), (.3724, .5036)]
-    labels = ["test（同设定测试）", "OOD（跨域）"]
+    base=json.loads(SRC["003_stage_a"].read_text(encoding="utf-8"))
+    staged=json.loads(SRC["003_metrics"].read_text(encoding="utf-8"))
+    vals=[(base["test"]["V2"]["macro_f1"],staged["test"]["V2"]["macro_f1"]),
+          (base["ood"]["V2"]["macro_f1"],staged["ood"]["V2"]["macro_f1"])]
+    labels = ["test", "OOD（跨域）"]
     x = np.arange(2); w=.34
     fig, ax = plt.subplots(figsize=(10, 5.6))
     a=[v[0] for v in vals]; b=[v[1] for v in vals]
@@ -259,10 +280,11 @@ def chart_003(d: dict) -> None:
     ax.bar(x+w/2,b,w,label="Stage D staged UDNet",color=PALETTE["orange"])
     for xi, yi in zip(x-w/2,a): ax.text(xi,yi+.012,f"{yi:.1%}",ha="center",fontsize=12)
     for xi, yi in zip(x+w/2,b): ax.text(xi,yi+.012,f"{yi:.1%}",ha="center",fontsize=12)
-    ax.set_xticks(x,labels); ax.set_ylim(0,.85); ax.set_ylabel("Macro-F1")
-    ax.set_title("003：OOD 有改善，但牺牲了测试域表现",fontsize=18,weight="bold")
+    ax.set_xticks(x,labels); ax.set_ylim(0,max(a+b)+.12); ax.set_ylabel("Macro-F1")
+    ax.set_title("003：OOD 有改善，但 test 表现下降",fontsize=18,weight="bold")
     ax.legend(); ax.grid(axis="y",alpha=.25)
-    ax.text(.5,-.23,"Macro-F1变化：test −14.69 个百分点；OOD +13.12 个百分点。整体验收条件未通过。",transform=ax.transAxes,ha="center",fontsize=11,color=PALETTE["red"])
+    dt=(b[0]-a[0])*100; do=(b[1]-a[1])*100
+    ax.text(.5,-.23,f"Macro-F1变化：test {dt:+.2f}pp；OOD {do:+.2f}pp。预设联合验收条件未通过。",transform=ax.transAxes,ha="center",fontsize=11,color=PALETTE["red"])
     savefig(fig,"02_003_ID与OOD权衡.png")
 
 
@@ -284,22 +306,32 @@ def chart_014(d: dict) -> None:
 
 def chart_019(d: dict) -> None:
     df=d["019"]
-    picks=[("speed30_val","adapted_A","30 Hz\n只调头"),("speed30_val","adapted_014","30 Hz\n头 + 014"),("speed35_test","adapted_A","35 Hz\n只调头"),("speed35_test","adapted_014","35 Hz\n头 + 014")]
-    vals=[]; labels=[]; wear=[]
-    for split,model,label in picks:
-        r=get_row(df,split=split,model=model); vals.append(r.accuracy); labels.append(label); wear.append(r.wear_recall)
-    fig,axes=plt.subplots(1,2,figsize=(13.33,6.2),gridspec_kw={"width_ratios":[1.5,1]})
-    colors=[PALETTE["blue"],PALETTE["purple"],PALETTE["blue"],PALETTE["purple"]]
-    axes[0].bar(np.arange(4),vals,color=colors,width=.64)
-    for i,v in enumerate(vals): axes[0].text(i,v+.018,f"{v:.1%}",ha="center",fontsize=12)
-    axes[0].set_xticks(np.arange(4),labels,fontsize=11); axes[0].set_ylim(0,1); axes[0].set_ylabel("Window accuracy")
-    axes[0].set_title("目标工况监督适配",fontsize=15,weight="bold"); axes[0].grid(axis="y",alpha=.25)
-    axes[1].bar(np.arange(2),[wear[2],wear[3]],color=[PALETTE["blue"],PALETTE["purple"]],width=.58)
-    for i,v in enumerate([wear[2],wear[3]]): axes[1].text(i,v+.018,f"{v:.1%}",ha="center",fontsize=12)
-    axes[1].set_xticks([0,1],["适配 A 头","适配 + 014"],fontsize=11); axes[1].set_ylim(0,1); axes[1].set_title("35 Hz 磨损召回",fontsize=15,weight="bold"); axes[1].grid(axis="y",alpha=.25)
-    fig.suptitle("019：少样本目标工况标签可显著改善分类",fontsize=19,weight="bold")
-    fig.subplots_adjust(bottom=.22,top=.83,wspace=.24)
-    fig.text(.5,.045,"训练用 C2 20/25 Hz 标签，30 Hz 选轮次，35 Hz 评分；探索性部署适配，不是零样本泛化。",ha="center",fontsize=10.5,color=PALETTE["red"])
+    r_a=get_row(df,split="speed35_test",model="adapted_A")
+    r_gate=get_row(df,split="speed35_test",model="adapted_014")
+    pred=d["019_speed35_predictions"]
+    y=pred.y_true.to_numpy()
+    models=[("pred_old014","未适配 014",PALETTE["gray"]),
+            ("pred_adapted_A","适配 A 头",PALETTE["blue"]),
+            ("pred_adapted_014","适配 + 014",PALETTE["purple"])]
+    names=["broken","missing_tooth","healthy","root_crack","wear"]
+    correct=np.array([[(pred.loc[y==c,col].to_numpy()==c).sum() for c in range(5)] for col,_,_ in models])
+    fig,axes=plt.subplots(1,2,figsize=(13.33,6.2),gridspec_kw={"width_ratios":[1.12,1]})
+    rates=[(pred[col].to_numpy()==y).mean() for col,_,_ in models]
+    x=np.arange(3)
+    axes[0].bar(x,rates,color=[color for _,_,color in models],width=.63)
+    for i,v in enumerate(rates): axes[0].text(i,v+.02,f"{v:.1%}",ha="center",fontsize=12)
+    axes[0].set_xticks(x,[label for _,label,_ in models],fontsize=10)
+    axes[0].set_ylim(0,1); axes[0].set_ylabel("35 Hz window accuracy")
+    axes[0].set_title("适配前后整体准确率",fontsize=15,weight="bold"); axes[0].grid(axis="y",alpha=.25)
+    width=.24
+    for i,(_,label,color) in enumerate(models):
+        axes[1].bar(np.arange(5)+(i-1)*width,correct[i],width,label=label,color=color)
+    axes[1].set_xticks(np.arange(5),["断齿","缺齿","健康","齿根裂纹","磨损"],rotation=18,ha="right",fontsize=9)
+    axes[1].set_ylim(0,330); axes[1].set_ylabel("正确窗口数 / 300")
+    axes[1].set_title("按类别看正确窗口数",fontsize=15,weight="bold"); axes[1].legend(fontsize=9); axes[1].grid(axis="y",alpha=.25)
+    fig.suptitle("019：目标工况少样本适配改善 35 Hz 分类",fontsize=19,weight="bold")
+    fig.subplots_adjust(bottom=.22,top=.83,wspace=.28)
+    fig.text(.5,.045,"C2 20/25 Hz 标签训练，30 Hz 选轮次，35 Hz 评分；35 Hz wear recall 18.3%，目标标签适配且结果为探索性。",ha="center",fontsize=10.3,color=PALETTE["red"])
     savefig(fig,"04_019_少样本适配.png")
 
 
@@ -334,14 +366,14 @@ def chart_021(d: dict) -> None:
         x=np.arange(len(routes)); bars=ax.bar(x,vals,color=[c for _,_,c in routes],width=.68)
         for v,b in zip(vals,bars):
             ax.text(b.get_x()+b.get_width()/2,v+.014,f"{v:.0%}",ha="center",fontsize=9)
-        ax.set_xticks(x,[r[1] for r in routes],rotation=18,ha="right",fontsize=9); ax.set_ylim(0,1.12); ax.set_title(title,fontsize=13,weight="bold"); ax.grid(axis="y",alpha=.2)
+        ax.set_xticks(x,[r[1] for r in routes],rotation=18,ha="right",fontsize=9); ax.set_ylim(0,1.05); ax.set_title(title,fontsize=13,weight="bold"); ax.grid(axis="y",alpha=.2)
         if split=="test_ood":
-            for i,(wr,fr) in enumerate(zip(wear,file)):
-                ax.text(i,.935,f"file {fr:.0%}\nwear {wr:.0%}",transform=ax.get_xaxis_transform(),ha="center",va="top",fontsize=8,color="#374151",bbox=dict(boxstyle="round,pad=.2",fc="white",ec="none",alpha=.85))
+            for i,wr in enumerate(wear):
+                ax.text(i,.97,f"wear {wr:.0%}",transform=ax.get_xaxis_transform(),ha="center",va="top",fontsize=8,color="#374151",bbox=dict(boxstyle="round,pad=.2",fc="white",ec="none",alpha=.85))
     axes[0].set_ylabel("Window accuracy")
     fig.suptitle("021：类条件路由优于学习型标量门控（探索性）",fontsize=18,weight="bold")
     fig.subplots_adjust(bottom=.22,top=.82,wspace=.10)
-    fig.text(.5,.045,"OOD file accuracy / wear recall 标在OOD面板下方。24窗口/文件；OOD 240窗口来自10条记录；需300窗口确认。",ha="center",fontsize=10,color=PALETTE["red"])
+    fig.text(.5,.045,"OOD wear recall 标在OOD面板上方；各面板文件数分别为5、5、10。24窗口/文件；OOD共240窗口；需300窗口确认。",ha="center",fontsize=10,color=PALETTE["red"])
     savefig(fig,"06_021_W_P与路由对比.png")
 
 
@@ -383,6 +415,7 @@ def write_report_files(d: dict, manifest: list[dict]) -> None:
 - 019：目标工况标签适配后 35 Hz 76.27%，wear recall 18.33%；属于少样本部署模式。
 - 020：ch2 与 nominal speed 一致性审计 40/40 通过；角度域增益尚未验证。
 - 021：物理 P OOD 71.67%；标量学习门控 57.08%；类条件路由 81.67%、8/10 files、wear recall 66.67%、69 fix/2 harm；24 windows/file，探索性。
+- 021 状态：**简化版探索实验**；原设计的完整 PGF/COT/IEDGNet/OOF 可靠性融合未完整实现；**主学习门控为负结果**，类条件路由仅为探索性候选。
 
 ## 3. 创新点/当前认识
 - 物理双分支和特征类别是借鉴文献，不冒称原创。

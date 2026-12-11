@@ -22,7 +22,8 @@ import pandas as pd
 from scipy.io import loadmat
 
 WS = Path(__file__).resolve().parents[1]
-REPO = WS / "repo" / "CAResNet-UDneT-main"
+_LEGACY_REPO = WS / "repo" / "CAResNet-UDneT-main"
+REPO = _LEGACY_REPO if _LEGACY_REPO.exists() else WS
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "012"))
 

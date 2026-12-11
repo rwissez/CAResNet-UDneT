@@ -1,8 +1,8 @@
 ﻿实验,协议,划分,方法,指标,值,n_files,n_windows,证据级别
-003,25-file development,test,Stage A CAResNet,Macro-F1,0.7201,see 003 protocol,see metrics.json,development
-003,25-file development,OOD,Stage A CAResNet,Macro-F1,0.3724,see 003 protocol,see metrics.json,development
-003,25-file development,test,Stage D staged UDNet,Macro-F1,0.5732,see 003 protocol,see metrics.json,negative trade-off
-003,25-file development,OOD,Stage D staged UDNet,Macro-F1,0.5036,see 003 protocol,see metrics.json,negative trade-off
+003,historical development,test,Stage A CAResNet,Macro-F1,0.720074453318276,not recoverable from predictions,1500,development
+003,historical development,test,Stage D staged UDNet,Macro-F1,0.573153514994858,not recoverable from predictions,1500,negative trade-off
+003,historical development,OOD,Stage A CAResNet,Macro-F1,0.3723533402087838,not recoverable from predictions,1500,development
+003,historical development,OOD,Stage D staged UDNet,Macro-F1,0.5035656753682651,not recoverable from predictions,1500,negative trade-off
 014,25-file protocol,test,014 gate,Accuracy,0.788,5,1500,exploratory
 014,25-file protocol,test,014 gate,Macro-F1,0.7552554583140989,5,1500,exploratory
 014,25-file protocol,OOD,014 gate,Accuracy,0.568,5,1500,exploratory
@@ -22,26 +22,18 @@
 019,target-supervised adaptation,speed35_test,adapted_014,Accuracy,0.7626666666666667,5,1500,exploratory; target labels used
 019,target-supervised adaptation,speed35_test,adapted_014,Wear recall,0.1833333333333333,5,1500,exploratory; target labels used
 021,24 windows/file,test,W_only,Window accuracy,0.6416666666666667,5,120,exploratory; previously inspected
-021,24 windows/file,test,W_only,File accuracy,0.6,5,120,exploratory; previously inspected
 021,24 windows/file,test,W_only,Wear recall,0.0,5,120,exploratory; previously inspected
 021,24 windows/file,test,P_only,Window accuracy,0.6666666666666666,5,120,exploratory; previously inspected
-021,24 windows/file,test,P_only,File accuracy,0.8,5,120,exploratory; previously inspected
 021,24 windows/file,test,P_only,Wear recall,0.5,5,120,exploratory; previously inspected
 021,24 windows/file,test,confidence_gate,Window accuracy,0.6333333333333333,5,120,exploratory; previously inspected
-021,24 windows/file,test,confidence_gate,File accuracy,0.8,5,120,exploratory; previously inspected
 021,24 windows/file,test,confidence_gate,Wear recall,0.0416666666666666,5,120,exploratory; previously inspected
 021,24 windows/file,test,P_fault3,Window accuracy,0.8583333333333333,5,120,exploratory; previously inspected
-021,24 windows/file,test,P_fault3,File accuracy,1.0,5,120,exploratory; previously inspected
 021,24 windows/file,test,P_fault3,Wear recall,0.5,5,120,exploratory; previously inspected
 021,24 windows/file,test_ood,W_only,Window accuracy,0.5375,10,240,exploratory; previously inspected
-021,24 windows/file,test_ood,W_only,File accuracy,0.5,10,240,exploratory; previously inspected
 021,24 windows/file,test_ood,W_only,Wear recall,0.0,10,240,exploratory; previously inspected
 021,24 windows/file,test_ood,P_only,Window accuracy,0.7166666666666667,10,240,exploratory; previously inspected
-021,24 windows/file,test_ood,P_only,File accuracy,0.7,10,240,exploratory; previously inspected
 021,24 windows/file,test_ood,P_only,Wear recall,0.6666666666666666,10,240,exploratory; previously inspected
 021,24 windows/file,test_ood,confidence_gate,Window accuracy,0.5708333333333333,10,240,exploratory; previously inspected
-021,24 windows/file,test_ood,confidence_gate,File accuracy,0.6,10,240,exploratory; previously inspected
 021,24 windows/file,test_ood,confidence_gate,Wear recall,0.0,10,240,exploratory; previously inspected
 021,24 windows/file,test_ood,P_fault3,Window accuracy,0.8166666666666667,10,240,exploratory; previously inspected
-021,24 windows/file,test_ood,P_fault3,File accuracy,0.8,10,240,exploratory; previously inspected
 021,24 windows/file,test_ood,P_fault3,Wear recall,0.6666666666666666,10,240,exploratory; previously inspected

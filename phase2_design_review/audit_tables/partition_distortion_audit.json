@@ -1,0 +1,9 @@
+{
+  "temp": 1.6819,
+  "global_post_temp": {
+    "uniform": 0.1459,
+    "sharp": 0.1184,
+    "mixed": 0.1584
+  },
+  "node_wise_calibration_max_violation": 2.22e-16
+}

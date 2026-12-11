@@ -28,7 +28,8 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 WS = Path(__file__).resolve().parents[1]
-REPO = WS / "repo" / "CAResNet-UDneT-main"
+_LEGACY_REPO = WS / "repo" / "CAResNet-UDneT-main"
+REPO = _LEGACY_REPO if _LEGACY_REPO.exists() else WS
 sys.path.insert(0, str(REPO))
 
 NAMES = ("healthy", "broken", "missing_tooth", "root_crack", "wear")

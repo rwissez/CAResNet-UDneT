@@ -1,0 +1,12 @@
+experiment_id,fold_or_split,planned_epochs,actual_epochs,planned_samples,actual_samples,batch_size,lr,early_stop,trainable_params,checkpoint_available,eval_artifact_available,termination_reason,status
+027-A_attn,oof_fold0..3,40,40,1800/fold,1800/fold,64,5e-4,None,6979,Yes (attn_fold0..3.pt),Yes (attn_source_oof.csv),Normal completion,Fully completed
+027-A_gap_gmp,oof_fold0..3 + full,40,40,1800/fold + 2400 full,1800/fold + 2400 full,64,5e-4,None,1538,Yes (gap_gmp_fold0..3.pt + head2_full.pt),Yes (source_oof/calib/test/test_ood.csv),Normal completion (Winner selected on OOF),Fully completed
+027-A_flatten,oof_fold0..3,40,40,1800/fold,1800/fold,64,5e-4,None,49154,Yes (flatten_fold0..3.pt),Yes (flatten_source_oof.csv),Normal completion,Fully completed
+027-A_gap,oof_fold0..3,40,40,1800/fold,1800/fold,64,5e-4,None,770,Yes (gap_fold0..3.pt),Yes (gap_source_oof.csv),Normal completion,Fully completed
+027-B_last,oof_fold0..3 + full,20,20,1800/fold + 2400 full,1800/fold + 2400 full,4,1e-4/1e-5,None,63493,Yes (fold0..3.pt + full.pt),Yes (source_oof/calib/test/test_ood.csv),Normal completion (B winner selected on OOF),Fully completed
+027-B_full,oof_fold0..3,20,20,1800/fold,1800/fold,4,1e-4/1e-5,None,123176,Yes (fold0..3.pt),Yes (source_oof.csv),Normal completion (lost to B_last on OOF NLL),Fully completed
+027-C_lambda_0.5,oof_fold0..3,20,20,4500/fold,4500/fold,4,1e-4/1e-5,None,184621,Yes (fold0..3.pt),Yes (source_oof.csv),Normal completion,Fully completed
+027-C_lambda_1,oof_fold0..3,20,20,4500/fold,4500/fold,4,1e-4/1e-5,None,184621,Yes (fold0..3.pt),Yes (source_oof.csv),Normal completion,Fully completed
+027-C_lambda_2,oof_fold0..3 + full,20,20,4500/fold + 6000 full,4500/fold + 6000 full,4,1e-4/1e-5,None,184621,Yes (fold0..3.pt + full.pt),Yes (source_oof/calib/test/test_ood.csv),Normal completion (C winner selected on OOF),Fully completed
+027-D (D0/D1/D1_bal/D2),source_oof + calib/test/ood,Convex LR,Convex,6000 / 1500 / 1500 / 3000,6000 / 1500 / 1500 / 3000,N/A,N/A,N/A,61 / 183 / 244,Yes (physics_models.joblib),Yes (physics_*.npz + D_physics_comparison.csv),Normal completion,Fully completed
+027-E (Soft & Hard),source_oof + calib/test/ood,Convex 1-param,Convex,calib 1500; eval all,calib 1500; eval all,N/A,N/A,N/A,1,Yes (E_*.npz + records.csv),"Yes (comparison.csv, coarse_audit.csv, decision_metrics.json, RESULTS.md)",Normal completion (024/E2, 024/E2b, W_A, W_B_last, W_C_lambda_2 evaluated together),Fully completed

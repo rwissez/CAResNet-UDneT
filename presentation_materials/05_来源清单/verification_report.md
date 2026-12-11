@@ -1,11 +1,11 @@
 # 资料包校验报告
 
-生成时间（本机）：2026-12-07T12:56:41
+生成时间（本机）：2026-12-07T13:30:26
 
 | 检查 | 结果 | 说明 |
 |---|---|---|
-| all_sources_exist | PASS | 23 sources |
-| source_manifest_copied | PASS | 23/23 |
+| all_sources_exist | PASS | 28 sources |
+| source_manifest_copied | PASS | 28/28 |
 | 020_40_files_valid | PASS | 40/40 |
 | 021_routing_denominator | PASS | 10 files / 240 windows |
 | 021_routing_fix_harm | PASS | 69 / 2 |

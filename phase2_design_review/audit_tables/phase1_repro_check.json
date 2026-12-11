@@ -1,0 +1,234 @@
+{
+  "Cfixed": {
+    "n_train_wb": 56696,
+    "c_used_wb": 0.1,
+    "norm_w_wb": 4.5645,
+    "neff_coarse": 62.36,
+    "neff_wb": 95.65,
+    "ref_wb_diag": {
+      "n_train_wb": 56696,
+      "c_used_wb": 0.1,
+      "norm_w_wb": 4.5645,
+      "neff_coarse": 62.36,
+      "icc_coarse": 0.3206,
+      "neff_wb": 95.65,
+      "icc_wb": 0.0835
+    }
+  },
+  "Cscaled": {
+    "n_train_wb": 56696,
+    "c_used_wb": 0.004233,
+    "norm_w_wb": 3.0221,
+    "neff_coarse": 62.36,
+    "neff_wb": 95.65,
+    "ref_wb_diag": {
+      "n_train_wb": 56696,
+      "c_used_wb": 0.004233,
+      "norm_w_wb": 3.0221,
+      "neff_coarse": 62.36,
+      "icc_coarse": 0.3206,
+      "neff_wb": 95.65,
+      "icc_wb": 0.0835
+    }
+  },
+  "param_counts": {
+    "CAResNet_total": 201903,
+    "CAResNet_backbone": 140458,
+    "CAResNet_flatten_head": 61445,
+    "GAPGMPHead_total": 1538
+  },
+  "subtask_repro": [
+    {
+      "model": "A1_IDHier_Cfixed",
+      "split": "source_oof",
+      "coarse_acc": {
+        "repro": 0.9604,
+        "phase1": 0.9604,
+        "abs_diff": 2.6e-05
+      },
+      "wb_auc": {
+        "repro": 0.9847,
+        "phase1": 0.9847,
+        "abs_diff": 4.3e-05
+      },
+      "wb_wear_rec": {
+        "repro": 0.9359,
+        "phase1": 0.9359,
+        "abs_diff": 3.5e-05
+      },
+      "wb_broken_rec": {
+        "repro": 0.9346,
+        "phase1": 0.9346,
+        "abs_diff": 2.8e-05
+      }
+    },
+    {
+      "model": "A1_IDHier_Cfixed",
+      "split": "calib",
+      "coarse_acc": {
+        "repro": 0.9401,
+        "phase1": 0.9401,
+        "abs_diff": 5e-06
+      },
+      "wb_auc": {
+        "repro": 0.9845,
+        "phase1": 0.9845,
+        "abs_diff": 2.1e-05
+      },
+      "wb_wear_rec": {
+        "repro": 0.8684,
+        "phase1": 0.8684,
+        "abs_diff": 1.7e-05
+      },
+      "wb_broken_rec": {
+        "repro": 0.9762,
+        "phase1": 0.9762,
+        "abs_diff": 1.3e-05
+      }
+    },
+    {
+      "model": "A1_IDHier_Cfixed",
+      "split": "test",
+      "coarse_acc": {
+        "repro": 0.9941,
+        "phase1": 0.9941,
+        "abs_diff": 1.7e-05
+      },
+      "wb_auc": {
+        "repro": 0.9891,
+        "phase1": 0.9891,
+        "abs_diff": 2e-05
+      },
+      "wb_wear_rec": {
+        "repro": 0.8849,
+        "phase1": 0.8849,
+        "abs_diff": 4e-06
+      },
+      "wb_broken_rec": {
+        "repro": 0.9789,
+        "phase1": 0.9789,
+        "abs_diff": 4.4e-05
+      }
+    },
+    {
+      "model": "A1_IDHier_Cfixed",
+      "split": "test_ood",
+      "coarse_acc": {
+        "repro": 0.9983,
+        "phase1": 0.9983,
+        "abs_diff": 4.3e-05
+      },
+      "wb_auc": {
+        "repro": 0.9807,
+        "phase1": 0.9807,
+        "abs_diff": 3.8e-05
+      },
+      "wb_wear_rec": {
+        "repro": 0.7169,
+        "phase1": 0.7169,
+        "abs_diff": 3e-06
+      },
+      "wb_broken_rec": {
+        "repro": 0.9928,
+        "phase1": 0.9928,
+        "abs_diff": 4.2e-05
+      }
+    },
+    {
+      "model": "A1_IDHier_Cscaled",
+      "split": "source_oof",
+      "coarse_acc": {
+        "repro": 0.9687,
+        "phase1": 0.9687,
+        "abs_diff": 3.2e-05
+      },
+      "wb_auc": {
+        "repro": 0.9849,
+        "phase1": 0.9849,
+        "abs_diff": 2.5e-05
+      },
+      "wb_wear_rec": {
+        "repro": 0.9358,
+        "phase1": 0.9358,
+        "abs_diff": 4.2e-05
+      },
+      "wb_broken_rec": {
+        "repro": 0.9356,
+        "phase1": 0.9356,
+        "abs_diff": 2.7e-05
+      }
+    },
+    {
+      "model": "A1_IDHier_Cscaled",
+      "split": "calib",
+      "coarse_acc": {
+        "repro": 0.9358,
+        "phase1": 0.9358,
+        "abs_diff": 4.2e-05
+      },
+      "wb_auc": {
+        "repro": 0.9847,
+        "phase1": 0.9847,
+        "abs_diff": 3.2e-05
+      },
+      "wb_wear_rec": {
+        "repro": 0.881,
+        "phase1": 0.881,
+        "abs_diff": 1e-06
+      },
+      "wb_broken_rec": {
+        "repro": 0.9718,
+        "phase1": 0.9718,
+        "abs_diff": 7e-06
+      }
+    },
+    {
+      "model": "A1_IDHier_Cscaled",
+      "split": "test",
+      "coarse_acc": {
+        "repro": 0.9924,
+        "phase1": 0.9924,
+        "abs_diff": 2.8e-05
+      },
+      "wb_auc": {
+        "repro": 0.9894,
+        "phase1": 0.9894,
+        "abs_diff": 2.2e-05
+      },
+      "wb_wear_rec": {
+        "repro": 0.892,
+        "phase1": 0.892,
+        "abs_diff": 9e-06
+      },
+      "wb_broken_rec": {
+        "repro": 0.9764,
+        "phase1": 0.9764,
+        "abs_diff": 4.4e-05
+      }
+    },
+    {
+      "model": "A1_IDHier_Cscaled",
+      "split": "test_ood",
+      "coarse_acc": {
+        "repro": 0.9969,
+        "phase1": 0.9969,
+        "abs_diff": 1.2e-05
+      },
+      "wb_auc": {
+        "repro": 0.9808,
+        "phase1": 0.9808,
+        "abs_diff": 6e-06
+      },
+      "wb_wear_rec": {
+        "repro": 0.714,
+        "phase1": 0.714,
+        "abs_diff": 2.5e-05
+      },
+      "wb_broken_rec": {
+        "repro": 0.9932,
+        "phase1": 0.9932,
+        "abs_diff": 4e-06
+      }
+    }
+  ]
+}

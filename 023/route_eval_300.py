@@ -20,7 +20,8 @@ import numpy as np
 import pandas as pd
 
 WS = Path(__file__).resolve().parents[1]
-REPO = WS / "repo" / "CAResNet-UDneT-main"
+_LEGACY_REPO = WS / "repo" / "CAResNet-UDneT-main"
+REPO = _LEGACY_REPO if _LEGACY_REPO.exists() else WS
 sys.path.insert(0, str(REPO))
 
 WPP = 300  # windows per file in the 300-window protocol

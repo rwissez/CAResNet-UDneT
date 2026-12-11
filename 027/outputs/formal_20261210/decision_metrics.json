@@ -1,0 +1,2738 @@
+{
+  "024_E2": {
+    "summary": {
+      "source_oof": {
+        "n_records": 20,
+        "record_acc_schemeB": 1.0,
+        "record_correct_schemeB": "20/20",
+        "record_acc_schemeA": 1.0,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.85,
+          "n_accepted": 17,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 0.0,
+          "healthy_review_rate": 0.25,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.225,
+          "cost_saving_vs_accept": -0.225,
+          "cost_saving_vs_review": 1.275
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.7,
+          "n_accepted": 14,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.45,
+          "cost_saving_vs_accept": -0.45,
+          "cost_saving_vs_review": 1.05
+        },
+        "policy_legacy_022": {
+          "coverage": 0.8,
+          "n_accepted": 16,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 0.25,
+          "healthy_review_rate": 0.25,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.3,
+          "cost_saving_vs_accept": -0.3,
+          "cost_saving_vs_review": 1.2
+        }
+      },
+      "calib": {
+        "n_records": 5,
+        "record_acc_schemeB": 0.8,
+        "record_correct_schemeB": "4/5",
+        "record_acc_schemeA": 0.8,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.8,
+          "n_accepted": 4,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.3,
+          "cost_saving_vs_accept": 0.7,
+          "cost_saving_vs_review": 1.2
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.8,
+          "n_accepted": 4,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.3,
+          "cost_saving_vs_accept": 0.7,
+          "cost_saving_vs_review": 1.2
+        },
+        "policy_legacy_022": {
+          "coverage": 0.6,
+          "n_accepted": 3,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": 0.4,
+          "cost_saving_vs_review": 0.9
+        }
+      },
+      "test": {
+        "n_records": 5,
+        "record_acc_schemeB": 0.8,
+        "record_correct_schemeB": "4/5",
+        "record_acc_schemeA": 0.8,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.6,
+          "n_accepted": 3,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": 0.4,
+          "cost_saving_vs_review": 0.9
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.8,
+          "n_accepted": 4,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.3,
+          "cost_saving_vs_accept": 0.7,
+          "cost_saving_vs_review": 1.2
+        },
+        "policy_legacy_022": {
+          "coverage": 0.6,
+          "n_accepted": 3,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": 0.4,
+          "cost_saving_vs_review": 0.9
+        }
+      },
+      "test_ood": {
+        "n_records": 10,
+        "record_acc_schemeB": 0.9,
+        "record_correct_schemeB": "9/10",
+        "record_acc_schemeA": 0.9,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.6,
+          "n_accepted": 6,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 0.5,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": -0.1,
+          "cost_saving_vs_review": 0.9
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.8,
+          "n_accepted": 8,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 0.5,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.3,
+          "cost_saving_vs_accept": 0.2,
+          "cost_saving_vs_review": 1.2
+        },
+        "policy_legacy_022": {
+          "coverage": 0.6,
+          "n_accepted": 6,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 0.5,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": -0.1,
+          "cost_saving_vs_review": 0.9
+        }
+      }
+    },
+    "calibration": {
+      "aggregation": "B",
+      "tau_conf": 0.6633,
+      "tau_entropy": 0.5245,
+      "c_review": 1.5,
+      "q95_shift_relative": 7.7223,
+      "phys_distance_cap": 2.245,
+      "conformal_q_1_minus_p": 0.8204,
+      "n_calib_records": 5,
+      "note": "all thresholds fitted on calib only"
+    },
+    "gates": {
+      "gate1_selective_risk_le_10pct": {
+        "value": 0.0,
+        "coverage": 0.6,
+        "pass": true
+      },
+      "gate1b_coverage_ge_80pct": {
+        "value": 0.6,
+        "pass": false
+      },
+      "gate2_wear_review_ge_80pct": {
+        "value": 1.0,
+        "pass": true
+      },
+      "gate3_aurc_better_than_maxp": {
+        "ood_aurc": {
+          "D0_maxp": 0.005,
+          "D1_entropy": 0.005,
+          "D1_cost": 0.005,
+          "D1_disagreement": 0.0161,
+          "D1_healthy_dist": 0.005
+        },
+        "pass": false
+      },
+      "gate5_reasons_cover_90pct_reviews": {
+        "value": 1.0,
+        "pass": true
+      }
+    }
+  },
+  "024_E2b": {
+    "summary": {
+      "source_oof": {
+        "n_records": 20,
+        "record_acc_schemeB": 1.0,
+        "record_correct_schemeB": "20/20",
+        "record_acc_schemeA": 1.0,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.9,
+          "n_accepted": 18,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 0.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.15,
+          "cost_saving_vs_accept": -0.15,
+          "cost_saving_vs_review": 1.35
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.7,
+          "n_accepted": 14,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.45,
+          "cost_saving_vs_accept": -0.45,
+          "cost_saving_vs_review": 1.05
+        },
+        "policy_legacy_022": {
+          "coverage": 0.85,
+          "n_accepted": 17,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 0.25,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.225,
+          "cost_saving_vs_accept": -0.225,
+          "cost_saving_vs_review": 1.275
+        }
+      },
+      "calib": {
+        "n_records": 5,
+        "record_acc_schemeB": 0.8,
+        "record_correct_schemeB": "4/5",
+        "record_acc_schemeA": 0.8,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.8,
+          "n_accepted": 4,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.3,
+          "cost_saving_vs_accept": 0.7,
+          "cost_saving_vs_review": 1.2
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.8,
+          "n_accepted": 4,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.3,
+          "cost_saving_vs_accept": 0.7,
+          "cost_saving_vs_review": 1.2
+        },
+        "policy_legacy_022": {
+          "coverage": 0.6,
+          "n_accepted": 3,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": 0.4,
+          "cost_saving_vs_review": 0.9
+        }
+      },
+      "test": {
+        "n_records": 5,
+        "record_acc_schemeB": 0.8,
+        "record_correct_schemeB": "4/5",
+        "record_acc_schemeA": 0.8,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.8,
+          "n_accepted": 4,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.3,
+          "cost_saving_vs_accept": 0.7,
+          "cost_saving_vs_review": 1.2
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.8,
+          "n_accepted": 4,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.3,
+          "cost_saving_vs_accept": 0.7,
+          "cost_saving_vs_review": 1.2
+        },
+        "policy_legacy_022": {
+          "coverage": 0.6,
+          "n_accepted": 3,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": 0.4,
+          "cost_saving_vs_review": 0.9
+        }
+      },
+      "test_ood": {
+        "n_records": 10,
+        "record_acc_schemeB": 1.0,
+        "record_correct_schemeB": "10/10",
+        "record_acc_schemeA": 1.0,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.6,
+          "n_accepted": 6,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": -0.6,
+          "cost_saving_vs_review": 0.9
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.8,
+          "n_accepted": 8,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.3,
+          "cost_saving_vs_accept": -0.3,
+          "cost_saving_vs_review": 1.2
+        },
+        "policy_legacy_022": {
+          "coverage": 0.6,
+          "n_accepted": 6,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": -0.6,
+          "cost_saving_vs_review": 0.9
+        }
+      }
+    },
+    "calibration": {
+      "aggregation": "B",
+      "tau_conf": 0.6687,
+      "tau_entropy": 0.5165,
+      "c_review": 1.5,
+      "q95_shift_relative": 7.7223,
+      "phys_distance_cap": 2.245,
+      "conformal_q_1_minus_p": 0.8235,
+      "n_calib_records": 5,
+      "note": "all thresholds fitted on calib only"
+    },
+    "gates": {
+      "gate1_selective_risk_le_10pct": {
+        "value": 0.0,
+        "coverage": 0.6,
+        "pass": true
+      },
+      "gate1b_coverage_ge_80pct": {
+        "value": 0.6,
+        "pass": false
+      },
+      "gate2_wear_review_ge_80pct": {
+        "value": 1.0,
+        "pass": true
+      },
+      "gate3_aurc_better_than_maxp": {
+        "ood_aurc": {
+          "D0_maxp": 0.0,
+          "D1_entropy": 0.0,
+          "D1_cost": 0.0,
+          "D1_disagreement": 0.0,
+          "D1_healthy_dist": 0.0
+        },
+        "pass": false
+      },
+      "gate5_reasons_cover_90pct_reviews": {
+        "value": 1.0,
+        "pass": true
+      }
+    }
+  },
+  "E_D0_soft_W_A": {
+    "summary": {
+      "source_oof": {
+        "n_records": 20,
+        "record_acc_schemeB": 1.0,
+        "record_correct_schemeB": "20/20",
+        "record_acc_schemeA": 1.0,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.95,
+          "n_accepted": 19,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 0.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.075,
+          "cost_saving_vs_accept": -0.075,
+          "cost_saving_vs_review": 1.425
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.75,
+          "n_accepted": 15,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.375,
+          "cost_saving_vs_accept": -0.375,
+          "cost_saving_vs_review": 1.125
+        },
+        "policy_legacy_022": {
+          "coverage": 0.9,
+          "n_accepted": 18,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 0.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.15,
+          "cost_saving_vs_accept": -0.15,
+          "cost_saving_vs_review": 1.35
+        }
+      },
+      "calib": {
+        "n_records": 5,
+        "record_acc_schemeB": 0.8,
+        "record_correct_schemeB": "4/5",
+        "record_acc_schemeA": 0.8,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.8,
+          "n_accepted": 4,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.3,
+          "cost_saving_vs_accept": 0.7,
+          "cost_saving_vs_review": 1.2
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.8,
+          "n_accepted": 4,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.3,
+          "cost_saving_vs_accept": 0.7,
+          "cost_saving_vs_review": 1.2
+        },
+        "policy_legacy_022": {
+          "coverage": 0.6,
+          "n_accepted": 3,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": 0.4,
+          "cost_saving_vs_review": 0.9
+        }
+      },
+      "test": {
+        "n_records": 5,
+        "record_acc_schemeB": 0.8,
+        "record_correct_schemeB": "4/5",
+        "record_acc_schemeA": 0.8,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.8,
+          "n_accepted": 4,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.3,
+          "cost_saving_vs_accept": 0.7,
+          "cost_saving_vs_review": 1.2
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.8,
+          "n_accepted": 4,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.3,
+          "cost_saving_vs_accept": 0.7,
+          "cost_saving_vs_review": 1.2
+        },
+        "policy_legacy_022": {
+          "coverage": 0.6,
+          "n_accepted": 3,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": 0.4,
+          "cost_saving_vs_review": 0.9
+        }
+      },
+      "test_ood": {
+        "n_records": 10,
+        "record_acc_schemeB": 0.9,
+        "record_correct_schemeB": "9/10",
+        "record_acc_schemeA": 0.9,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.6,
+          "n_accepted": 6,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 0.5,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": -0.1,
+          "cost_saving_vs_review": 0.9
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.8,
+          "n_accepted": 8,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 0.5,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.3,
+          "cost_saving_vs_accept": 0.2,
+          "cost_saving_vs_review": 1.2
+        },
+        "policy_legacy_022": {
+          "coverage": 0.6,
+          "n_accepted": 6,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 0.5,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": -0.1,
+          "cost_saving_vs_review": 0.9
+        }
+      }
+    },
+    "calibration": {
+      "aggregation": "B",
+      "tau_conf": 0.6844,
+      "tau_entropy": 0.5589,
+      "c_review": 1.5,
+      "q95_shift_relative": 7.7223,
+      "phys_distance_cap": 2.245,
+      "conformal_q_1_minus_p": 0.839,
+      "n_calib_records": 5,
+      "note": "all thresholds fitted on calib only"
+    },
+    "gates": {
+      "gate1_selective_risk_le_10pct": {
+        "value": 0.0,
+        "coverage": 0.6,
+        "pass": true
+      },
+      "gate1b_coverage_ge_80pct": {
+        "value": 0.6,
+        "pass": false
+      },
+      "gate2_wear_review_ge_80pct": {
+        "value": 1.0,
+        "pass": true
+      },
+      "gate3_aurc_better_than_maxp": {
+        "ood_aurc": {
+          "D0_maxp": 0.005,
+          "D1_entropy": 0.005,
+          "D1_cost": 0.005,
+          "D1_disagreement": 0.0161,
+          "D1_healthy_dist": 0.005
+        },
+        "pass": false
+      },
+      "gate5_reasons_cover_90pct_reviews": {
+        "value": 1.0,
+        "pass": true
+      }
+    }
+  },
+  "E_D1_soft_W_A": {
+    "summary": {
+      "source_oof": {
+        "n_records": 20,
+        "record_acc_schemeB": 1.0,
+        "record_correct_schemeB": "20/20",
+        "record_acc_schemeA": 1.0,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.45,
+          "n_accepted": 9,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 0.25,
+          "healthy_review_rate": 0.75,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.825,
+          "cost_saving_vs_accept": -0.825,
+          "cost_saving_vs_review": 0.675
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.3,
+          "n_accepted": 6,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.75,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 1.05,
+          "cost_saving_vs_accept": -1.05,
+          "cost_saving_vs_review": 0.45
+        },
+        "policy_legacy_022": {
+          "coverage": 0.75,
+          "n_accepted": 15,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 0.25,
+          "healthy_review_rate": 0.5,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.375,
+          "cost_saving_vs_accept": -0.375,
+          "cost_saving_vs_review": 1.125
+        }
+      },
+      "calib": {
+        "n_records": 5,
+        "record_acc_schemeB": 0.8,
+        "record_correct_schemeB": "4/5",
+        "record_acc_schemeA": 0.8,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.6,
+          "n_accepted": 3,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": 0.4,
+          "cost_saving_vs_review": 0.9
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.6,
+          "n_accepted": 3,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": 0.4,
+          "cost_saving_vs_review": 0.9
+        },
+        "policy_legacy_022": {
+          "coverage": 0.6,
+          "n_accepted": 3,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": 0.4,
+          "cost_saving_vs_review": 0.9
+        }
+      },
+      "test": {
+        "n_records": 5,
+        "record_acc_schemeB": 0.8,
+        "record_correct_schemeB": "4/5",
+        "record_acc_schemeA": 0.8,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.6,
+          "n_accepted": 3,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": 0.4,
+          "cost_saving_vs_review": 0.9
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.6,
+          "n_accepted": 3,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": 0.4,
+          "cost_saving_vs_review": 0.9
+        },
+        "policy_legacy_022": {
+          "coverage": 0.6,
+          "n_accepted": 3,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": 0.4,
+          "cost_saving_vs_review": 0.9
+        }
+      },
+      "test_ood": {
+        "n_records": 10,
+        "record_acc_schemeB": 0.9,
+        "record_correct_schemeB": "9/10",
+        "record_acc_schemeA": 0.9,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.4,
+          "n_accepted": 4,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 0.5,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.9,
+          "cost_saving_vs_accept": -0.4,
+          "cost_saving_vs_review": 0.6
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.4,
+          "n_accepted": 4,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 0.5,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.9,
+          "cost_saving_vs_accept": -0.4,
+          "cost_saving_vs_review": 0.6
+        },
+        "policy_legacy_022": {
+          "coverage": 0.6,
+          "n_accepted": 6,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 0.5,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": -0.1,
+          "cost_saving_vs_review": 0.9
+        }
+      }
+    },
+    "calibration": {
+      "aggregation": "B",
+      "tau_conf": 0.8503,
+      "tau_entropy": 0.6115,
+      "c_review": 1.5,
+      "q95_shift_relative": 7.7223,
+      "phys_distance_cap": 2.2473,
+      "conformal_q_1_minus_p": 0.8596,
+      "n_calib_records": 5,
+      "note": "all thresholds fitted on calib only"
+    },
+    "gates": {
+      "gate1_selective_risk_le_10pct": {
+        "value": 0.0,
+        "coverage": 0.4,
+        "pass": true
+      },
+      "gate1b_coverage_ge_80pct": {
+        "value": 0.4,
+        "pass": false
+      },
+      "gate2_wear_review_ge_80pct": {
+        "value": 1.0,
+        "pass": true
+      },
+      "gate3_aurc_better_than_maxp": {
+        "ood_aurc": {
+          "D0_maxp": 0.0161,
+          "D1_entropy": 0.005,
+          "D1_cost": 0.0161,
+          "D1_disagreement": 0.0161,
+          "D1_healthy_dist": 0.005
+        },
+        "pass": true
+      },
+      "gate5_reasons_cover_90pct_reviews": {
+        "value": 1.0,
+        "pass": true
+      }
+    }
+  },
+  "E_D1_hard_W_A": {
+    "summary": {
+      "source_oof": {
+        "n_records": 20,
+        "record_acc_schemeB": 1.0,
+        "record_correct_schemeB": "20/20",
+        "record_acc_schemeA": 1.0,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.4,
+          "n_accepted": 8,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 0.75,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.9,
+          "cost_saving_vs_accept": -0.9,
+          "cost_saving_vs_review": 0.6
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.6,
+          "n_accepted": 12,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": -0.6,
+          "cost_saving_vs_review": 0.9
+        },
+        "policy_legacy_022": {
+          "coverage": 0.4,
+          "n_accepted": 8,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 0.75,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.9,
+          "cost_saving_vs_accept": -0.9,
+          "cost_saving_vs_review": 0.6
+        }
+      },
+      "calib": {
+        "n_records": 5,
+        "record_acc_schemeB": 0.8,
+        "record_correct_schemeB": "4/5",
+        "record_acc_schemeA": 0.8,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.6,
+          "n_accepted": 3,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": 0.4,
+          "cost_saving_vs_review": 0.9
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.8,
+          "n_accepted": 4,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.3,
+          "cost_saving_vs_accept": 0.7,
+          "cost_saving_vs_review": 1.2
+        },
+        "policy_legacy_022": {
+          "coverage": 0.6,
+          "n_accepted": 3,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": 0.4,
+          "cost_saving_vs_review": 0.9
+        }
+      },
+      "test": {
+        "n_records": 5,
+        "record_acc_schemeB": 0.8,
+        "record_correct_schemeB": "4/5",
+        "record_acc_schemeA": 0.8,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.6,
+          "n_accepted": 3,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": 0.4,
+          "cost_saving_vs_review": 0.9
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.8,
+          "n_accepted": 4,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.3,
+          "cost_saving_vs_accept": 0.7,
+          "cost_saving_vs_review": 1.2
+        },
+        "policy_legacy_022": {
+          "coverage": 0.6,
+          "n_accepted": 3,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": 0.4,
+          "cost_saving_vs_review": 0.9
+        }
+      },
+      "test_ood": {
+        "n_records": 10,
+        "record_acc_schemeB": 0.9,
+        "record_correct_schemeB": "9/10",
+        "record_acc_schemeA": 0.9,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.4,
+          "n_accepted": 4,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 0.5,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.9,
+          "cost_saving_vs_accept": -0.4,
+          "cost_saving_vs_review": 0.6
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.8,
+          "n_accepted": 8,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 0.5,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.3,
+          "cost_saving_vs_accept": 0.2,
+          "cost_saving_vs_review": 1.2
+        },
+        "policy_legacy_022": {
+          "coverage": 0.4,
+          "n_accepted": 4,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 0.5,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.9,
+          "cost_saving_vs_accept": -0.4,
+          "cost_saving_vs_review": 0.6
+        }
+      }
+    },
+    "calibration": {
+      "aggregation": "B",
+      "tau_conf": 0.5978,
+      "tau_entropy": 0.7168,
+      "c_review": 1.5,
+      "q95_shift_relative": 7.7223,
+      "phys_distance_cap": 2.2473,
+      "conformal_q_1_minus_p": 0.7312,
+      "n_calib_records": 5,
+      "note": "all thresholds fitted on calib only"
+    },
+    "gates": {
+      "gate1_selective_risk_le_10pct": {
+        "value": 0.0,
+        "coverage": 0.4,
+        "pass": true
+      },
+      "gate1b_coverage_ge_80pct": {
+        "value": 0.4,
+        "pass": false
+      },
+      "gate2_wear_review_ge_80pct": {
+        "value": 1.0,
+        "pass": true
+      },
+      "gate3_aurc_better_than_maxp": {
+        "ood_aurc": {
+          "D0_maxp": 0.0161,
+          "D1_entropy": 0.005,
+          "D1_cost": 0.0429,
+          "D1_disagreement": 0.0161,
+          "D1_healthy_dist": 0.005
+        },
+        "pass": true
+      },
+      "gate5_reasons_cover_90pct_reviews": {
+        "value": 1.0,
+        "pass": true
+      }
+    }
+  },
+  "E_D2_soft_W_A": {
+    "summary": {
+      "source_oof": {
+        "n_records": 20,
+        "record_acc_schemeB": 1.0,
+        "record_correct_schemeB": "20/20",
+        "record_acc_schemeA": 1.0,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.45,
+          "n_accepted": 9,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 0.5,
+          "healthy_review_rate": 0.5,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.825,
+          "cost_saving_vs_accept": -0.825,
+          "cost_saving_vs_review": 0.675
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.35,
+          "n_accepted": 7,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.5,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.975,
+          "cost_saving_vs_accept": -0.975,
+          "cost_saving_vs_review": 0.525
+        },
+        "policy_legacy_022": {
+          "coverage": 0.35,
+          "n_accepted": 7,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 0.75,
+          "healthy_review_rate": 0.75,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.975,
+          "cost_saving_vs_accept": -0.975,
+          "cost_saving_vs_review": 0.525
+        }
+      },
+      "calib": {
+        "n_records": 5,
+        "record_acc_schemeB": 0.8,
+        "record_correct_schemeB": "4/5",
+        "record_acc_schemeA": 0.8,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.6,
+          "n_accepted": 3,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": 0.4,
+          "cost_saving_vs_review": 0.9
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.6,
+          "n_accepted": 3,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": 0.4,
+          "cost_saving_vs_review": 0.9
+        },
+        "policy_legacy_022": {
+          "coverage": 0.4,
+          "n_accepted": 2,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.9,
+          "cost_saving_vs_accept": 0.1,
+          "cost_saving_vs_review": 0.6
+        }
+      },
+      "test": {
+        "n_records": 5,
+        "record_acc_schemeB": 0.8,
+        "record_correct_schemeB": "4/5",
+        "record_acc_schemeA": 0.8,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.6,
+          "n_accepted": 3,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": 0.4,
+          "cost_saving_vs_review": 0.9
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.6,
+          "n_accepted": 3,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": 0.4,
+          "cost_saving_vs_review": 0.9
+        },
+        "policy_legacy_022": {
+          "coverage": 0.4,
+          "n_accepted": 2,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.9,
+          "cost_saving_vs_accept": 0.1,
+          "cost_saving_vs_review": 0.6
+        }
+      },
+      "test_ood": {
+        "n_records": 10,
+        "record_acc_schemeB": 1.0,
+        "record_correct_schemeB": "10/10",
+        "record_acc_schemeA": 1.0,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.3,
+          "n_accepted": 3,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 1.05,
+          "cost_saving_vs_accept": -1.05,
+          "cost_saving_vs_review": 0.45
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.3,
+          "n_accepted": 3,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 1.05,
+          "cost_saving_vs_accept": -1.05,
+          "cost_saving_vs_review": 0.45
+        },
+        "policy_legacy_022": {
+          "coverage": 0.2,
+          "n_accepted": 2,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 1.2,
+          "cost_saving_vs_accept": -1.2,
+          "cost_saving_vs_review": 0.3
+        }
+      }
+    },
+    "calibration": {
+      "aggregation": "B",
+      "tau_conf": 0.893,
+      "tau_entropy": 0.237,
+      "c_review": 1.5,
+      "q95_shift_relative": 7.7223,
+      "phys_distance_cap": 2.2474,
+      "conformal_q_1_minus_p": 0.7799,
+      "n_calib_records": 5,
+      "note": "all thresholds fitted on calib only"
+    },
+    "gates": {
+      "gate1_selective_risk_le_10pct": {
+        "value": 0.0,
+        "coverage": 0.3,
+        "pass": true
+      },
+      "gate1b_coverage_ge_80pct": {
+        "value": 0.3,
+        "pass": false
+      },
+      "gate2_wear_review_ge_80pct": {
+        "value": 1.0,
+        "pass": true
+      },
+      "gate3_aurc_better_than_maxp": {
+        "ood_aurc": {
+          "D0_maxp": 0.0,
+          "D1_entropy": 0.0,
+          "D1_cost": 0.0,
+          "D1_disagreement": 0.0,
+          "D1_healthy_dist": 0.0
+        },
+        "pass": false
+      },
+      "gate5_reasons_cover_90pct_reviews": {
+        "value": 1.0,
+        "pass": true
+      }
+    }
+  },
+  "E_D1_soft_W_B_last": {
+    "summary": {
+      "source_oof": {
+        "n_records": 20,
+        "record_acc_schemeB": 1.0,
+        "record_correct_schemeB": "20/20",
+        "record_acc_schemeA": 1.0,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.35,
+          "n_accepted": 7,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 0.75,
+          "healthy_review_rate": 0.75,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.975,
+          "cost_saving_vs_accept": -0.975,
+          "cost_saving_vs_review": 0.525
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.35,
+          "n_accepted": 7,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.5,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.975,
+          "cost_saving_vs_accept": -0.975,
+          "cost_saving_vs_review": 0.525
+        },
+        "policy_legacy_022": {
+          "coverage": 0.7,
+          "n_accepted": 14,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 0.25,
+          "healthy_review_rate": 0.75,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.45,
+          "cost_saving_vs_accept": -0.45,
+          "cost_saving_vs_review": 1.05
+        }
+      },
+      "calib": {
+        "n_records": 5,
+        "record_acc_schemeB": 0.8,
+        "record_correct_schemeB": "4/5",
+        "record_acc_schemeA": 0.8,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.6,
+          "n_accepted": 3,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": 0.4,
+          "cost_saving_vs_review": 0.9
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.6,
+          "n_accepted": 3,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": 0.4,
+          "cost_saving_vs_review": 0.9
+        },
+        "policy_legacy_022": {
+          "coverage": 0.6,
+          "n_accepted": 3,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": 0.4,
+          "cost_saving_vs_review": 0.9
+        }
+      },
+      "test": {
+        "n_records": 5,
+        "record_acc_schemeB": 0.8,
+        "record_correct_schemeB": "4/5",
+        "record_acc_schemeA": 0.8,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.4,
+          "n_accepted": 2,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.9,
+          "cost_saving_vs_accept": 0.1,
+          "cost_saving_vs_review": 0.6
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.4,
+          "n_accepted": 2,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.9,
+          "cost_saving_vs_accept": 0.1,
+          "cost_saving_vs_review": 0.6
+        },
+        "policy_legacy_022": {
+          "coverage": 0.6,
+          "n_accepted": 3,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": 0.4,
+          "cost_saving_vs_review": 0.9
+        }
+      },
+      "test_ood": {
+        "n_records": 10,
+        "record_acc_schemeB": 0.9,
+        "record_correct_schemeB": "9/10",
+        "record_acc_schemeA": 0.9,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.4,
+          "n_accepted": 4,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.5,
+          "always_accept_cost": 0.5,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.9,
+          "cost_saving_vs_accept": -0.4,
+          "cost_saving_vs_review": 0.6
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.5,
+          "n_accepted": 5,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 0.5,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.75,
+          "cost_saving_vs_accept": -0.25,
+          "cost_saving_vs_review": 0.75
+        },
+        "policy_legacy_022": {
+          "coverage": 0.7,
+          "n_accepted": 7,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.5,
+          "always_accept_cost": 0.5,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.45,
+          "cost_saving_vs_accept": 0.05,
+          "cost_saving_vs_review": 1.05
+        }
+      }
+    },
+    "calibration": {
+      "aggregation": "B",
+      "tau_conf": 0.8256,
+      "tau_entropy": 0.6597,
+      "c_review": 1.5,
+      "q95_shift_relative": 7.7223,
+      "phys_distance_cap": 2.2473,
+      "conformal_q_1_minus_p": 0.834,
+      "n_calib_records": 5,
+      "note": "all thresholds fitted on calib only"
+    },
+    "gates": {
+      "gate1_selective_risk_le_10pct": {
+        "value": 0.0,
+        "coverage": 0.4,
+        "pass": true
+      },
+      "gate1b_coverage_ge_80pct": {
+        "value": 0.4,
+        "pass": false
+      },
+      "gate2_wear_review_ge_80pct": {
+        "value": 1.0,
+        "pass": true
+      },
+      "gate3_aurc_better_than_maxp": {
+        "ood_aurc": {
+          "D0_maxp": 0.0161,
+          "D1_entropy": 0.005,
+          "D1_cost": 0.0161,
+          "D1_disagreement": 0.0161,
+          "D1_healthy_dist": 0.005
+        },
+        "pass": true
+      },
+      "gate5_reasons_cover_90pct_reviews": {
+        "value": 1.0,
+        "pass": true
+      }
+    }
+  },
+  "E_D1_hard_W_B_last": {
+    "summary": {
+      "source_oof": {
+        "n_records": 20,
+        "record_acc_schemeB": 1.0,
+        "record_correct_schemeB": "20/20",
+        "record_acc_schemeA": 1.0,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.5,
+          "n_accepted": 10,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 0.75,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.75,
+          "cost_saving_vs_accept": -0.75,
+          "cost_saving_vs_review": 0.75
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.65,
+          "n_accepted": 13,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.525,
+          "cost_saving_vs_accept": -0.525,
+          "cost_saving_vs_review": 0.975
+        },
+        "policy_legacy_022": {
+          "coverage": 0.5,
+          "n_accepted": 10,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 0.75,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.75,
+          "cost_saving_vs_accept": -0.75,
+          "cost_saving_vs_review": 0.75
+        }
+      },
+      "calib": {
+        "n_records": 5,
+        "record_acc_schemeB": 0.8,
+        "record_correct_schemeB": "4/5",
+        "record_acc_schemeA": 0.8,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.8,
+          "n_accepted": 4,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.3,
+          "cost_saving_vs_accept": 0.7,
+          "cost_saving_vs_review": 1.2
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.8,
+          "n_accepted": 4,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.3,
+          "cost_saving_vs_accept": 0.7,
+          "cost_saving_vs_review": 1.2
+        },
+        "policy_legacy_022": {
+          "coverage": 0.4,
+          "n_accepted": 2,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.9,
+          "cost_saving_vs_accept": 0.1,
+          "cost_saving_vs_review": 0.6
+        }
+      },
+      "test": {
+        "n_records": 5,
+        "record_acc_schemeB": 0.8,
+        "record_correct_schemeB": "4/5",
+        "record_acc_schemeA": 0.8,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.6,
+          "n_accepted": 3,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": 0.4,
+          "cost_saving_vs_review": 0.9
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.8,
+          "n_accepted": 4,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.3,
+          "cost_saving_vs_accept": 0.7,
+          "cost_saving_vs_review": 1.2
+        },
+        "policy_legacy_022": {
+          "coverage": 0.4,
+          "n_accepted": 2,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.9,
+          "cost_saving_vs_accept": 0.1,
+          "cost_saving_vs_review": 0.6
+        }
+      },
+      "test_ood": {
+        "n_records": 10,
+        "record_acc_schemeB": 0.9,
+        "record_correct_schemeB": "9/10",
+        "record_acc_schemeA": 0.9,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.6,
+          "n_accepted": 6,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 0.5,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": -0.1,
+          "cost_saving_vs_review": 0.9
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.8,
+          "n_accepted": 8,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 0.5,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.3,
+          "cost_saving_vs_accept": 0.2,
+          "cost_saving_vs_review": 1.2
+        },
+        "policy_legacy_022": {
+          "coverage": 0.6,
+          "n_accepted": 6,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 0.5,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": -0.1,
+          "cost_saving_vs_review": 0.9
+        }
+      }
+    },
+    "calibration": {
+      "aggregation": "B",
+      "tau_conf": 0.5604,
+      "tau_entropy": 0.7448,
+      "c_review": 1.5,
+      "q95_shift_relative": 7.7223,
+      "phys_distance_cap": 2.2473,
+      "conformal_q_1_minus_p": 0.7301,
+      "n_calib_records": 5,
+      "note": "all thresholds fitted on calib only"
+    },
+    "gates": {
+      "gate1_selective_risk_le_10pct": {
+        "value": 0.0,
+        "coverage": 0.6,
+        "pass": true
+      },
+      "gate1b_coverage_ge_80pct": {
+        "value": 0.6,
+        "pass": false
+      },
+      "gate2_wear_review_ge_80pct": {
+        "value": 1.0,
+        "pass": true
+      },
+      "gate3_aurc_better_than_maxp": {
+        "ood_aurc": {
+          "D0_maxp": 0.0161,
+          "D1_entropy": 0.005,
+          "D1_cost": 0.0161,
+          "D1_disagreement": 0.0161,
+          "D1_healthy_dist": 0.005
+        },
+        "pass": true
+      },
+      "gate5_reasons_cover_90pct_reviews": {
+        "value": 1.0,
+        "pass": true
+      }
+    }
+  },
+  "E_D2_soft_W_B_last": {
+    "summary": {
+      "source_oof": {
+        "n_records": 20,
+        "record_acc_schemeB": 1.0,
+        "record_correct_schemeB": "20/20",
+        "record_acc_schemeA": 1.0,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.75,
+          "n_accepted": 15,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 0.25,
+          "healthy_review_rate": 0.5,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.375,
+          "cost_saving_vs_accept": -0.375,
+          "cost_saving_vs_review": 1.125
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.75,
+          "n_accepted": 15,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.375,
+          "cost_saving_vs_accept": -0.375,
+          "cost_saving_vs_review": 1.125
+        },
+        "policy_legacy_022": {
+          "coverage": 0.75,
+          "n_accepted": 15,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 0.25,
+          "healthy_review_rate": 0.5,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.375,
+          "cost_saving_vs_accept": -0.375,
+          "cost_saving_vs_review": 1.125
+        }
+      },
+      "calib": {
+        "n_records": 5,
+        "record_acc_schemeB": 0.8,
+        "record_correct_schemeB": "4/5",
+        "record_acc_schemeA": 0.8,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.6,
+          "n_accepted": 3,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": 0.4,
+          "cost_saving_vs_review": 0.9
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.8,
+          "n_accepted": 4,
+          "n_errors": 1,
+          "selective_risk": 0.25,
+          "wear_review_rate": 0.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 1.3,
+          "cost_saving_vs_accept": -0.3,
+          "cost_saving_vs_review": 0.2
+        },
+        "policy_legacy_022": {
+          "coverage": 0.6,
+          "n_accepted": 3,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": 0.4,
+          "cost_saving_vs_review": 0.9
+        }
+      },
+      "test": {
+        "n_records": 5,
+        "record_acc_schemeB": 0.8,
+        "record_correct_schemeB": "4/5",
+        "record_acc_schemeA": 0.8,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.8,
+          "n_accepted": 4,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.3,
+          "cost_saving_vs_accept": 0.7,
+          "cost_saving_vs_review": 1.2
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.8,
+          "n_accepted": 4,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.3,
+          "cost_saving_vs_accept": 0.7,
+          "cost_saving_vs_review": 1.2
+        },
+        "policy_legacy_022": {
+          "coverage": 0.6,
+          "n_accepted": 3,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": 0.4,
+          "cost_saving_vs_review": 0.9
+        }
+      },
+      "test_ood": {
+        "n_records": 10,
+        "record_acc_schemeB": 1.0,
+        "record_correct_schemeB": "10/10",
+        "record_acc_schemeA": 1.0,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.8,
+          "n_accepted": 8,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.3,
+          "cost_saving_vs_accept": -0.3,
+          "cost_saving_vs_review": 1.2
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.8,
+          "n_accepted": 8,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.3,
+          "cost_saving_vs_accept": -0.3,
+          "cost_saving_vs_review": 1.2
+        },
+        "policy_legacy_022": {
+          "coverage": 0.8,
+          "n_accepted": 8,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.3,
+          "cost_saving_vs_accept": -0.3,
+          "cost_saving_vs_review": 1.2
+        }
+      }
+    },
+    "calibration": {
+      "aggregation": "B",
+      "tau_conf": 0.6013,
+      "tau_entropy": 0.6575,
+      "c_review": 1.5,
+      "q95_shift_relative": 7.7223,
+      "phys_distance_cap": 2.2474,
+      "conformal_q_1_minus_p": 0.7562,
+      "n_calib_records": 5,
+      "note": "all thresholds fitted on calib only"
+    },
+    "gates": {
+      "gate1_selective_risk_le_10pct": {
+        "value": 0.0,
+        "coverage": 0.8,
+        "pass": true
+      },
+      "gate1b_coverage_ge_80pct": {
+        "value": 0.8,
+        "pass": true
+      },
+      "gate2_wear_review_ge_80pct": {
+        "value": 1.0,
+        "pass": true
+      },
+      "gate3_aurc_better_than_maxp": {
+        "ood_aurc": {
+          "D0_maxp": 0.0,
+          "D1_entropy": 0.0,
+          "D1_cost": 0.0,
+          "D1_disagreement": 0.0,
+          "D1_healthy_dist": 0.0
+        },
+        "pass": false
+      },
+      "gate5_reasons_cover_90pct_reviews": {
+        "value": 1.0,
+        "pass": true
+      }
+    }
+  },
+  "E_D1_soft_W_C_lambda_2": {
+    "summary": {
+      "source_oof": {
+        "n_records": 20,
+        "record_acc_schemeB": 1.0,
+        "record_correct_schemeB": "20/20",
+        "record_acc_schemeA": 1.0,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.35,
+          "n_accepted": 7,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 0.75,
+          "healthy_review_rate": 0.75,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.975,
+          "cost_saving_vs_accept": -0.975,
+          "cost_saving_vs_review": 0.525
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.35,
+          "n_accepted": 7,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.5,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.975,
+          "cost_saving_vs_accept": -0.975,
+          "cost_saving_vs_review": 0.525
+        },
+        "policy_legacy_022": {
+          "coverage": 0.7,
+          "n_accepted": 14,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 0.25,
+          "healthy_review_rate": 0.75,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.45,
+          "cost_saving_vs_accept": -0.45,
+          "cost_saving_vs_review": 1.05
+        }
+      },
+      "calib": {
+        "n_records": 5,
+        "record_acc_schemeB": 0.8,
+        "record_correct_schemeB": "4/5",
+        "record_acc_schemeA": 0.8,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.6,
+          "n_accepted": 3,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": 0.4,
+          "cost_saving_vs_review": 0.9
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.6,
+          "n_accepted": 3,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": 0.4,
+          "cost_saving_vs_review": 0.9
+        },
+        "policy_legacy_022": {
+          "coverage": 0.6,
+          "n_accepted": 3,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": 0.4,
+          "cost_saving_vs_review": 0.9
+        }
+      },
+      "test": {
+        "n_records": 5,
+        "record_acc_schemeB": 0.8,
+        "record_correct_schemeB": "4/5",
+        "record_acc_schemeA": 0.8,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.4,
+          "n_accepted": 2,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.9,
+          "cost_saving_vs_accept": 0.1,
+          "cost_saving_vs_review": 0.6
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.4,
+          "n_accepted": 2,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.9,
+          "cost_saving_vs_accept": 0.1,
+          "cost_saving_vs_review": 0.6
+        },
+        "policy_legacy_022": {
+          "coverage": 0.6,
+          "n_accepted": 3,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": 0.4,
+          "cost_saving_vs_review": 0.9
+        }
+      },
+      "test_ood": {
+        "n_records": 10,
+        "record_acc_schemeB": 0.9,
+        "record_correct_schemeB": "9/10",
+        "record_acc_schemeA": 0.9,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.4,
+          "n_accepted": 4,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.5,
+          "always_accept_cost": 0.5,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.9,
+          "cost_saving_vs_accept": -0.4,
+          "cost_saving_vs_review": 0.6
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.4,
+          "n_accepted": 4,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.5,
+          "always_accept_cost": 0.5,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.9,
+          "cost_saving_vs_accept": -0.4,
+          "cost_saving_vs_review": 0.6
+        },
+        "policy_legacy_022": {
+          "coverage": 0.7,
+          "n_accepted": 7,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.5,
+          "always_accept_cost": 0.5,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.45,
+          "cost_saving_vs_accept": 0.05,
+          "cost_saving_vs_review": 1.05
+        }
+      }
+    },
+    "calibration": {
+      "aggregation": "B",
+      "tau_conf": 0.8387,
+      "tau_entropy": 0.6115,
+      "c_review": 1.5,
+      "q95_shift_relative": 7.7223,
+      "phys_distance_cap": 2.2473,
+      "conformal_q_1_minus_p": 0.8395,
+      "n_calib_records": 5,
+      "note": "all thresholds fitted on calib only"
+    },
+    "gates": {
+      "gate1_selective_risk_le_10pct": {
+        "value": 0.0,
+        "coverage": 0.4,
+        "pass": true
+      },
+      "gate1b_coverage_ge_80pct": {
+        "value": 0.4,
+        "pass": false
+      },
+      "gate2_wear_review_ge_80pct": {
+        "value": 1.0,
+        "pass": true
+      },
+      "gate3_aurc_better_than_maxp": {
+        "ood_aurc": {
+          "D0_maxp": 0.0161,
+          "D1_entropy": 0.005,
+          "D1_cost": 0.0161,
+          "D1_disagreement": 0.0161,
+          "D1_healthy_dist": 0.005
+        },
+        "pass": true
+      },
+      "gate5_reasons_cover_90pct_reviews": {
+        "value": 1.0,
+        "pass": true
+      }
+    }
+  },
+  "E_D1_hard_W_C_lambda_2": {
+    "summary": {
+      "source_oof": {
+        "n_records": 20,
+        "record_acc_schemeB": 1.0,
+        "record_correct_schemeB": "20/20",
+        "record_acc_schemeA": 1.0,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.5,
+          "n_accepted": 10,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 0.75,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.75,
+          "cost_saving_vs_accept": -0.75,
+          "cost_saving_vs_review": 0.75
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.65,
+          "n_accepted": 13,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.525,
+          "cost_saving_vs_accept": -0.525,
+          "cost_saving_vs_review": 0.975
+        },
+        "policy_legacy_022": {
+          "coverage": 0.5,
+          "n_accepted": 10,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 0.75,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.75,
+          "cost_saving_vs_accept": -0.75,
+          "cost_saving_vs_review": 0.75
+        }
+      },
+      "calib": {
+        "n_records": 5,
+        "record_acc_schemeB": 0.8,
+        "record_correct_schemeB": "4/5",
+        "record_acc_schemeA": 0.8,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.8,
+          "n_accepted": 4,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.3,
+          "cost_saving_vs_accept": 0.7,
+          "cost_saving_vs_review": 1.2
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.8,
+          "n_accepted": 4,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.3,
+          "cost_saving_vs_accept": 0.7,
+          "cost_saving_vs_review": 1.2
+        },
+        "policy_legacy_022": {
+          "coverage": 0.4,
+          "n_accepted": 2,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.9,
+          "cost_saving_vs_accept": 0.1,
+          "cost_saving_vs_review": 0.6
+        }
+      },
+      "test": {
+        "n_records": 5,
+        "record_acc_schemeB": 0.8,
+        "record_correct_schemeB": "4/5",
+        "record_acc_schemeA": 0.8,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.6,
+          "n_accepted": 3,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": 0.4,
+          "cost_saving_vs_review": 0.9
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.8,
+          "n_accepted": 4,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.3,
+          "cost_saving_vs_accept": 0.7,
+          "cost_saving_vs_review": 1.2
+        },
+        "policy_legacy_022": {
+          "coverage": 0.4,
+          "n_accepted": 2,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.9,
+          "cost_saving_vs_accept": 0.1,
+          "cost_saving_vs_review": 0.6
+        }
+      },
+      "test_ood": {
+        "n_records": 10,
+        "record_acc_schemeB": 0.9,
+        "record_correct_schemeB": "9/10",
+        "record_acc_schemeA": 0.9,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.6,
+          "n_accepted": 6,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 0.5,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": -0.1,
+          "cost_saving_vs_review": 0.9
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.8,
+          "n_accepted": 8,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 0.5,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.3,
+          "cost_saving_vs_accept": 0.2,
+          "cost_saving_vs_review": 1.2
+        },
+        "policy_legacy_022": {
+          "coverage": 0.6,
+          "n_accepted": 6,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 0.5,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": -0.1,
+          "cost_saving_vs_review": 0.9
+        }
+      }
+    },
+    "calibration": {
+      "aggregation": "B",
+      "tau_conf": 0.5516,
+      "tau_entropy": 0.7453,
+      "c_review": 1.5,
+      "q95_shift_relative": 7.7223,
+      "phys_distance_cap": 2.2473,
+      "conformal_q_1_minus_p": 0.73,
+      "n_calib_records": 5,
+      "note": "all thresholds fitted on calib only"
+    },
+    "gates": {
+      "gate1_selective_risk_le_10pct": {
+        "value": 0.0,
+        "coverage": 0.6,
+        "pass": true
+      },
+      "gate1b_coverage_ge_80pct": {
+        "value": 0.6,
+        "pass": false
+      },
+      "gate2_wear_review_ge_80pct": {
+        "value": 1.0,
+        "pass": true
+      },
+      "gate3_aurc_better_than_maxp": {
+        "ood_aurc": {
+          "D0_maxp": 0.0161,
+          "D1_entropy": 0.005,
+          "D1_cost": 0.0161,
+          "D1_disagreement": 0.0161,
+          "D1_healthy_dist": 0.005
+        },
+        "pass": true
+      },
+      "gate5_reasons_cover_90pct_reviews": {
+        "value": 1.0,
+        "pass": true
+      }
+    }
+  },
+  "E_D2_soft_W_C_lambda_2": {
+    "summary": {
+      "source_oof": {
+        "n_records": 20,
+        "record_acc_schemeB": 1.0,
+        "record_correct_schemeB": "20/20",
+        "record_acc_schemeA": 1.0,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.85,
+          "n_accepted": 17,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 0.25,
+          "healthy_review_rate": 0.25,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.225,
+          "cost_saving_vs_accept": -0.225,
+          "cost_saving_vs_review": 1.275
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.75,
+          "n_accepted": 15,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.375,
+          "cost_saving_vs_accept": -0.375,
+          "cost_saving_vs_review": 1.125
+        },
+        "policy_legacy_022": {
+          "coverage": 0.85,
+          "n_accepted": 17,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 0.25,
+          "healthy_review_rate": 0.25,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.225,
+          "cost_saving_vs_accept": -0.225,
+          "cost_saving_vs_review": 1.275
+        }
+      },
+      "calib": {
+        "n_records": 5,
+        "record_acc_schemeB": 0.8,
+        "record_correct_schemeB": "4/5",
+        "record_acc_schemeA": 0.8,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.6,
+          "n_accepted": 3,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": 0.4,
+          "cost_saving_vs_review": 0.9
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.8,
+          "n_accepted": 4,
+          "n_errors": 1,
+          "selective_risk": 0.25,
+          "wear_review_rate": 0.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 1.3,
+          "cost_saving_vs_accept": -0.3,
+          "cost_saving_vs_review": 0.2
+        },
+        "policy_legacy_022": {
+          "coverage": 0.6,
+          "n_accepted": 3,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": 0.4,
+          "cost_saving_vs_review": 0.9
+        }
+      },
+      "test": {
+        "n_records": 5,
+        "record_acc_schemeB": 0.8,
+        "record_correct_schemeB": "4/5",
+        "record_acc_schemeA": 0.8,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.8,
+          "n_accepted": 4,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.3,
+          "cost_saving_vs_accept": 0.7,
+          "cost_saving_vs_review": 1.2
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.8,
+          "n_accepted": 4,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.3,
+          "cost_saving_vs_accept": 0.7,
+          "cost_saving_vs_review": 1.2
+        },
+        "policy_legacy_022": {
+          "coverage": 0.6,
+          "n_accepted": 3,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 1.0,
+          "always_accept_cost": 1.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.6,
+          "cost_saving_vs_accept": 0.4,
+          "cost_saving_vs_review": 0.9
+        }
+      },
+      "test_ood": {
+        "n_records": 10,
+        "record_acc_schemeB": 1.0,
+        "record_correct_schemeB": "10/10",
+        "record_acc_schemeA": 1.0,
+        "reasons_coverage": 1.0,
+        "policy_cost_conf": {
+          "coverage": 0.8,
+          "n_accepted": 8,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.3,
+          "cost_saving_vs_accept": -0.3,
+          "cost_saving_vs_review": 1.2
+        },
+        "policy_maxp_rule": {
+          "coverage": 0.8,
+          "n_accepted": 8,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.3,
+          "cost_saving_vs_accept": -0.3,
+          "cost_saving_vs_review": 1.2
+        },
+        "policy_legacy_022": {
+          "coverage": 0.8,
+          "n_accepted": 8,
+          "n_errors": 0,
+          "selective_risk": 0.0,
+          "wear_review_rate": 1.0,
+          "healthy_review_rate": 0.0,
+          "always_accept_cost": 0.0,
+          "always_review_cost": 1.5,
+          "policy_cost": 0.3,
+          "cost_saving_vs_accept": -0.3,
+          "cost_saving_vs_review": 1.2
+        }
+      }
+    },
+    "calibration": {
+      "aggregation": "B",
+      "tau_conf": 0.6225,
+      "tau_entropy": 0.5978,
+      "c_review": 1.5,
+      "q95_shift_relative": 7.7223,
+      "phys_distance_cap": 2.2474,
+      "conformal_q_1_minus_p": 0.7639,
+      "n_calib_records": 5,
+      "note": "all thresholds fitted on calib only"
+    },
+    "gates": {
+      "gate1_selective_risk_le_10pct": {
+        "value": 0.0,
+        "coverage": 0.8,
+        "pass": true
+      },
+      "gate1b_coverage_ge_80pct": {
+        "value": 0.8,
+        "pass": true
+      },
+      "gate2_wear_review_ge_80pct": {
+        "value": 1.0,
+        "pass": true
+      },
+      "gate3_aurc_better_than_maxp": {
+        "ood_aurc": {
+          "D0_maxp": 0.0,
+          "D1_entropy": 0.0,
+          "D1_cost": 0.0,
+          "D1_disagreement": 0.0,
+          "D1_healthy_dist": 0.0
+        },
+        "pass": false
+      },
+      "gate5_reasons_cover_90pct_reviews": {
+        "value": 1.0,
+        "pass": true
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "audit_date": "2026-12-10",
+  "environment": {
+    "python": "3.14.6",
+    "torch": "2.11.0+cu128",
+    "cuda_available": true,
+    "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+  },
+  "checks": {
+    "py_compile_7_files": "PASS",
+    "pytest_combined_024_025_026_027": "26 passed in 3.50s",
+    "gpu_smoke_A_Blast_Bfull_C": "PASS (4/4 strategies finite, exact parameter deltas, zero-G2 safety)",
+    "formal_027A_reproduction_max_diff": 3.278e-7,
+    "leakage_checks": "PASS (all 4 folds clean and disjoint)",
+    "post_execution_status": {
+      "027-A": "Fully completed & independently verified (winner: gap_gmp, OOF NLL=0.000651)",
+      "027-B": "Fully completed (B_last selected over B_full on OOF NLL: 3.13e-5 vs 5.91e-5)",
+      "027-C": "Fully completed (C_lambda_2 selected over lambda=0.5, 1.0 on OOF NLL: 8.03e-5)",
+      "027-D": "Fully completed (D0_P5_restricted, D1_Pcoarse_nat/bal, D1_Ptooth3, D2_twostage)",
+      "027-E": "Fully completed (024_E2, 024_E2b, E_D0/D1_soft/D1_hard/D2_soft across W_A, W_B_last, W_C_lambda_2)"
+    }
+  },
+  "findings": [
+    {
+      "id": "P0-1",
+      "severity": "P0",
+      "status": "RESOLVED",
+      "location": "027/outputs/formal_20261210/train.stderr.log",
+      "summary": "Prior formal run crashed on B_full due to sandboxed subprocess blocking CUDA enumeration; resolved outside sandbox (RTX 5060 verified) and all B/C/D/E training completed."
+    },
+    {
+      "id": "P0-2",
+      "severity": "P0",
+      "status": "FIXED & RE-VERIFIED",
+      "location": "027/run_027.py",
+      "summary": "run_027.py hardcoded wave = a.output / 'A' ignoring B and C winners. Fixed _discover_wave_sources & evaluate() to evaluate W_A, W_B_last, and W_C_lambda_2 + 024/E2 and 024/E2b baselines."
+    },
+    {
+      "id": "P1-1",
+      "severity": "P1",
+      "status": "FIXED & RE-VERIFIED",
+      "location": "027/run_027.py",
+      "summary": "Added 027-D0 restricted 5-class P control, P_coarse natural vs balanced comparison (D_physics_comparison.csv), coarse_audit.csv, and full RESULTS.md."
+    },
+    {
+      "id": "P1-2",
+      "severity": "P1",
+      "status": "DOCUMENTED",
+      "location": "027/run_027.py evaluate & RESULTS.md",
+      "summary": "Post-fusion scalar temperature T != 1 alters coarse group probability masses g1 vs g2 numerically (logged explicitly via g1_mass_preT and g1_mass_postT)."
+    },
+    {
+      "id": "P2-1",
+      "severity": "P2",
+      "status": "DOCUMENTED / MINIMAL FIX IN run_027.py",
+      "location": "027/train_waveform.py & 027/run_027.py",
+      "summary": "Float32 softmax row sums differ by ~1.1e-7 from 1.0 (log_loss UserWarning); normalized cleanly in run_027.py group2_selection & evaluate."
+    },
+    {
+      "id": "P2-2",
+      "severity": "P2",
+      "status": "DOCUMENTED ONLY",
+      "location": "027/DESIGN.md L33",
+      "summary": "AttnPool parameter count documented as 6,594 vs actual 6,979 (includes LayerNorm & Conv1d bias)."
+    }
+  ]
+}
