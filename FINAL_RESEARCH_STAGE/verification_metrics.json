@@ -1,0 +1,232 @@
+{
+  "py_compile_passed": 7,
+  "bundle_v2_sha256_verified": true,
+  "phase3_bundle_untouched": true,
+  "npy_reproducibility": {
+    "max_prob_diff": 0.0,
+    "max_hr_diff": 0.0
+  },
+  "invalid_input_error_handling": {
+    "speed_zero": "Valid positive rotational speed_hz is required (got 0.0); raw tachometer extraction is unsupported",
+    "low_sample_rate": "Valid sample_rate > 12600 Hz required (got 8000)",
+    "single_channel": "At least 2 vibration channels are required (got 1D shape=(20000,))",
+    "nan_signal": "Input vibration signal contains NaN or Inf values",
+    "flat_signal": "Input vibration signal has near-zero variance (flat channel)."
+  },
+  "runs": {
+    "W2_25_mat": {
+      "predicted_class": "wear",
+      "agent_action": "ACCEPT",
+      "record_probabilities": {
+        "healthy": 4.7e-05,
+        "broken": 0.035453,
+        "missing_tooth": 8e-06,
+        "root_crack": 0.001547,
+        "wear": 0.962946
+      },
+      "H_r": 0.16533,
+      "U_epi_r": 0.059236,
+      "snr_q10": 0.3152,
+      "R_acc_q90": 0.4038,
+      "warnings": [
+        "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+        "CROSS_BRANCH_DISAGREEMENT",
+        "LOW_LOGIT_MARGIN_SNR",
+        "HIGH_EXPECTED_MISCLASSIFICATION_RISK"
+      ],
+      "branch_comparison": {
+        "w5_record_probabilities": {
+          "healthy": 1e-06,
+          "broken": 0.111019,
+          "missing_tooth": 0.605155,
+          "root_crack": 0.283824,
+          "wear": 1e-06
+        },
+        "w5_predicted_class": "missing_tooth",
+        "g2_waveform_root_crack_given_g2_prob": 0.96748,
+        "physics_node_g1_coarse_prob": 0.956669,
+        "physics_node_missing_given_g1_prob": 0.002443,
+        "physics_node_wear_given_wb_prob": 0.844247,
+        "physics_g1_sub_probabilities": {
+          "broken": 0.152083,
+          "missing_tooth": 0.002442,
+          "wear": 0.802144
+        }
+      },
+      "signal_quality": {
+        "n_samples": 14450688,
+        "sample_rate_hz": 48000,
+        "duration_sec": 301.056,
+        "nan_inf_count": 0,
+        "zero_variance_flag": false,
+        "channels": {
+          "ch0": {
+            "rms": 66.434859,
+            "peak": 1089.24707,
+            "std": 66.43479,
+            "crest_factor": 16.3957,
+            "near_peak_ratio": 0.0
+          },
+          "ch1": {
+            "rms": 20.593855,
+            "peak": 239.879379,
+            "std": 20.569853,
+            "crest_factor": 11.6481,
+            "near_peak_ratio": 0.0
+          }
+        }
+      },
+      "wall_sec": 26.399,
+      "peak_py_alloc_mb": 578.82,
+      "rss_before_mb": 892.18,
+      "rss_after_mb": 1330.83,
+      "vs_saved_r5": {
+        "offline_r5_pred": "wear",
+        "offline_r5_action": "ACCEPT",
+        "max_prob_diff_vs_r5": 0.00846,
+        "class_and_action_match": true
+      }
+    },
+    "R2_45_mat": {
+      "predicted_class": "root_crack",
+      "agent_action": "ACCEPT",
+      "record_probabilities": {
+        "healthy": 0.006507,
+        "broken": 0.019825,
+        "missing_tooth": 0.0,
+        "root_crack": 0.894526,
+        "wear": 0.079142
+      },
+      "H_r": 0.41094,
+      "U_epi_r": 0.102412,
+      "snr_q10": 0.433,
+      "R_acc_q90": 1.2956,
+      "warnings": [
+        "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+        "LOW_LOGIT_MARGIN_SNR",
+        "HIGH_EXPECTED_MISCLASSIFICATION_RISK",
+        "HIGH_SPEED_EXPERIMENTAL_REGIME"
+      ],
+      "branch_comparison": {
+        "w5_record_probabilities": {
+          "healthy": 0.0,
+          "broken": 1.9e-05,
+          "missing_tooth": 0.000229,
+          "root_crack": 0.999753,
+          "wear": 0.0
+        },
+        "w5_predicted_class": "root_crack",
+        "g2_waveform_root_crack_given_g2_prob": 0.993056,
+        "physics_node_g1_coarse_prob": 0.107986,
+        "physics_node_missing_given_g1_prob": 8e-06,
+        "physics_node_wear_given_wb_prob": 0.618815,
+        "physics_g1_sub_probabilities": {
+          "broken": 0.057101,
+          "missing_tooth": 5e-06,
+          "wear": 0.05088
+        }
+      },
+      "signal_quality": {
+        "n_samples": 14483456,
+        "sample_rate_hz": 48000,
+        "duration_sec": 301.739,
+        "nan_inf_count": 0,
+        "zero_variance_flag": false,
+        "channels": {
+          "ch0": {
+            "rms": 39.734993,
+            "peak": 440.748444,
+            "std": 39.734855,
+            "crest_factor": 11.0922,
+            "near_peak_ratio": 0.0
+          },
+          "ch1": {
+            "rms": 21.104434,
+            "peak": 159.290588,
+            "std": 21.079974,
+            "crest_factor": 7.5477,
+            "near_peak_ratio": 0.0
+          }
+        }
+      },
+      "wall_sec": 25.662,
+      "peak_py_alloc_mb": 580.13,
+      "rss_before_mb": 1331.0,
+      "rss_after_mb": 1293.68,
+      "vs_saved_r5": {
+        "offline_r5_pred": "root_crack",
+        "offline_r5_action": "ACCEPT",
+        "max_prob_diff_vs_r5": 0.006112,
+        "class_and_action_match": true
+      }
+    },
+    "W2_25_10s_npy": {
+      "predicted_class": "wear",
+      "agent_action": "ACCEPT",
+      "record_probabilities": {
+        "healthy": 8.5e-05,
+        "broken": 0.040489,
+        "missing_tooth": 4e-06,
+        "root_crack": 0.002566,
+        "wear": 0.956857
+      },
+      "H_r": 0.18818,
+      "U_epi_r": 0.068438,
+      "snr_q10": 0.2695,
+      "R_acc_q90": 0.5118,
+      "warnings": [
+        "WAVEFORM_FEATURE_SHIFT_INFO_ONLY",
+        "CROSS_BRANCH_DISAGREEMENT",
+        "LOW_LOGIT_MARGIN_SNR",
+        "HIGH_EXPECTED_MISCLASSIFICATION_RISK"
+      ],
+      "branch_comparison": {
+        "w5_record_probabilities": {
+          "healthy": 2e-06,
+          "broken": 0.159889,
+          "missing_tooth": 0.550986,
+          "root_crack": 0.289122,
+          "wear": 1e-06
+        },
+        "w5_predicted_class": "missing_tooth",
+        "g2_waveform_root_crack_given_g2_prob": 0.960336,
+        "physics_node_g1_coarse_prob": 0.947658,
+        "physics_node_missing_given_g1_prob": 0.007286,
+        "physics_node_wear_given_wb_prob": 0.845062,
+        "physics_g1_sub_probabilities": {
+          "broken": 0.144744,
+          "missing_tooth": 0.007286,
+          "wear": 0.795628
+        }
+      },
+      "signal_quality": {
+        "n_samples": 480000,
+        "sample_rate_hz": 48000,
+        "duration_sec": 10.0,
+        "nan_inf_count": 0,
+        "zero_variance_flag": false,
+        "channels": {
+          "ch0": {
+            "rms": 61.921018,
+            "peak": 890.2724,
+            "std": 61.920989,
+            "crest_factor": 14.3775,
+            "near_peak_ratio": 2e-06
+          },
+          "ch1": {
+            "rms": 20.515265,
+            "peak": 227.649963,
+            "std": 20.495898,
+            "crest_factor": 11.0966,
+            "near_peak_ratio": 2e-06
+          }
+        }
+      },
+      "wall_sec": 6.666,
+      "peak_py_alloc_mb": 16.33,
+      "rss_before_mb": 1293.71,
+      "rss_after_mb": 1294.46,
+      "vs_saved_r5": null
+    }
+  }
+}

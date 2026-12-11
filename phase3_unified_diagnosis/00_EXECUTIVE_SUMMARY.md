@@ -1,0 +1,39 @@
+# 00 — Executive Summary: Phase 3 Unified Diagnosis, External Validation & Inference Package
+
+**Directory**: `phase3_unified_diagnosis/` | **Model Bundle**: [model_bundle/](file:///C:/Users/34748/Desktop/ai4engine/windgear_ud/windgear_ud/phase3_unified_diagnosis/model_bundle) (`9` SHA-256 frozen artifacts, `142,155` active params) | **Standalone Engine**: [inference_pkg/engine.py](file:///C:/Users/34748/Desktop/ai4engine/windgear_ud/windgear_ud/phase3_unified_diagnosis/inference_pkg/engine.py) (`schema_v1.0.0`) | **Reproducibility**: `3/3 PASSED` (0 skipped), CLI live `19.61s` on raw `W2_25.MAT`.
+
+---
+
+## 1. Key Scientific & Engineering Outcomes
+
+1. **Unified Model Eliminates Phase 2.5 E1/E2/E3 Configuration Drift ([01](file:///C:/Users/34748/Desktop/ai4engine/windgear_ud/windgear_ud/phase3_unified_diagnosis/01_E1_E2_E3_CONFIGURATION_AUDIT.md), [03](file:///C:/Users/34748/Desktop/ai4engine/windgear_ud/windgear_ud/phase3_unified_diagnosis/03_MATHEMATICAL_VALIDATION.md), [04](file:///C:/Users/34748/Desktop/ai4engine/windgear_ud/windgear_ud/phase3_unified_diagnosis/04_UNIFIED_MODEL_RESULTS.md))**:
+   - Freezing `node_wise_no_bias` temperatures strictly from deterministic MAP `calib` logits + `M=128` antithetic parameter draws + recording-coherent locked MC Dropout reduces multi-seed accuracy variance `>30x` (`std <= 0.00009`).
+   - Under matched `V1–V4`, **`V4_Unified_Joint_Unc`** preserves classification accuracy (**`96.52%` `test` / `94.72%` `test_ood`**, `39/40` files vs `V1_Det` `96.58%` / `94.74%`) while delivering **`AUROC(U_epi) = 0.9307`**, **`AUROC(SNR_z) = 0.9595`**, and **`Risk@80 = 0.00132`** on `test`, and lifts `calib root_crack` `AUROC(U_epi)` from `0.5104` (`V2`) to `0.8007` (`V4`). Locked MC preserves `2,336x` higher recording-level G2 epistemic dispersion than naive window-i.i.d. dropout (`0.01308` vs `5.6e-6`). `[Directly supported by experimental evidence]`
+
+2. **Real `16-Rev` Reassessment Flips `B1_20.MAT` -> `40/40` Local File Accuracy ([08](file:///C:/Users/34748/Desktop/ai4engine/windgear_ud/windgear_ud/phase3_unified_diagnosis/08_REASSESSMENT_RESULTS.md), [09](file:///C:/Users/34748/Desktop/ai4engine/windgear_ud/windgear_ud/phase3_unified_diagnosis/09_DIAGNOSTIC_POLICY.md))**:
+   - On the 40 local recordings, triggering the real 16-rev reassessment tool (`+0.25` cost) corrects the sole misclassified recording (`B1_20.MAT`), achieving **`40/40 (100%)` effective accuracy**, `0` newly introduced errors, `source_oof` mean cost **`0.300` vs `0.900`** blind review, and resolves `W2_25.MAT` (`R_acc_q90: 2.094 -> 0.765` live CLI -> `ACCEPT`). `[Directly supported by experimental evidence]`
+
+3. **Sealed `40–55 Hz` Validation (`285,464` Windows Across `40` Files) Exposes Dominant High-Speed Failure ([05](file:///C:/Users/34748/Desktop/ai4engine/windgear_ud/windgear_ud/phase3_unified_diagnosis/05_EXTERNAL_HOLDOUT_MANIFEST.md), [06](file:///C:/Users/34748/Desktop/ai4engine/windgear_ud/windgear_ud/phase3_unified_diagnosis/06_EXTERNAL_VALIDATION_RESULTS.md), [07](file:///C:/Users/34748/Desktop/ai4engine/windgear_ud/windgear_ud/phase3_unified_diagnosis/07_REMAINING_BOTTLENECK_ANALYSIS.md))**:
+   - **`V4` holds at `40 Hz` Cond 2 (`84.47%` vs `70.12% B0`) and outperforms across `cond2_all` (`69.13%` vs `65.23% A1` / `63.08% B0`; Wear recall `62.29%` vs `35.08% A1` / `0% B0`; NLL `0.729` vs `4.633 B0`)**, **but overall `40–55 Hz` accuracy drops to `66.78%` (`29/40` files)**.
+   - **Root Cause Found**: Retaining 12 unnormalized RMS/amplitude features inside `All60` Coarse `Node C` (without `Order48` or `SpeedProj`) shifts $z_c$ from `-2.5` to `+6.69` at `45–55 Hz`, causing **`~63–67%` of all holdout errors** (Healthy/RootCrack routed into Wear, even where `CAResNet` gets `99.99%` on `R2_45.MAT`). Moreover, sharing the same flawed `All60 Node C` inside `16-rev` reassessment caused `4` false `ACCEPT` decisions at `50–55 Hz` (`13/17` post-reassess accept accuracy, vs `0/11` silent initial accepts!). `[Directly supported by experimental evidence]`
+
+4. **Standalone Inference Package & Backend Readiness ([10](file:///C:/Users/34748/Desktop/ai4engine/windgear_ud/windgear_ud/phase3_unified_diagnosis/10_INFERENCE_INTERFACE.md), [11](file:///C:/Users/34748/Desktop/ai4engine/windgear_ud/windgear_ud/phase3_unified_diagnosis/11_DEPLOYMENT_ARTIFACT_MANIFEST.md), [12](file:///C:/Users/34748/Desktop/ai4engine/windgear_ud/windgear_ud/phase3_unified_diagnosis/12_FINAL_RESEARCH_DECISION.md))**:
+   - **Infrastructure**: **Ready** (`WindGearDiagnosticEngine`, `schema_v1.0.0`, streaming events, CLI & HTTP server, zero label leakage, `3/3` reproducibility tests).
+   - **Research / Autonomous Deployment**: **Fix `Node C` (`Order48` + bounded `SpeedProj`) & `R3` G2-safety guardrail BEFORE formal final ablation or unattended deployment above `40 Hz`**. `[Directly supported by experimental evidence]`
+
+---
+
+## 2. Complete Phase 3 Deliverable Index (`phase3_unified_diagnosis/`)
+
+- [01_E1_E2_E3_CONFIGURATION_AUDIT.md](file:///C:/Users/34748/Desktop/ai4engine/windgear_ud/windgear_ud/phase3_unified_diagnosis/01_E1_E2_E3_CONFIGURATION_AUDIT.md) — Root cause of Phase 2.5 E1/E2/E3 discrepancy (`seed=0` vs MAP calibration).
+- [02_UNIFIED_ARCHITECTURE.md](file:///C:/Users/34748/Desktop/ai4engine/windgear_ud/windgear_ud/phase3_unified_diagnosis/02_UNIFIED_ARCHITECTURE.md) — `HierSOIP-Unified-v1.0.0` spec, parameter inventory (`142,155` active), & RTX 5060 vs CPU latency.
+- [03_MATHEMATICAL_VALIDATION.md](file:///C:/Users/34748/Desktop/ai4engine/windgear_ud/windgear_ud/phase3_unified_diagnosis/03_MATHEMATICAL_VALIDATION.md) — Jensen's gap (`0.043–0.047`), `M=128` convergence, SPD rank/cond, locked vs IID MC (`2,336x`).
+- [04_UNIFIED_MODEL_RESULTS.md](file:///C:/Users/34748/Desktop/ai4engine/windgear_ud/windgear_ud/phase3_unified_diagnosis/04_UNIFIED_MODEL_RESULTS.md) — Matched 4-variant (`V1–V4`, 5 seeds) classification, calibration, reliability bins, & uncertainty results.
+- [05_EXTERNAL_HOLDOUT_MANIFEST.md](file:///C:/Users/34748/Desktop/ai4engine/windgear_ud/windgear_ud/phase3_unified_diagnosis/05_EXTERNAL_HOLDOUT_MANIFEST.md) — Sealed `40`-file `40–55 Hz` (`18.711 GB`) SHA-256 manifest & zero-overlap check.
+- [06_EXTERNAL_VALIDATION_RESULTS.md](file:///C:/Users/34748/Desktop/ai4engine/windgear_ud/windgear_ud/phase3_unified_diagnosis/06_EXTERNAL_VALIDATION_RESULTS.md) — Sealed `40–55 Hz` results by condition, speed, class, file, & cluster CIs.
+- [07_REMAINING_BOTTLENECK_ANALYSIS.md](file:///C:/Users/34748/Desktop/ai4engine/windgear_ud/windgear_ud/phase3_unified_diagnosis/07_REMAINING_BOTTLENECK_ANALYSIS.md) — Post-holdout root cause (`Node C All60` RMS drift = `~63%` of errors) + `P1–P3` next steps.
+- [08_REASSESSMENT_RESULTS.md](file:///C:/Users/34748/Desktop/ai4engine/windgear_ud/windgear_ud/phase3_unified_diagnosis/08_REASSESSMENT_RESULTS.md) — Actual `16-rev` reassessment (`40/40` local) vs hypothetical escalation vs oracle bound.
+- [09_DIAGNOSTIC_POLICY.md](file:///C:/Users/34748/Desktop/ai4engine/windgear_ud/windgear_ud/phase3_unified_diagnosis/09_DIAGNOSTIC_POLICY.md) — Deterministic `ACCEPT`/`REASSESS`/`HUMAN_REVIEW` policy, cost assumptions, & live `W2_25` trace.
+- [10_INFERENCE_INTERFACE.md](file:///C:/Users/34748/Desktop/ai4engine/windgear_ud/windgear_ud/phase3_unified_diagnosis/10_INFERENCE_INTERFACE.md) — `schema_v1.0.0`, streaming callbacks, CLI/API examples, & reproducibility verification.
+- [11_DEPLOYMENT_ARTIFACT_MANIFEST.md](file:///C:/Users/34748/Desktop/ai4engine/windgear_ud/windgear_ud/phase3_unified_diagnosis/11_DEPLOYMENT_ARTIFACT_MANIFEST.md) — Cryptographic SHA-256 inventory of all `9` frozen `model_bundle/` files.
+- [12_FINAL_RESEARCH_DECISION.md](file:///C:/Users/34748/Desktop/ai4engine/windgear_ud/windgear_ud/phase3_unified_diagnosis/12_FINAL_RESEARCH_DECISION.md) — Evidence-backed answers to §16.1–10 and clear next-stage recommendation.

@@ -27,3 +27,10 @@ outputs/
 .pylibs_cuda/
 .dsh-tmp/
 .superpowers/
+
+# Regenerable intermediate feature caches and local workstation state
+phase2_5_hier_soip/cache/
+phase3_unified_diagnosis/cache/
+phase4_targeted_repair/cache/
+full_data_study/cache/
+showcase/runtime/

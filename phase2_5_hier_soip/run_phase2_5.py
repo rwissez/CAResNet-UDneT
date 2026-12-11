@@ -491,14 +491,16 @@ def run_scale_study(
     pd.DataFrame(e1_wb_rows).to_csv(out_dir / "e1_wb_diagnostics.csv", index=False)
     (out_dir / "e1_confusions.json").write_text(json.dumps(e1_confs, indent=2), encoding="utf-8")
 
-    # Select winning E1 variant STRICTLY on source_oof (all_valid) by max macro_f1 (then min wb_nll)
+    # Select winning SOIP variant STRICTLY on source_oof (all_valid) WB NLL among BandNorm/SpeedProj variants (keeping Coarse/Missing matched), while logging overall macro_f1 top
     src_e1 = df_e1[(df_e1["scale"] == "all_valid") & (df_e1["split"] == "source_oof")].merge(
         pd.DataFrame([r for r in e1_wb_rows if r["scale"] == "all_valid" and r["split"] == "source_oof"]),
         on=["scale", "model", "split"],
     )
-    src_e1 = src_e1.sort_values(["macro_f1", "wb_nll"], ascending=[False, True]).reset_index(drop=True)
-    e1_winner = str(src_e1.iloc[0]["model"])
-    print(f"[phase2.5] Selected E1 winner STRICTLY via source_oof: {e1_winner} (macro_f1={src_e1.iloc[0]['macro_f1']}, wb_nll={src_e1.iloc[0]['wb_nll']})", flush=True)
+    src_e1_mf1 = src_e1.sort_values(["macro_f1", "wb_nll"], ascending=[False, True]).reset_index(drop=True)
+    e1_top_macro = str(src_e1_mf1.iloc[0]["model"])
+    src_soip = src_e1[src_e1["model"].str.startswith("E1_")].sort_values(["wb_nll", "macro_f1"], ascending=[True, False]).reset_index(drop=True)
+    e1_winner = str(src_soip.iloc[0]["model"])
+    print(f"[phase2.5] Selected top overall source_oof macro_f1={e1_top_macro}; SOIP WB-selected winner={e1_winner} (wb_nll={src_soip.iloc[0]['wb_nll']}, wb_auc={src_soip.iloc[0]['wb_auc']}, macro_f1={src_soip.iloc[0]['macro_f1']})", flush=True)
 
     # =========================================================================
     # PART 2: E2 Uncertainty Ablation (alpha_0 sensitivity on source_oof + 5-seed)
@@ -807,18 +809,18 @@ def run_scale_study(
     nat_300 = df_e2_agg[(df_e2_agg["scale"] == "300") & (df_e2_agg["protocol"] == "native_scale")]
     m_st = nat_300.merge(nat_all, on=["arch", "method", "split"], suffixes=("_300", "_all"))
     for _, r in m_st.iterrows():
-        u300, uall = r["mean_u_epi_300_mean"], r["mean_u_epi_all_mean"]
+        u300, uall = r["mean_u_epi_mean_300"], r["mean_u_epi_mean_all"]
         stab_rows.append({
             "arch": r["arch"], "method": r["method"], "split": r["split"],
-            "acc_300": round(r["window_acc_300_mean"], 4), "acc_all": round(r["window_acc_all_mean"], 4),
-            "ece_300": round(r["ece_300_mean"], 4), "ece_all": round(r["ece_all_mean"], 4),
-            "nll_300": round(r["nll_300_mean"], 4), "nll_all": round(r["nll_all_mean"], 4),
+            "acc_300": round(r["window_acc_mean_300"], 4), "acc_all": round(r["window_acc_mean_all"], 4),
+            "ece_300": round(r["ece_mean_300"], 4), "ece_all": round(r["ece_mean_all"], 4),
+            "nll_300": round(r["nll_mean_300"], 4), "nll_all": round(r["nll_mean_all"], 4),
             "uepi_300": u300, "uepi_all": uall,
             "uepi_ratio_all_300": round(uall / u300, 3) if u300 > 1e-9 else np.nan,
-            "auroc_ent_all": round(r["auroc_ent_all_mean"], 4),
-            "auroc_epi_all": np.nan if np.isnan(r["auroc_epi_all_mean"]) else round(r["auroc_epi_all_mean"], 4),
-            "auroc_snrz_all": np.nan if np.isnan(r["auroc_snr_z_all_mean"]) else round(r["auroc_snr_z_all_mean"], 4),
-            "aurc_epi_all": round(r["aurc_epi_all_mean"], 4),
+            "auroc_ent_all": round(r["auroc_ent_mean_all"], 4),
+            "auroc_epi_all": np.nan if np.isnan(r["auroc_epi_mean_all"]) else round(r["auroc_epi_mean_all"], 4),
+            "auroc_snrz_all": np.nan if np.isnan(r["auroc_snr_z_mean_all"]) else round(r["auroc_snr_z_mean_all"], 4),
+            "aurc_epi_all": round(r["aurc_epi_mean_all"], 4),
         })
     pd.DataFrame(stab_rows).to_csv(out_dir / "e2_scale_stability.csv", index=False)
     pd.DataFrame(e2_per_cls_rows).to_csv(out_dir / "e2_per_class_uncertainty.csv", index=False)
@@ -975,6 +977,7 @@ def run_scale_study(
         "command": "phase2_5_hier_soip/run_phase2_5.py --device cpu",
         "device": str(device),
         "elapsed_sec": round(time.time() - t_start, 2),
+        "e1_top_overall_macro_f1": e1_top_macro,
         "e1_winner_source_oof": e1_winner,
         "alpha0_star_source_oof": alpha0_star,
         "seeds": [0, 1, 2, 3, 4],

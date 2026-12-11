@@ -1,4 +1,4 @@
-"""启动答辩展示前端。
+"""启动 WindGear AI 研究平台。
 
     python showcase/run.py                  # http://localhost:8502
     python showcase/run.py --port 8600
@@ -18,9 +18,9 @@ HERE = Path(__file__).resolve().parent          # <repo>/showcase
 ROOT = HERE.parent                              # <repo>
 
 # 兼容仓库里自带的 .pylibs（本机做法）；没有就用系统环境
-for p in (ROOT.parent / ".pylibs", ROOT / ".pylibs", ROOT):
+for p in (ROOT, ROOT.parent / ".pylibs", ROOT / ".pylibs"):
     if p.exists() and str(p) not in sys.path:
-        sys.path.insert(0, str(p))
+        sys.path.append(str(p))
 
 
 def die(msg: str, code: int = 2) -> None:
@@ -31,8 +31,14 @@ def die(msg: str, code: int = 2) -> None:
 
 
 def check_deps() -> None:
-    required = [("streamlit", "streamlit"), ("numpy", "numpy"),
-                ("pandas", "pandas"), ("matplotlib", "matplotlib")]
+    required = [
+        ("streamlit", "streamlit"),
+        ("numpy", "numpy"),
+        ("pandas", "pandas"),
+        ("plotly", "plotly"),
+        ("scipy", "scipy"),
+        ("torch", "torch"),
+    ]
     missing = []
     for mod, pkg in required:
         try:
@@ -47,23 +53,15 @@ def check_deps() -> None:
             "网络慢可以用镜像：\n"
             "    python -m pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple"
         )
-    try:
-        __import__("torch")
-    except Exception:
-        print("[提示] 没有装 torch：「在线诊断」页用不了，其余五个页面照常演示。")
-        print("       需要时执行： python -m pip install torch "
-              "--index-url https://download.pytorch.org/whl/cpu\n")
 
 
 def ensure_data() -> None:
-    if not (HERE / "data" / "defense.json").exists():
-        print("[INFO] 未找到 data/defense.json，正在生成…")
-        subprocess.run([sys.executable, str(HERE / "build_data.py")], check=False)
-    if not (HERE / "assets" / "model" / "caresnet_ud_m5_best.pt").exists():
-        print("[WARN] 缺少演示权重 showcase/assets/model/，在线诊断页将不可用。")
-    if not (HERE / "assets" / "arch_final.png").exists():
-        print("[INFO] 未找到架构图，正在生成…")
-        subprocess.run([sys.executable, str(HERE / "make_figs.py")], check=False)
+    bundle_manifest = ROOT / "phase4_targeted_repair" / "model_bundle_v2" / "artifact_manifest.json"
+    if not bundle_manifest.is_file():
+        die(
+            f"缺少冻结模型包清单：{bundle_manifest}\n"
+            "请确认 phase4_targeted_repair/model_bundle_v2/ 完整后再启动工作站。"
+        )
 
 
 def free_port(host: str, start: int, tries: int = 20) -> int:
@@ -97,12 +95,13 @@ def main() -> None:
     from streamlit.web import cli as stcli
 
     url_host = "localhost" if args.host in ("127.0.0.1", "0.0.0.0") else args.host
-    print(f"\n  答辩展示前端： http://{url_host}:{port}\n")
+    print(f"\n  WindGear AI： http://{url_host}:{port}\n")
     sys.argv = [
         "streamlit", "run", str(HERE / "app.py"),
         "--server.port", str(port),
         "--server.address", args.host,
         "--server.headless", "true",
+        "--server.maxUploadSize", "512",
         "--global.developmentMode", "false",
         "--browser.gatherUsageStats", "false",
         "--theme.base", "light",

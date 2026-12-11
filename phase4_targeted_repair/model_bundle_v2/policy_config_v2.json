@@ -1,0 +1,55 @@
+{
+  "policy_version": "phase4-policy-v2.0.0",
+  "cost_assumption_note": "Assumed engineering cost matrix (COST, C_REVIEW=1.5, C_REASSESS=0.25)",
+  "C_REVIEW": 1.5,
+  "C_REASSESS": 0.25,
+  "COST_matrix": [
+    [
+      0.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0
+    ],
+    [
+      10.0,
+      0.0,
+      3.0,
+      3.0,
+      5.0
+    ],
+    [
+      8.0,
+      3.0,
+      0.0,
+      3.0,
+      4.0
+    ],
+    [
+      8.0,
+      3.0,
+      3.0,
+      0.0,
+      4.0
+    ],
+    [
+      12.0,
+      5.0,
+      6.0,
+      5.0,
+      0.0
+    ]
+  ],
+  "tau_risk_accept": 1.5,
+  "tau_risk_escalate": 2.5,
+  "tau_snr_q10": 1.5,
+  "tau_js_init": 0.2,
+  "tau_dg1_init": 0.25,
+  "tau_hr_accept": 0.45,
+  "tau_hr_post_accept": 0.55,
+  "tau_dg1_guard": 0.35,
+  "tau_js_post_guard": 0.35,
+  "enable_g2_waveform_guardrail": true,
+  "enable_post_disagreement_guardrail": true,
+  "raw_shift_gating": false
+}
