@@ -171,25 +171,25 @@ def render(store: ReportStore) -> None:
 
     st.markdown("**8 转初始状态 vs 16 转物理重评估对比**")
     init_pred = str(de.get("initial_prediction", pred))
-    init_prob = float((init_u.get("probs") or {}).get(init_pred, 0.0)) if isinstance(init_u.get("probs"), dict) else None
-    init_hr = init_u.get("record_entropy_H_r")
-    init_rq90 = init_r.get("epistemic_q90_cost_R_acc_q90")
+    init_hr = init_u.get("H_r", init_u.get("record_entropy_H_r"))
+    init_uepi = init_u.get("U_epi_r", init_u.get("record_epistemic_mi_U_epi_r"))
+    init_rq90 = init_r.get("R_acc_q90", init_r.get("epistemic_q90_cost_R_acc_q90"))
 
     cmp_rows = [
         {
             "阶段": "初始 8 转推理",
             "动作决策": str(de.get("selected_action")),
             "诊断故障": CLASS_LABELS_ZH.get(init_pred, init_pred),
-            "主类概率": f"{init_prob:.4f}" if init_prob is not None else "—",
             "预测熵 H_r": f"{float(init_hr):.5f}" if init_hr is not None else "—",
+            "认知互信息 U_epi_r": f"{float(init_uepi):.6f}" if init_uepi is not None else "—",
             "尾部代价 R_acc_q90": f"{float(init_rq90):.4f}" if init_rq90 is not None else "—",
         },
         {
             "阶段": f"最终输出 ({'已执行 16 转重评估' if re_exec else '未触发重评估'})",
             "动作决策": action,
-            "诊断故障": CLASS_LABELS_ZH.get(pred, pred),
-            "主类概率": f"{top_prob:.4f}",
+            "诊断故障": f"{CLASS_LABELS_ZH.get(pred, pred)} ({top_prob:.1%})",
             "预测熵 H_r": f"{pu['record_entropy_H_r']:.5f}",
+            "认知互信息 U_epi_r": f"{pau['record_epistemic_mi_U_epi_r']:.6f}",
             "尾部代价 R_acc_q90": f"{rk['epistemic_q90_cost_R_acc_q90']:.4f}",
         },
     ]

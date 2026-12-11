@@ -128,12 +128,16 @@ def run_diagnosis_from_file(
     progress_cb: Callable[[dict[str, Any]], None] | None = None,
 ) -> tuple[dict[str, Any], np.ndarray]:
     """Validate inputs, run actual WindGearBackendAdapter inference, cache signal, and persist report."""
+    import time as _time
+    t_start = _time.perf_counter()
     validate_inputs(upload_name, speed_hz, sample_rate, channel_map[0], channel_map[1])
     fs_arg = int(sample_rate) if (sample_rate is not None and int(sample_rate) > 0) else None
 
+    print(f"[WindGear UI] Loading signal {upload_name}...", file=sys.stderr, flush=True)
     raw_2ch, _ = load_raw_signal_and_metadata(
         file_path, sample_rate=fs_arg, speed_hz=float(speed_hz), channel_map=channel_map
     )
+    print(f"[WindGear UI] Loaded {upload_name} shape={raw_2ch.shape} in {_time.perf_counter()-t_start:.2f}s", file=sys.stderr, flush=True)
     adapter = get_backend_adapter()
     backend_report = adapter.diagnose_file(
         file_path=file_path,
@@ -144,6 +148,7 @@ def run_diagnosis_from_file(
         seed=int(seed),
         progress_cb=progress_cb,
     )
+    print(f"[WindGear UI] Backend diagnose_file finished for {upload_name} in {_time.perf_counter()-t_start:.2f}s", file=sys.stderr, flush=True)
 
     cal_cfg = adapter.engine.cal_cfg
     cal_ver = str(cal_cfg.get("calibration_version", "node_wise_no_bias_v2"))

@@ -51,7 +51,7 @@ def render(store: ReportStore) -> None:
 
         if float(inp.get("rotational_speed_hz", 0.0)) > 35.0 or "HIGH_SPEED_EXPERIMENTAL_REGIME" in rep.get("warnings", []):
             st.warning(
-                f"高转速实验性工况警示：当前转速 `{inp.get('rotational_speed_hz')} Hz > 35 Hz` (`{inp.get('speed_regime_status')}`)，仅限研究评估，不得作为无人值守运行自动放行依据。"
+                f"高转速实验性工况警示 `[HIGH_SPEED_EXPERIMENTAL_REGIME]`：当前转速 `{inp.get('rotational_speed_hz')} Hz > 35 Hz` (`{inp.get('speed_regime_status')}`)，仅限研究评估，不得作为无人值守运行自动放行依据。"
             )
 
         act_color = ACTION_COLORS.get(action, "#334155")
